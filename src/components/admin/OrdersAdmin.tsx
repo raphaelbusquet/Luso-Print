@@ -472,8 +472,11 @@ function OrderDetail({
           {order.items.map((item, i) => (
             <div key={i} style={{ padding: '7px 0', borderBottom: '1px solid var(--rule)', fontSize: 12 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-                <span style={{ color: 'var(--ink)' }}>{item.qty}× {item.name}</span>
-                <span style={{ color: 'var(--ink-mute)', flexShrink: 0 }}>{money(item.qty * item.price)}</span>
+                <span style={{ color: 'var(--ink)' }}>
+                  {item.qty}× {item.name}
+                  {item.priceCheck && <span style={{ marginLeft: 6, fontSize: 10, color: 'var(--terracotta)' }}>conferir preço</span>}
+                </span>
+                <span style={{ color: 'var(--ink-mute)', flexShrink: 0 }}>{money(item.qty * (item.unitPrice ?? item.price))}</span>
               </div>
               {item.note && <div style={{ color: 'var(--ink-mute)', fontSize: 11, marginTop: 3, whiteSpace: 'pre-wrap' }}>{item.note}</div>}
               {item.previewUrl?.startsWith('http') && (
@@ -517,6 +520,27 @@ function OrderDetail({
 
 /* ─── Lista de pedidos ─── */
 type PayFilter = 'all' | 'pending' | 'paid'
+type ShipFilter = 'all' | 'not_shipped' | 'shipped' | 'delivered' | 'not_delivered'
+
+const SHIPPED = new Set(['shipped', 'delivered'])
+const matchesPay = (o: Order, f: PayFilter) => f === 'all' || o.payment_status === f
+const matchesShip = (o: Order, f: ShipFilter) =>
+  f === 'all' ||
+  (f === 'shipped' && SHIPPED.has(o.status)) ||
+  (f === 'not_shipped' && !SHIPPED.has(o.status)) ||
+  (f === 'delivered' && o.status === 'delivered') ||
+  (f === 'not_delivered' && o.status !== 'delivered')
+
+function FilterChip({ active, label, count, onClick }: { active: boolean; label: string; count: number; onClick: () => void }) {
+  return (
+    <button onClick={onClick} aria-pressed={active} style={{
+      ...ghostButton, padding: '7px 14px', fontSize: 10,
+      background: active ? 'var(--ink)' : 'transparent',
+      color: active ? '#fff' : 'var(--ink-soft)',
+      borderColor: active ? 'var(--ink)' : 'var(--rule)',
+    }}>{label} · {count}</button>
+  )
+}
 
 export function OrdersAdmin({
   initialOrderId, onInitialConsumed, onOpenCustomer,
@@ -530,6 +554,7 @@ export function OrdersAdmin({
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [payFilter, setPayFilter] = useState<PayFilter>('all')
+  const [shipFilter, setShipFilter] = useState<ShipFilter>('all')
   const [selected, setSelected] = useState<Order | null>(null)
   const [showAdd, setShowAdd] = useState(false)
 
@@ -547,14 +572,18 @@ export function OrdersAdmin({
     onInitialConsumed?.()
   }, [initialOrderId, loading]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const counts = useMemo(() => ({
-    all: orders.length,
-    pending: orders.filter(o => o.payment_status === 'pending').length,
-    paid: orders.filter(o => o.payment_status === 'paid').length,
-  }), [orders])
+  // Cada grupo conta dentro do filtro do outro grupo (ex.: Pagos + Por enviar).
+  const payCounts = useMemo(() => {
+    const base = orders.filter(o => matchesShip(o, shipFilter))
+    return Object.fromEntries((['all', 'pending', 'paid'] as PayFilter[]).map(k => [k, base.filter(o => matchesPay(o, k)).length])) as Record<PayFilter, number>
+  }, [orders, shipFilter])
+  const shipCounts = useMemo(() => {
+    const base = orders.filter(o => matchesPay(o, payFilter))
+    return Object.fromEntries((['all', 'not_shipped', 'shipped', 'delivered', 'not_delivered'] as ShipFilter[]).map(k => [k, base.filter(o => matchesShip(o, k)).length])) as Record<ShipFilter, number>
+  }, [orders, payFilter])
 
   const filtered = orders.filter(o => {
-    if (payFilter !== 'all' && o.payment_status !== payFilter) return false
+    if (!matchesPay(o, payFilter) || !matchesShip(o, shipFilter)) return false
     const q = search.trim().toLowerCase()
     return !q || o.customer_name.toLowerCase().includes(q)
       || o.customer_email.toLowerCase().includes(q)
@@ -594,14 +623,17 @@ export function OrdersAdmin({
         <button onClick={() => setShowAdd(true)} style={{ ...primaryButton(), borderRadius: 8 }}>+ Novo pedido</button>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
-        {([['all', 'Todos'], ['pending', 'Por pagar'], ['paid', 'Pagos']] as [PayFilter, string][]).map(([k, label]) => (
-          <button key={k} onClick={() => setPayFilter(k)} style={{
-            ...ghostButton, padding: '7px 14px', fontSize: 10,
-            background: payFilter === k ? 'var(--ink)' : 'transparent',
-            color: payFilter === k ? '#fff' : 'var(--ink-soft)',
-            borderColor: payFilter === k ? 'var(--ink)' : 'var(--rule)',
-          }}>{label} · {counts[k]}</button>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
+        {([
+          ['Pagamento', [['all', 'Todos'], ['pending', 'Por pagar'], ['paid', 'Pagos']], payFilter, setPayFilter, payCounts],
+          ['Envio', [['all', 'Todos'], ['not_shipped', 'Por enviar'], ['shipped', 'Enviados'], ['delivered', 'Entregues'], ['not_delivered', 'Não entregues']], shipFilter, setShipFilter, shipCounts],
+        ] as [string, [string, string][], string, (k: never) => void, Record<string, number>][]).map(([groupLabel, options, active, setActive, groupCounts]) => (
+          <div key={groupLabel} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            <span style={{ ...labelStyle, marginBottom: 0, width: isMobile ? '100%' : 84 }}>{groupLabel}</span>
+            {options.map(([k, label]) => (
+              <FilterChip key={k} active={active === k} label={label} count={groupCounts[k]} onClick={() => setActive(k as never)} />
+            ))}
+          </div>
         ))}
       </div>
 
@@ -609,7 +641,7 @@ export function OrdersAdmin({
         <div style={{ color: 'var(--ink-mute)', fontSize: 13, padding: '40px 0' }}>A carregar…</div>
       ) : filtered.length === 0 ? (
         <div style={{ color: 'var(--ink-mute)', fontSize: 13, padding: '40px 0', textAlign: 'center' }}>
-          {search || payFilter !== 'all' ? 'Nenhum pedido encontrado.' : 'Nenhum pedido ainda.'}
+          {search || payFilter !== 'all' || shipFilter !== 'all' ? 'Nenhum pedido encontrado.' : 'Nenhum pedido ainda.'}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

@@ -2,6 +2,8 @@ export type OrderItem = {
   name: string
   qty: number
   price: number
+  unitPrice?: number   // preço cobrado (depois da promoção)
+  priceCheck?: boolean // preço não confirmado pelo catálogo
   note?: string
   productId?: string
   size?: number
