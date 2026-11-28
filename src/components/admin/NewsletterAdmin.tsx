@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import { formatDate } from './types'
-import { inputStyle, ghostButton, linkButton, cardStyle, Badge, downloadCsv } from './ui'
+import { inputStyle, ghostButton, linkButton, cardStyle, primaryButton, Badge, Modal, Field, downloadCsv } from './ui'
+import { isValidEmail, normalizeEmail } from '../../lib/validation'
 
 type Subscriber = {
   id: string
@@ -25,6 +26,57 @@ const SOURCE_LABEL: Record<Subscriber['source'], string> = {
 
 type Filter = 'subscribed' | 'unsubscribed' | 'all'
 
+function AddSubscriberModal({ existing, onClose, onSaved }: {
+  existing: Subscriber[]
+  onClose: () => void
+  onSaved: (row: Subscriber) => void
+}) {
+  const [email, setEmail] = useState('')
+  const [consent, setConsent] = useState(false)
+  const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  const save = async () => {
+    setError('')
+    if (!isValidEmail(email)) { setError('E-mail inválido.'); return }
+    if (!consent) { setError('Confirme que a pessoa deu consentimento.'); return }
+    const clean = normalizeEmail(email)
+    const current = existing.find(r => r.email === clean)
+    if (current?.status === 'subscribed') { setError('Este e-mail já está subscrito.'); return }
+    setSaving(true)
+    const row = { email: clean, status: 'subscribed', source: 'admin', consent_at: new Date().toISOString() }
+    // Se já existia como cancelado, volta a subscrever com o novo consentimento.
+    const { data, error: err } = current
+      ? await supabase.from('newsletter').update(row).eq('id', current.id).select().single()
+      : await supabase.from('newsletter').insert(row).select().single()
+    setSaving(false)
+    if (err) { setError(err.code === '23505' ? 'Este e-mail já está na lista.' : err.message); return }
+    onSaved(data)
+    onClose()
+  }
+
+  return (
+    <Modal title="Adicionar e-mail" onClose={onClose} width={460}>
+      <Field label="E-mail">
+        <input
+          style={inputStyle} type="email" value={email} autoFocus placeholder="email@exemplo.com"
+          onChange={e => { setEmail(e.target.value); setError('') }}
+          onKeyDown={e => { if (e.key === 'Enter') save() }}
+        />
+      </Field>
+      <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 12, color: 'var(--ink-soft)', lineHeight: 1.5, marginTop: 16, cursor: 'pointer' }}>
+        <input type="checkbox" checked={consent} onChange={e => { setConsent(e.target.checked); setError('') }} style={{ marginTop: 2 }} />
+        <span>A pessoa autorizou receber novidades e promoções da Lusoprint por e-mail (por exemplo, por mensagem ou presencialmente).</span>
+      </label>
+      {error && <div style={{ fontSize: 12, color: 'var(--terracotta)', marginTop: 12 }}>{error}</div>}
+      <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end', marginTop: 22 }}>
+        <button onClick={onClose} style={ghostButton}>Cancelar</button>
+        <button onClick={save} disabled={saving} style={primaryButton(!saving)}>{saving ? 'A guardar…' : 'Adicionar'}</button>
+      </div>
+    </Modal>
+  )
+}
+
 export function NewsletterAdmin() {
   const isMobile = useIsMobile()
   const [rows, setRows] = useState<Subscriber[]>([])
@@ -32,6 +84,7 @@ export function NewsletterAdmin() {
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState<Filter>('subscribed')
   const [confirmId, setConfirmId] = useState<string | null>(null)
+  const [showAdd, setShowAdd] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -96,6 +149,7 @@ export function NewsletterAdmin() {
           style={{ ...inputStyle, flex: 1, minWidth: 200, borderRadius: 8, padding: '11px 14px' }}
         />
         <button onClick={exportCsv} disabled={filtered.length === 0} style={{ ...ghostButton, borderRadius: 8 }}>Exportar CSV</button>
+        <button onClick={() => setShowAdd(true)} style={{ ...primaryButton(), borderRadius: 8 }}>+ Adicionar e-mail</button>
       </div>
 
       <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
@@ -146,9 +200,17 @@ export function NewsletterAdmin() {
         </div>
       )}
 
+      {showAdd && (
+        <AddSubscriberModal
+          existing={rows}
+          onClose={() => setShowAdd(false)}
+          onSaved={row => setRows(prev => [row, ...prev.filter(r => r.id !== row.id)])}
+        />
+      )}
+
       <p style={{ fontSize: 11, color: 'var(--ink-mute)', marginTop: 20, lineHeight: 1.6 }}>
-        Só entra aqui quem deu consentimento (formulário da newsletter ou caixa no checkout). Quem cancela pelo link do e-mail
-        fica "Cancelado" automaticamente. Para voltar a receber, a pessoa subscreve de novo no site.
+        Só entra aqui quem deu consentimento (formulário da newsletter, caixa no checkout ou adicionado aqui com autorização). Quem cancela pelo link do e-mail
+        fica "Cancelado" automaticamente. Para voltar a receber, a pessoa subscreve de novo no site ou é adicionada aqui com nova autorização.
       </p>
     </div>
   )
