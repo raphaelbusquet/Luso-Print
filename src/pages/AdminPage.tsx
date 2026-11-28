@@ -5,6 +5,7 @@ import { useMaterials } from '../context/MaterialsContext'
 import { MATERIALS } from '../data/materials'
 import { VISUAL_COLORS } from '../data/shop'
 import { OrdersAdmin } from '../components/admin/OrdersAdmin'
+import { CustomersAdmin } from '../components/admin/CustomersAdmin'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 
 type User = { id: string; email?: string }
@@ -12,7 +13,9 @@ type User = { id: string; email?: string }
 export function AdminPage() {
   const [user, setUser] = useState<User | null>(null)
   const [authChecked, setAuthChecked] = useState(false)
-  const [tab, setTab] = useState<'materials' | 'orders'>('orders')
+  const [tab, setTab] = useState<'materials' | 'orders' | 'customers'>('orders')
+  const [openOrderId, setOpenOrderId] = useState<string | null>(null)
+  const [openCustomerId, setOpenCustomerId] = useState<string | null>(null)
   const { rows, setAvailable, loading } = useMaterials()
   const [pending, setPending] = useState<Record<string, boolean>>({})
   const [saving, setSaving] = useState(false)
@@ -149,13 +152,13 @@ export function AdminPage() {
       <div style={{ maxWidth: 1140, margin: '0 auto', padding: 'clamp(20px, 4vw, 40px) clamp(12px, 3vw, 32px)' }}>
 
         {/* Tabs */}
-        <div style={{ display: 'flex', gap: 0, marginBottom: 36, borderBottom: '1px solid var(--rule)' }}>
-          {(['orders', 'materials'] as const).map(t => (
+        <div style={{ display: 'flex', gap: 0, marginBottom: 36, borderBottom: '1px solid var(--rule)', overflowX: 'auto' }}>
+          {(['orders', 'customers', 'materials'] as const).map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
               style={{
-                padding: '12px 24px', border: 'none', background: 'transparent',
+                padding: '12px clamp(12px, 3vw, 24px)', border: 'none', background: 'transparent', whiteSpace: 'nowrap',
                 cursor: 'pointer', fontFamily: 'inherit',
                 fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase',
                 color: tab === t ? 'var(--ink)' : 'var(--ink-mute)',
@@ -163,12 +166,26 @@ export function AdminPage() {
                 marginBottom: -1, transition: 'color 150ms',
               }}
             >
-              {t === 'materials' ? 'Materiais' : 'Pedidos'}
+              {t === 'materials' ? 'Materiais' : t === 'customers' ? 'Clientes' : 'Pedidos'}
             </button>
           ))}
         </div>
 
-        {tab === 'orders' && <OrdersAdmin />}
+        {tab === 'orders' && (
+          <OrdersAdmin
+            initialOrderId={openOrderId}
+            onInitialConsumed={() => setOpenOrderId(null)}
+            onOpenCustomer={id => { setOpenCustomerId(id); setTab('customers') }}
+          />
+        )}
+
+        {tab === 'customers' && (
+          <CustomersAdmin
+            initialCustomerId={openCustomerId}
+            onInitialConsumed={() => setOpenCustomerId(null)}
+            onOpenOrder={id => { setOpenOrderId(id); setTab('orders') }}
+          />
+        )}
 
         {tab === 'materials' && (<>
         {/* Header */}
