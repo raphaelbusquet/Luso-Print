@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useMaterials } from '../context/MaterialsContext'
-import { MATERIALS } from '../data/materials'
-import { VISUAL_COLORS } from '../data/shop'
+import { AddMaterialModal, AddColorModal } from '../components/admin/MaterialModals'
 import { OrdersAdmin } from '../components/admin/OrdersAdmin'
 import { CustomersAdmin } from '../components/admin/CustomersAdmin'
 import { NewsletterAdmin } from '../components/admin/NewsletterAdmin'
@@ -11,13 +10,26 @@ import { useIsAdmin } from '../hooks/useIsAdmin'
 
 type User = { id: string; email?: string }
 
+const materialBtn: React.CSSProperties = {
+  padding: '9px 18px', borderRadius: 999, border: '1px solid var(--ink)', background: 'transparent',
+  color: 'var(--ink)', cursor: 'pointer', fontSize: 10, letterSpacing: '0.16em',
+  textTransform: 'uppercase', fontFamily: 'inherit', whiteSpace: 'nowrap',
+}
+
+const isLight = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16)
+  return ((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 > 225
+}
+
 export function AdminPage() {
   const [user, setUser] = useState<User | null>(null)
   const [authChecked, setAuthChecked] = useState(false)
   const [tab, setTab] = useState<'materials' | 'orders' | 'customers' | 'newsletter'>('orders')
   const [openOrderId, setOpenOrderId] = useState<string | null>(null)
   const [openCustomerId, setOpenCustomerId] = useState<string | null>(null)
-  const { rows, setAvailable, loading } = useMaterials()
+  const { rows, setAvailable, loading, materials, colors, addMaterial, addColor } = useMaterials()
+  const [showAddMaterial, setShowAddMaterial] = useState(false)
+  const [showAddColor, setShowAddColor] = useState(false)
   const [pending, setPending] = useState<Record<string, boolean>>({})
   const [saving, setSaving] = useState(false)
 
@@ -46,10 +58,10 @@ export function AdminPage() {
   }
 
   const toggleRow = (material: string) => {
-    const allAvail = VISUAL_COLORS.every(c => getAvailable(material, c.name))
+    const allAvail = colors.every(c => getAvailable(material, c.name))
     setPending(prev => {
       const next = { ...prev }
-      VISUAL_COLORS.forEach(c => { next[pendingKey(material, c.name)] = !allAvail })
+      colors.forEach(c => { next[pendingKey(material, c.name)] = !allAvail })
       return next
     })
   }
@@ -209,7 +221,7 @@ export function AdminPage() {
               border: '1px solid var(--rule)', textAlign: 'center',
             }}>
               <div style={{ fontSize: 22, fontFamily: 'var(--serif)', color: 'rgb(50,140,70)' }}>
-                {MATERIALS.length * VISUAL_COLORS.length - unavailableCount}
+                {materials.length * colors.length - unavailableCount}
               </div>
               <div style={{ fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-mute)', marginTop: 2 }}>
                 Em stock
@@ -231,8 +243,9 @@ export function AdminPage() {
           </div>
         </div>
 
-        {/* Legend */}
-        <div style={{ display: 'flex', gap: 20, marginBottom: 20, fontSize: 11, color: 'var(--ink-soft)' }}>
+        {/* Legend + ações */}
+        <div style={{ display: 'flex', gap: 16, marginBottom: 20, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 20, fontSize: 11, color: 'var(--ink-soft)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <div style={{ width: 16, height: 16, borderRadius: 4, background: 'rgba(60,160,80,0.10)', border: '1.5px solid rgba(60,160,80,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <span style={{ fontSize: 10, color: 'rgb(50,140,70)' }}>✓</span>
@@ -246,6 +259,13 @@ export function AdminPage() {
             Fora de stock
           </div>
         </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button onClick={() => setShowAddMaterial(true)} style={materialBtn}>+ Novo material</button>
+          <button onClick={() => setShowAddColor(true)} style={materialBtn}>+ Nova cor</button>
+        </div>
+        </div>
+        {showAddMaterial && <AddMaterialModal onClose={() => setShowAddMaterial(false)} onAdd={addMaterial} />}
+        {showAddColor && <AddColorModal onClose={() => setShowAddColor(false)} onAdd={addColor} />}
 
         {loading ? (
           <div style={{ color: 'var(--ink-mute)', fontSize: 13, padding: '40px 0' }}>A carregar…</div>
@@ -264,14 +284,14 @@ export function AdminPage() {
                   }}>
                     Material
                   </th>
-                  {VISUAL_COLORS.map(c => (
+                  {colors.map(c => (
                     <th key={c.name} style={{
                       padding: '10px 6px', textAlign: 'center', verticalAlign: 'middle',
                       borderBottom: '1px solid var(--rule)', whiteSpace: 'nowrap',
                     }}>
                       <div style={{
                         width: 22, height: 22, borderRadius: '50%', background: c.hex,
-                        border: c.name === 'branco' ? '1px solid rgba(43,39,34,0.15)' : 'none',
+                        border: isLight(c.hex) ? '1px solid rgba(43,39,34,0.15)' : 'none',
                         boxShadow: '0 1px 4px rgba(43,39,34,0.14)',
                         margin: '0 auto 5px',
                       }} />
@@ -286,7 +306,7 @@ export function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {MATERIALS.map((mat, idx) => (
+                {materials.map((mat, idx) => (
                   <tr key={mat} style={{ background: idx % 2 === 0 ? 'transparent' : 'rgba(43,39,34,0.018)' }}>
                     <td style={{
                       padding: '11px 20px', fontSize: 12, color: 'var(--ink)',
@@ -297,7 +317,7 @@ export function AdminPage() {
                     }}>
                       {mat}
                     </td>
-                    {VISUAL_COLORS.map(c => {
+                    {colors.map(c => {
                       const avail = getAvailable(mat, c.name)
                       const isDirty = pendingKey(mat, c.name) in pending
                       return (
@@ -326,8 +346,8 @@ export function AdminPage() {
                     })}
                     <td style={{ padding: '7px 8px', textAlign: 'center', borderBottom: '1px solid var(--rule)' }}>
                       {(() => {
-                        const allAvail = VISUAL_COLORS.every(c => getAvailable(mat, c.name))
-                        const anyDirty = VISUAL_COLORS.some(c => pendingKey(mat, c.name) in pending)
+                        const allAvail = colors.every(c => getAvailable(mat, c.name))
+                        const anyDirty = colors.some(c => pendingKey(mat, c.name) in pending)
                         return (
                           <button
                             onClick={() => toggleRow(mat)}

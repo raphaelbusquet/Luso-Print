@@ -55,3 +55,9 @@ Sempre nesta ordem:
 - Cada inscrição/cancelamento sincroniza com os Contatos do Resend (função `sync-resend-contact`, chamada por gatilho).
   Quem cancela pelo link do e-mail volta como "Cancelado" (função `resend-webhook`).
 - Campanhas: escrever e enviar em resend.com → Broadcasts. Secrets: `RESEND_SEGMENT_ID` (opcional), `RESEND_WEBHOOK_SECRET`.
+
+## Materiais e cores
+
+- A lista de materiais e cores do admin vem das tabelas `materials` e `colors` (botões "+ Novo material" / "+ Nova cor").
+- Os produtos continuam a dizer em `src/data/shop.ts` (`colorOptions`) que cores/materiais oferecem: para um produto
+  oferecer uma cor ou material novo, acrescentar lá o nome exatamente como foi criado no admin.

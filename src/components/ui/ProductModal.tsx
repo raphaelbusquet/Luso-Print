@@ -111,7 +111,8 @@ function FamilyConfig({ value, onChange }: {
 export function ProductModal({ product: p, onClose }: Props) {
   const { isFav, toggle } = useFavorites()
   const { addItem, items } = useCart()
-  const { isColorAvailable } = useMaterials()
+  const { isColorAvailable, colors } = useMaterials()
+  const colorHex = (name: string) => colors.find(c => c.name === name)?.hex ?? COLOR_HEX[name] ?? '#C8B89A'
   const isMobile = useIsMobile()
   const [activeImg, setActiveImg] = useState(0)
   const [qty, setQty] = useState(1)
@@ -423,7 +424,7 @@ export function ProductModal({ product: p, onClose }: Props) {
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {t(p.colorOptions!.map(c => {
-                  const hex = COLOR_HEX[c.color] ?? '#C8B89A'
+                  const hex = colorHex(c.color)
                   const isActive = (colorIndex === 0 ? selectedColor : secondColor) === c.color
                   const avail = isColorAvailable(c.color, c.materials)
                   return (
