@@ -9,13 +9,22 @@ const CORS = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
+const MAX_ATTEMPTS = 5
+const RESEND_COOLDOWN_MS = 60_000
+
 function randomCode() {
-  return Math.floor(100000 + Math.random() * 900000).toString()
+  const n = crypto.getRandomValues(new Uint32Array(1))[0] % 900000
+  return String(100000 + n)
 }
 
 function randomCoupon() {
-  return 'LUSO' + Math.random().toString(36).substring(2, 7).toUpperCase()
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  const bytes = crypto.getRandomValues(new Uint8Array(5))
+  return 'LUSO' + [...bytes].map(b => alphabet[b % alphabet.length]).join('')
 }
+
+const json = (body: unknown) =>
+  new Response(JSON.stringify(body), { headers: { ...CORS, 'Content-Type': 'application/json' }, status: 200 })
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
@@ -26,13 +35,13 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json()
     action = body.action
-    email = body.email
-    code = body.code
+    email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
+    code = typeof body.code === 'string' ? body.code.trim() : undefined
   } catch {
     return new Response('invalid JSON', { status: 400, headers: CORS })
   }
 
-  if (!action || !email) {
+  if (!action || !email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) {
     return new Response('missing fields', { status: 400, headers: CORS })
   }
 
@@ -53,6 +62,13 @@ Deno.serve(async (req) => {
       })
     }
 
+    // No máximo um código por minuto para o mesmo e-mail.
+    const { data: pending } = await supabase
+      .from('newsletter_verifications').select('sent_at').eq('email', email).maybeSingle()
+    if (pending && Date.now() - new Date(pending.sent_at).getTime() < RESEND_COOLDOWN_MS) {
+      return json({ status: 'sent' })
+    }
+
     const verificationCode = randomCode()
 
     // Upsert verification record (expires in 15 min)
@@ -60,6 +76,8 @@ Deno.serve(async (req) => {
       email,
       code: verificationCode,
       expires_at: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+      attempts: 0,
+      sent_at: new Date().toISOString(),
     })
 
     // Send verification email
@@ -103,21 +121,28 @@ Deno.serve(async (req) => {
       .from('newsletter_verifications')
       .select('*')
       .eq('email', email)
-      .eq('code', code)
       .gt('expires_at', new Date().toISOString())
-      .single()
+      .maybeSingle()
 
-    if (!record) {
-      return new Response(JSON.stringify({ status: 'invalid_code' }), {
-        headers: { ...CORS, 'Content-Type': 'application/json' }, status: 200,
-      })
+    if (!record) return json({ status: 'invalid_code' })
+
+    if (record.code !== code) {
+      const attempts = (record.attempts ?? 0) + 1
+      if (attempts >= MAX_ATTEMPTS) {
+        await supabase.from('newsletter_verifications').delete().eq('email', email)
+      } else {
+        await supabase.from('newsletter_verifications').update({ attempts }).eq('email', email)
+      }
+      return json({ status: 'invalid_code' })
     }
 
     // Delete verification record
     await supabase.from('newsletter_verifications').delete().eq('email', email)
 
-    // Subscribe to newsletter (ignore duplicate)
-    await supabase.from('newsletter').insert({ email })
+    // Inscreve (ou reinscreve) com registo do consentimento.
+    await supabase.from('newsletter').upsert({
+      email, status: 'subscribed', consent_at: new Date().toISOString(), source: 'newsletter_form',
+    }, { onConflict: 'email' })
 
     // Generate coupon (or fetch existing)
     let coupon = randomCoupon()

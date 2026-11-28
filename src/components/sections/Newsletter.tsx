@@ -9,7 +9,7 @@ type Step = 'email' | 'code' | 'done' | 'already'
 export function Newsletter() {
   const isMobile = useIsMobile()
   const [email, setEmail] = useState('')
-  const [agreed, setAgreed] = useState(true)
+  const [agreed, setAgreed] = useState(false)
   const [step, setStep] = useState<Step>('email')
   const [loading, setLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
@@ -18,7 +18,8 @@ export function Newsletter() {
 
   const handleSendCode = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!agreed || !email) return
+    if (!email) return
+    if (!agreed) { setErrorMsg(t('Marque a caixa de consentimento para subscrever.')); return }
     setLoading(true)
     setErrorMsg('')
     try {
@@ -141,8 +142,10 @@ export function Newsletter() {
                 </button>
               </div>
               {t(errorMsg && <div style={{ marginTop: 8, fontSize: 12, color: 'rgba(255,255,255,0.8)' }}>{t(errorMsg)}</div>)}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 18, fontSize: 11, color: 'rgba(255,255,255,0.7)' }}>
-                <input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} style={{ accentColor: '#FBEDE2' }} />{t("Aceito receber correio editorial e respeito da privacidade.")}</div>
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginTop: 18, fontSize: 11, lineHeight: 1.5, color: 'rgba(255,255,255,0.7)', cursor: 'pointer' }}>
+                <input type="checkbox" checked={agreed} onChange={e => { setAgreed(e.target.checked); setErrorMsg('') }} style={{ accentColor: '#FBEDE2', marginTop: 2 }} />
+                <span>{t("Aceito receber por e-mail novidades e promoções da Lusoprint. Posso cancelar a qualquer momento.")}{' '}<a href="/termos" style={{ color: 'inherit', textDecoration: 'underline' }}>{t("Privacidade")}</a></span>
+              </label>
             </form>
           ))}
 

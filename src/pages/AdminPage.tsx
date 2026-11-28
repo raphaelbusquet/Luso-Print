@@ -6,6 +6,7 @@ import { MATERIALS } from '../data/materials'
 import { VISUAL_COLORS } from '../data/shop'
 import { OrdersAdmin } from '../components/admin/OrdersAdmin'
 import { CustomersAdmin } from '../components/admin/CustomersAdmin'
+import { NewsletterAdmin } from '../components/admin/NewsletterAdmin'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 
 type User = { id: string; email?: string }
@@ -13,7 +14,7 @@ type User = { id: string; email?: string }
 export function AdminPage() {
   const [user, setUser] = useState<User | null>(null)
   const [authChecked, setAuthChecked] = useState(false)
-  const [tab, setTab] = useState<'materials' | 'orders' | 'customers'>('orders')
+  const [tab, setTab] = useState<'materials' | 'orders' | 'customers' | 'newsletter'>('orders')
   const [openOrderId, setOpenOrderId] = useState<string | null>(null)
   const [openCustomerId, setOpenCustomerId] = useState<string | null>(null)
   const { rows, setAvailable, loading } = useMaterials()
@@ -153,7 +154,7 @@ export function AdminPage() {
 
         {/* Tabs */}
         <div style={{ display: 'flex', gap: 0, marginBottom: 36, borderBottom: '1px solid var(--rule)', overflowX: 'auto' }}>
-          {(['orders', 'customers', 'materials'] as const).map(t => (
+          {(['orders', 'customers', 'newsletter', 'materials'] as const).map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -166,7 +167,7 @@ export function AdminPage() {
                 marginBottom: -1, transition: 'color 150ms',
               }}
             >
-              {t === 'materials' ? 'Materiais' : t === 'customers' ? 'Clientes' : 'Pedidos'}
+              {t === 'materials' ? 'Materiais' : t === 'customers' ? 'Clientes' : t === 'newsletter' ? 'Newsletter' : 'Pedidos'}
             </button>
           ))}
         </div>
@@ -178,6 +179,8 @@ export function AdminPage() {
             onOpenCustomer={id => { setOpenCustomerId(id); setTab('customers') }}
           />
         )}
+
+        {tab === 'newsletter' && <NewsletterAdmin />}
 
         {tab === 'customers' && (
           <CustomersAdmin
