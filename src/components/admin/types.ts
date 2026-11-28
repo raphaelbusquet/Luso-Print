@@ -45,6 +45,7 @@ export type Order = {
   paid_at?: string | null
   source: 'site' | 'manual'
   price_check?: string | null
+  kanban_rank?: number | null  // posição no Kanban (menor = mais acima)
   created_at: string
 }
 

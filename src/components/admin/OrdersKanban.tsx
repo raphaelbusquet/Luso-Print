@@ -21,7 +21,7 @@ export function columnOf(o: Order): ColId | null {
   return o.payment_status === 'paid' ? 'paid' : 'unpaid'
 }
 
-// O que muda no pedido ao largá-lo numa coluna.
+// O que muda no estado/pagamento ao largar o pedido numa coluna.
 function patchFor(o: Order, col: ColId): Partial<Order> {
   const patch: Partial<Order> = {}
   const set = <K extends keyof Order>(k: K, v: Order[K]) => { if (o[k] !== v) patch[k] = v }
@@ -35,6 +35,28 @@ function patchFor(o: Order, col: ColId): Partial<Order> {
   return patch
 }
 
+// Ordem dentro da coluna: posição manual; sem posição, os mais recentes primeiro.
+const rankOf = (o: Order) => o.kanban_rank ?? -new Date(o.created_at).getTime() / 1000
+const byRank = (a: Order, b: Order) => rankOf(a) - rankOf(b)
+
+// Onde o cartão vai entrar: antes/depois de um cartão (anchor) ou no topo (anchor null).
+type Drop = { col: ColId; anchorId: string | null; after: boolean }
+
+function rankForDrop(list: Order[], movingId: string, drop: Drop): number {
+  const others = list.filter(o => o.id !== movingId)
+  let index = 0
+  if (drop.anchorId) {
+    const i = others.findIndex(o => o.id === drop.anchorId)
+    index = i === -1 ? 0 : i + (drop.after ? 1 : 0)
+  }
+  const prev = others[index - 1]
+  const next = others[index]
+  if (prev && next) return (rankOf(prev) + rankOf(next)) / 2
+  if (next) return rankOf(next) - 1
+  if (prev) return rankOf(prev) + 1
+  return 0
+}
+
 export function OrdersKanban({
   orders, onOpen, onUpdated,
 }: {
@@ -43,13 +65,16 @@ export function OrdersKanban({
   onUpdated: (o: Order) => void
 }) {
   const [dragId, setDragId] = useState<string | null>(null)
-  const [overCol, setOverCol] = useState<ColId | null>(null)
+  const [drop, setDrop] = useState<Drop | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
   const [error, setError] = useState('')
 
-  const move = async (o: Order, col: ColId) => {
-    if (columnOf(o) === col) return
-    const patch = patchFor(o, col)
+  const byCol = (col: ColId) => orders.filter(o => columnOf(o) === col).sort(byRank)
+
+  const move = async (o: Order, target: Drop) => {
+    const kanban_rank = rankForDrop(byCol(target.col), o.id, target)
+    const patch: Partial<Order> = { ...patchFor(o, target.col) }
+    if (kanban_rank !== o.kanban_rank) patch.kanban_rank = kanban_rank
     if (Object.keys(patch).length === 0) return
     setError('')
     setBusyId(o.id)
@@ -64,22 +89,28 @@ export function OrdersKanban({
     onUpdated(data)
   }
 
-  const onDrop = (col: ColId) => (e: DragEvent) => {
+  const finishDrop = (fallback: Drop) => (e: DragEvent) => {
     e.preventDefault()
-    setOverCol(null)
+    e.stopPropagation()
+    const target = drop?.col === fallback.col ? drop : fallback
     const id = e.dataTransfer.getData('text/plain') || dragId
     const o = orders.find(x => x.id === id)
-    if (o) move(o, col)
+    setDrop(null)
     setDragId(null)
+    if (o && !(target.anchorId === o.id)) move(o, target)
   }
 
-  const byCol = (col: ColId) => orders.filter(o => columnOf(o) === col)
   const hidden = orders.filter(o => columnOf(o) === null).length
+
+  const Indicator = ({ show }: { show: boolean }) => (
+    <div aria-hidden style={{ height: show ? 3 : 0, margin: show ? '2px 4px' : 0, borderRadius: 2, background: 'var(--terracotta)', transition: 'height 80ms' }} />
+  )
 
   return (
     <div>
       <div style={{ fontSize: 11, color: 'var(--ink-mute)', marginBottom: 12, lineHeight: 1.6 }}>
-        Arraste os cartões entre colunas (ou use as setas). Mudar de etapa envia ao cliente o e-mail correspondente.
+        Arraste os cartões: largados na coluna vão para o topo; largados sobre outro cartão ficam nessa posição.
+        As setas levam para o topo da coluna ao lado. Mudar de etapa envia ao cliente o e-mail correspondente.
         {hidden > 0 && ` ${hidden} cancelado(s) não aparecem no quadro.`}
       </div>
       {error && <div style={{ fontSize: 12, color: 'var(--terracotta)', marginBottom: 12 }}>{error}</div>}
@@ -88,14 +119,19 @@ export function OrdersKanban({
         {COLUMNS.map((col, ci) => {
           const list = byCol(col.id)
           const total = list.reduce((s, o) => s + Number(o.total), 0)
-          const isOver = overCol === col.id
+          const isOver = drop?.col === col.id
+          const topDrop = isOver && drop?.anchorId === null
           return (
             <section
               key={col.id}
               aria-label={col.label}
-              onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; if (overCol !== col.id) setOverCol(col.id) }}
-              onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOverCol(null) }}
-              onDrop={onDrop(col.id)}
+              onDragOver={e => {
+                e.preventDefault()
+                e.dataTransfer.dropEffect = 'move'
+                if (drop?.col !== col.id || drop.anchorId !== null) setDrop({ col: col.id, anchorId: null, after: false })
+              }}
+              onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDrop(null) }}
+              onDrop={finishDrop({ col: col.id, anchorId: null, after: false })}
               style={{
                 flex: '1 1 0', minWidth: 196, maxWidth: 320, minHeight: 200, padding: 0,
                 background: isOver ? 'rgba(43,39,34,0.07)' : 'rgba(43,39,34,0.035)',
@@ -112,51 +148,68 @@ export function OrdersKanban({
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '0 10px 12px' }}>
+                <Indicator show={topDrop} />
                 {list.length === 0 && (
                   <div style={{ fontSize: 11, color: 'var(--ink-mute)', textAlign: 'center', padding: '18px 0' }}>Sem pedidos</div>
                 )}
                 {list.map(o => {
                   const prev = COLUMNS[ci - 1]
                   const next = COLUMNS[ci + 1]
+                  const anchored = isOver && drop?.anchorId === o.id && dragId !== o.id
                   return (
-                    <article
-                      key={o.id}
-                      draggable
-                      onDragStart={e => { setDragId(o.id); e.dataTransfer.setData('text/plain', o.id); e.dataTransfer.effectAllowed = 'move' }}
-                      onDragEnd={() => { setDragId(null); setOverCol(null) }}
-                      style={{
-                        background: 'var(--paper)', borderRadius: 8, border: '1px solid var(--rule)',
-                        boxShadow: '0 1px 3px rgba(43,39,34,0.06)', cursor: 'grab',
-                        opacity: dragId === o.id || busyId === o.id ? 0.5 : 1, transition: 'opacity 150ms',
-                      }}
-                    >
-                      <button
-                        onClick={() => onOpen(o)}
-                        style={{ display: 'block', width: '100%', textAlign: 'left', padding: '12px 14px 8px', border: 'none', background: 'transparent', cursor: 'pointer', fontFamily: 'inherit' }}
+                    <div key={o.id}>
+                      <Indicator show={anchored && !drop!.after} />
+                      <article
+                        draggable
+                        data-order={o.order_number}
+                        onDragStart={e => { setDragId(o.id); e.dataTransfer.setData('text/plain', o.id); e.dataTransfer.effectAllowed = 'move' }}
+                        onDragEnd={() => { setDragId(null); setDrop(null) }}
+                        onDragOver={e => {
+                          e.preventDefault()
+                          e.stopPropagation()
+                          e.dataTransfer.dropEffect = 'move'
+                          const r = e.currentTarget.getBoundingClientRect()
+                          const after = e.clientY > r.top + r.height / 2
+                          if (drop?.col !== col.id || drop.anchorId !== o.id || drop.after !== after) {
+                            setDrop({ col: col.id, anchorId: o.id, after })
+                          }
+                        }}
+                        onDrop={finishDrop({ col: col.id, anchorId: null, after: false })}
+                        style={{
+                          background: 'var(--paper)', borderRadius: 8, border: '1px solid var(--rule)',
+                          boxShadow: '0 1px 3px rgba(43,39,34,0.06)', cursor: 'grab',
+                          opacity: dragId === o.id || busyId === o.id ? 0.5 : 1, transition: 'opacity 150ms',
+                        }}
                       >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                          <span style={{ fontSize: 13, color: 'var(--ink)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{o.customer_name}</span>
-                          <span style={{ fontFamily: 'var(--serif)', fontSize: 14, color: 'var(--ink)', flexShrink: 0 }}>{money(o.total)}</span>
-                        </div>
-                        <div style={{ fontSize: 10, color: 'var(--ink-mute)', marginTop: 4 }}>
-                          #{o.order_number} · {formatDate(o.created_at)}
-                        </div>
-                        <div style={{ fontSize: 11, color: 'var(--ink-soft)', marginTop: 6, lineHeight: 1.4 }}>
-                          {o.items.slice(0, 2).map(i => `${i.qty}× ${i.name}`).join(' · ')}
-                          {o.items.length > 2 && ` · +${o.items.length - 2}`}
-                        </div>
-                        {(o.payment_method !== 'manual' || o.price_check === 'review') && (
-                          <div style={{ fontSize: 10, color: 'var(--ink-mute)', marginTop: 6 }}>
-                            {PAYMENT_METHOD_LABEL[o.payment_method]}
-                            {o.price_check === 'review' && <span style={{ color: 'var(--terracotta)' }}> · conferir preço</span>}
+                        <button
+                          onClick={() => onOpen(o)}
+                          style={{ display: 'block', width: '100%', textAlign: 'left', padding: '12px 14px 8px', border: 'none', background: 'transparent', cursor: 'pointer', fontFamily: 'inherit' }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                            <span style={{ fontSize: 13, color: 'var(--ink)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{o.customer_name}</span>
+                            <span style={{ fontFamily: 'var(--serif)', fontSize: 14, color: 'var(--ink)', flexShrink: 0 }}>{money(o.total)}</span>
                           </div>
-                        )}
-                      </button>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 8px 8px' }}>
-                        <ArrowButton label={prev && `Mover para ${prev.label}`} dir="left" onClick={() => prev && move(o, prev.id)} />
-                        <ArrowButton label={next && `Mover para ${next.label}`} dir="right" onClick={() => next && move(o, next.id)} />
-                      </div>
-                    </article>
+                          <div style={{ fontSize: 10, color: 'var(--ink-mute)', marginTop: 4 }}>
+                            #{o.order_number} · {formatDate(o.created_at)}
+                          </div>
+                          <div style={{ fontSize: 11, color: 'var(--ink-soft)', marginTop: 6, lineHeight: 1.4 }}>
+                            {o.items.slice(0, 2).map(i => `${i.qty}× ${i.name}`).join(' · ')}
+                            {o.items.length > 2 && ` · +${o.items.length - 2}`}
+                          </div>
+                          {(o.payment_method !== 'manual' || o.price_check === 'review') && (
+                            <div style={{ fontSize: 10, color: 'var(--ink-mute)', marginTop: 6 }}>
+                              {PAYMENT_METHOD_LABEL[o.payment_method]}
+                              {o.price_check === 'review' && <span style={{ color: 'var(--terracotta)' }}> · conferir preço</span>}
+                            </div>
+                          )}
+                        </button>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 8px 8px' }}>
+                          <ArrowButton label={prev && `Mover para ${prev.label}`} dir="left" onClick={() => prev && move(o, { col: prev.id, anchorId: null, after: false })} />
+                          <ArrowButton label={next && `Mover para ${next.label}`} dir="right" onClick={() => next && move(o, { col: next.id, anchorId: null, after: false })} />
+                        </div>
+                      </article>
+                      <Indicator show={anchored && drop!.after} />
+                    </div>
                   )
                 })}
               </div>
