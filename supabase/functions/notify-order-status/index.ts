@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { isServiceRoleRequest, unauthorized } from '../_shared/auth.ts'
+import { sendEmail, layout, box, esc, euro } from '../_shared/email.ts'
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')!
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
@@ -20,7 +21,30 @@ Deno.serve(async (req) => {
   const record = payload.record
   const oldRecord = payload.old_record
 
-  if (!record || record.status === oldRecord?.status) {
+  if (!record) return new Response('ok', { status: 200 })
+
+  // Encomendas do site: o checkout já envia o e-mail com os dados de pagamento.
+  if (!oldRecord && record.source === 'site') return new Response('ok: site', { status: 200 })
+
+  // Pagamento confirmado (Stripe ou marcado no admin).
+  if (oldRecord && record.payment_status === 'paid' && oldRecord.payment_status !== 'paid') {
+    const site = (Deno.env.get('SITE_URL') ?? 'https://www.lusoprint.com').replace(/\/$/, '')
+    const first = esc(String(record.customer_name ?? '').split(' ')[0])
+    const r = await sendEmail({
+      to: record.customer_email,
+      subject: `Pagamento confirmado — Pedido #${record.order_number}`,
+      html: layout(
+        'Pagamento confirmado',
+        `Olá ${first}, recebemos o pagamento. A sua encomenda segue agora para produção no nosso atelier.`,
+        box('Detalhes do pedido', [['Nº Pedido', `#${esc(record.order_number)}`], ['Total pago', euro(record.total)]]),
+        record.public_token ? { href: `${site}/encomenda/${record.public_token}`, label: 'Acompanhar encomenda' } : undefined,
+      ),
+      text: `Pagamento confirmado para o pedido #${record.order_number} (${euro(record.total)}).`,
+    })
+    if (!r.ok) console.error('e-mail pagamento', r.error)
+  }
+
+  if (record.status === oldRecord?.status) {
     return new Response('ok', { status: 200 })
   }
 

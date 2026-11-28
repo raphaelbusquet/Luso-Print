@@ -28,6 +28,8 @@ import { TermosPage } from './pages/TermosPage'
 import { CookieBanner } from './components/ui/CookieBanner'
 import { MaterialsProvider } from './context/MaterialsContext'
 import { AdminPage } from './pages/AdminPage'
+import { CheckoutPage } from './pages/CheckoutPage'
+import { OrderPage } from './pages/OrderPage'
 
 function HomePage() {
   const [authOpen, setAuthOpen] = useState(false)
@@ -73,6 +75,8 @@ function AppInner() {
       <Route path="/diario" element={<DiarioPage />} />
       <Route path="/diario/:id" element={<DiarioPostPage />} />
       <Route path="/termos" element={<TermosPage />} />
+      <Route path="/checkout" element={<CheckoutPage />} />
+      <Route path="/encomenda/:token" element={<OrderPage />} />
       <Route path="/natal" element={<NatalPage />} />
       <Route path="/empresas" element={<EmpresasPage />} />
       <Route path="/admin" element={<AdminPage />} />

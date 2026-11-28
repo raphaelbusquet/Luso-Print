@@ -1,0 +1,399 @@
+// Checkout da loja. Ações (POST JSON { action, ... }):
+//   config → métodos de pagamento disponíveis e regra de portes
+//   quote  → total calculado no servidor para o cesto
+//   create → grava cliente + encomenda, resgata cupão, envia e-mails; Stripe devolve URL de pagamento
+//   status → resumo público da encomenda (por token)
+//   pay    → nova sessão Stripe para uma encomenda por pagar (por token)
+import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { checkLines, quoteOrder, isPortugal, type CartLine, type Catalog, type Quote } from '../_shared/pricing.ts'
+import {
+  isValidEmail, isValidNif, isValidPhone, isValidPostalCode,
+  normalizeEmail, normalizeNif, normalizePhone, normalizePostalCode,
+} from '../_shared/validation.ts'
+import { sendEmail, layout, box, esc, euro } from '../_shared/email.ts'
+
+const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
+const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!
+const SITE_URL = (Deno.env.get('SITE_URL') ?? 'https://www.lusoprint.com').replace(/\/$/, '')
+const STRIPE_KEY = Deno.env.get('STRIPE_SECRET_KEY') ?? ''
+const MBWAY_PHONE = Deno.env.get('MBWAY_PHONE') ?? ''
+const BANK_IBAN = Deno.env.get('BANK_IBAN') ?? ''
+const BANK_HOLDER = Deno.env.get('BANK_HOLDER') ?? ''
+const ORDER_NOTIFY_EMAIL = Deno.env.get('ORDER_NOTIFY_EMAIL') ?? ''
+const SHIPPING_FLAT = Deno.env.get('SHIPPING_PT_EUR')
+const FREE_SHIPPING_OVER = Number(Deno.env.get('FREE_SHIPPING_OVER_EUR') ?? '70')
+const COUPON_PCT = 0.1
+
+const shippingRule = { flat: SHIPPING_FLAT != null && SHIPPING_FLAT !== '' ? Number(SHIPPING_FLAT) : null, freeOver: FREE_SHIPPING_OVER }
+
+type Method = 'stripe' | 'mbway' | 'transfer'
+const availableMethods = (): Method[] => [
+  ...(STRIPE_KEY ? ['stripe' as const] : []),
+  ...(MBWAY_PHONE ? ['mbway' as const] : []),
+  ...(BANK_IBAN && BANK_HOLDER ? ['transfer' as const] : []),
+]
+const checkoutEnabled = () => availableMethods().length > 0 && shippingRule.flat != null && Number.isFinite(shippingRule.flat)
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+}
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } })
+const fail = (message: string, status = 400, code = 'invalid') => json({ error: code, message }, status)
+
+/* ── Catálogo público (gerado no build do site) ─────────────────────────── */
+let catalogCache: { at: number; data: Catalog | null } = { at: 0, data: null }
+async function getCatalog(): Promise<Catalog | null> {
+  if (catalogCache.data && Date.now() - catalogCache.at < 5 * 60_000) return catalogCache.data
+  try {
+    const res = await fetch(`${SITE_URL}/catalog.json`, { headers: { Accept: 'application/json' } })
+    if (!res.ok) throw new Error(String(res.status))
+    const data = await res.json() as Catalog
+    if (!data?.prices || !data?.promo) throw new Error('formato')
+    catalogCache = { at: Date.now(), data }
+    return data
+  } catch (e) {
+    console.error('catálogo indisponível', e)
+    return catalogCache.data // último bom, se houver; senão tudo fica "a conferir"
+  }
+}
+
+/* ── Cupão ──────────────────────────────────────────────────────────────── */
+const normCoupon = (c: unknown) => (typeof c === 'string' ? c.trim().toUpperCase() : '')
+
+async function couponPct(db: SupabaseClient, code: string): Promise<number> {
+  if (!code || !/^[A-Z0-9-]{4,20}$/.test(code)) return 0
+  const { data } = await db.from('coupons').select('used').eq('code', code).maybeSingle()
+  return data && !data.used ? COUPON_PCT : 0
+}
+
+/* ── Cliente ────────────────────────────────────────────────────────────── */
+type CustomerInput = {
+  name: string; email: string; phone: string; nif?: string
+  address_line: string; postal_code: string; city: string; country?: string
+}
+
+function validateCustomer(c: Partial<CustomerInput> | undefined): string | null {
+  if (!c) return 'Dados em falta.'
+  if (!c.name?.trim() || c.name.length > 120) return 'Indique o nome.'
+  if (!c.email || !isValidEmail(c.email)) return 'E-mail inválido.'
+  if (!c.phone || !isValidPhone(c.phone)) return 'Telefone inválido.'
+  if (c.nif && c.nif.trim() && !isValidNif(c.nif)) return 'NIF inválido.'
+  if (!c.address_line?.trim() || c.address_line.length > 200) return 'Indique a morada.'
+  if (!c.postal_code || !isValidPostalCode(c.postal_code, c.country || 'Portugal')) return 'Código postal inválido (0000-000).'
+  if (!c.city?.trim() || c.city.length > 80) return 'Indique a localidade.'
+  return null
+}
+
+async function upsertCustomer(db: SupabaseClient, c: CustomerInput, userId: string | null) {
+  const email = normalizeEmail(c.email)
+  const country = c.country?.trim() || 'Portugal'
+  const row = {
+    name: c.name.trim(),
+    phone: normalizePhone(c.phone),
+    nif: c.nif?.trim() ? normalizeNif(c.nif) : null,
+    address_line: c.address_line.trim(),
+    postal_code: normalizePostalCode(c.postal_code, country),
+    city: c.city.trim(),
+    country,
+  }
+  const { data: existing } = await db.from('customers').select('id,user_id,nif').eq('email', email).maybeSingle()
+  if (existing) {
+    // Mantém o NIF antigo se desta vez não foi indicado.
+    const update = { ...row, nif: row.nif ?? existing.nif, user_id: existing.user_id ?? userId }
+    const { data, error } = await db.from('customers').update(update).eq('id', existing.id).select().single()
+    if (error) throw error
+    return data
+  }
+  const { data, error } = await db.from('customers').insert({ ...row, email, user_id: userId }).select().single()
+  if (error) throw error
+  return data
+}
+
+/* ── Instruções de pagamento ────────────────────────────────────────────── */
+type OrderRow = {
+  id: string; order_number: string; public_token: string; customer_name: string; customer_email: string
+  items: Array<{ name: string; qty: number; unitPrice?: number; price: number; note?: string }>
+  subtotal: number; discount: number; shipping: number; total: number; coupon_code: string | null
+  status: string; payment_method: string; payment_status: string; created_at: string; paid_at: string | null
+  shipping_address: Record<string, string | null> | null; stripe_session_id: string | null
+}
+
+function paymentInstructions(o: Pick<OrderRow, 'payment_method' | 'order_number' | 'total'>) {
+  if (o.payment_method === 'mbway') {
+    return { method: 'mbway', phone: MBWAY_PHONE, amount: Number(o.total), reference: o.order_number }
+  }
+  if (o.payment_method === 'transfer') {
+    return { method: 'transfer', iban: BANK_IBAN, holder: BANK_HOLDER, amount: Number(o.total), reference: o.order_number }
+  }
+  return { method: o.payment_method, amount: Number(o.total), reference: o.order_number }
+}
+
+const orderUrl = (o: Pick<OrderRow, 'public_token'>) => `${SITE_URL}/encomenda/${o.public_token}`
+
+function publicSummary(o: OrderRow) {
+  return {
+    order_number: o.order_number,
+    created_at: o.created_at,
+    customer_name: o.customer_name,
+    status: o.status,
+    payment_method: o.payment_method,
+    payment_status: o.payment_status,
+    paid_at: o.paid_at,
+    items: (o.items ?? []).map(i => ({ name: i.name, qty: i.qty, unitPrice: i.unitPrice ?? i.price, note: i.note })),
+    subtotal: Number(o.subtotal ?? o.total),
+    discount: Number(o.discount ?? 0),
+    shipping: Number(o.shipping ?? 0),
+    total: Number(o.total),
+    shipping_address: o.shipping_address,
+    instructions: o.payment_status === 'pending' ? paymentInstructions(o) : null,
+  }
+}
+
+/* ── Stripe (API REST, sem SDK) ─────────────────────────────────────────── */
+async function createStripeSession(o: OrderRow): Promise<{ id: string; url: string }> {
+  const itemsText = (o.items ?? []).map(i => `${i.qty}× ${i.name}`).join(', ').slice(0, 480)
+  const form = new URLSearchParams({
+    mode: 'payment',
+    'payment_method_types[0]': 'card',
+    locale: 'pt',
+    customer_email: o.customer_email,
+    client_reference_id: o.id,
+    'metadata[order_id]': o.id,
+    'metadata[order_number]': o.order_number,
+    'payment_intent_data[metadata][order_id]': o.id,
+    'payment_intent_data[description]': `Lusoprint ${o.order_number}`,
+    'line_items[0][quantity]': '1',
+    'line_items[0][price_data][currency]': 'eur',
+    'line_items[0][price_data][unit_amount]': String(Math.round(Number(o.total) * 100)),
+    'line_items[0][price_data][product_data][name]': `Encomenda ${o.order_number}`,
+    'line_items[0][price_data][product_data][description]': itemsText || 'Lusoprint',
+    success_url: `${orderUrl(o)}?pagamento=ok`,
+    cancel_url: `${orderUrl(o)}?pagamento=cancelado`,
+  })
+  const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${STRIPE_KEY}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+      // Mesmo pedido no mesmo minuto (duplo clique) → mesma sessão.
+      'Idempotency-Key': `${o.id}-${Math.floor(Date.now() / 60_000)}`,
+    },
+    body: form,
+  })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data?.error?.message ?? 'Stripe indisponível')
+  return { id: data.id, url: data.url }
+}
+
+/* ── E-mails ────────────────────────────────────────────────────────────── */
+function itemsBox(o: OrderRow) {
+  const rows: [string, string][] = (o.items ?? []).map(i => [
+    `${i.qty}× ${esc(i.name)}${i.note ? `<br><span style="color:#a09488;font-size:11px">${esc(i.note)}</span>` : ''}`,
+    euro((i.unitPrice ?? i.price) * i.qty),
+  ])
+  if (Number(o.discount) > 0) rows.push(['Descontos', `−${euro(o.discount)}`])
+  rows.push(['Portes', Number(o.shipping) > 0 ? euro(o.shipping) : 'Grátis'])
+  rows.push(['<strong>Total</strong>', `<strong>${euro(o.total)}</strong>`])
+  return box(`Encomenda #${esc(o.order_number)}`, rows)
+}
+
+function instructionsBox(o: OrderRow) {
+  if (o.payment_method === 'mbway') {
+    return box('Pagamento por MB WAY', [
+      ['Enviar para', `<strong>${esc(MBWAY_PHONE)}</strong>`],
+      ['Valor', `<strong>${euro(o.total)}</strong>`],
+      ['Mensagem', esc(o.order_number)],
+    ], '<p style="font-size:11px;color:#6b6059;margin:10px 0 0">Começamos a produção assim que o pagamento for confirmado.</p>')
+  }
+  if (o.payment_method === 'transfer') {
+    return box('Pagamento por transferência', [
+      ['IBAN', `<strong>${esc(BANK_IBAN)}</strong>`],
+      ['Titular', esc(BANK_HOLDER)],
+      ['Valor', `<strong>${euro(o.total)}</strong>`],
+      ['Descritivo', esc(o.order_number)],
+    ], '<p style="font-size:11px;color:#6b6059;margin:10px 0 0">Indique o número da encomenda no descritivo. Começamos a produção assim que o pagamento for confirmado.</p>')
+  }
+  return ''
+}
+
+async function sendOrderEmails(o: OrderRow, notes: string | null) {
+  const first = esc(o.customer_name.split(' ')[0])
+  if (o.payment_method !== 'stripe') {
+    const html = layout(
+      'Recebemos a sua encomenda',
+      `Olá ${first}, obrigado pela sua encomenda! Falta só o pagamento — os dados estão abaixo.`,
+      instructionsBox(o) + itemsBox(o),
+      { href: orderUrl(o), label: 'Ver encomenda' },
+    )
+    const text = `Recebemos a sua encomenda #${o.order_number}.\nTotal: ${euro(o.total)}\n` +
+      (o.payment_method === 'mbway' ? `MB WAY para ${MBWAY_PHONE}, mensagem ${o.order_number}.\n` : `Transferência para ${BANK_IBAN} (${BANK_HOLDER}), descritivo ${o.order_number}.\n`) +
+      `Acompanhe em ${orderUrl(o)}`
+    const r = await sendEmail({ to: o.customer_email, subject: `Encomenda #${o.order_number} — dados de pagamento`, html, text })
+    if (!r.ok) console.error('e-mail cliente', r.error)
+  }
+  if (ORDER_NOTIFY_EMAIL) {
+    const html = layout(
+      'Nova encomenda no site',
+      `${esc(o.customer_name)} · ${esc(o.customer_email)} · pagamento: ${esc(o.payment_method)}`,
+      itemsBox(o) + (notes ? box('Observações do cliente', [['', esc(notes)]]) : ''),
+      { href: `${SITE_URL}/admin`, label: 'Abrir admin' },
+    )
+    const r = await sendEmail({
+      to: ORDER_NOTIFY_EMAIL, replyTo: o.customer_email,
+      subject: `Nova encomenda #${o.order_number} — ${euro(o.total)}`, html,
+      text: `Nova encomenda #${o.order_number} de ${o.customer_name} (${o.customer_email}). Total ${euro(o.total)}. Pagamento: ${o.payment_method}.`,
+    })
+    if (!r.ok) console.error('e-mail loja', r.error)
+  }
+}
+
+/* ── Handler ────────────────────────────────────────────────────────────── */
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
+  if (req.method !== 'POST') return fail('Método não suportado.', 405)
+
+  let body: Record<string, unknown>
+  try { body = await req.json() } catch { return fail('JSON inválido.') }
+  const action = body.action
+  const db = createClient(SUPABASE_URL, SERVICE_KEY)
+
+  try {
+    if (action === 'config') {
+      return json({
+        enabled: checkoutEnabled(),
+        methods: availableMethods(),
+        shipping: { flat: shippingRule.flat, freeOver: shippingRule.freeOver },
+      })
+    }
+
+    if (action === 'quote' || action === 'create') {
+      if (!checkoutEnabled()) return fail('O checkout ainda não está disponível.', 503, 'disabled')
+      const lines = body.items as CartLine[]
+      const lineErr = checkLines(lines)
+      if (lineErr) return fail(lineErr)
+      const customer = body.customer as CustomerInput | undefined
+      const country = customer?.country?.trim() || 'Portugal'
+      const code = normCoupon(body.coupon)
+      const pct = await couponPct(db, code)
+      const quote: Quote = quoteOrder({ lines, catalog: await getCatalog(), now: new Date(), couponPct: pct, country, shipping: shippingRule })
+
+      if (action === 'quote') {
+        return json({ quote, coupon: code ? { code, valid: pct > 0 } : null })
+      }
+
+      // ── create ──
+      const custErr = validateCustomer(customer)
+      if (custErr) return fail(custErr)
+      if (!isPortugal(country)) return fail('Por agora só enviamos para Portugal. Para outros países fale connosco pelo WhatsApp.', 400, 'country')
+      if (body.accept_terms !== true) return fail('É preciso aceitar os termos.')
+      const method = body.payment_method as Method
+      if (!availableMethods().includes(method)) return fail('Método de pagamento indisponível.')
+      if (code && pct === 0) return fail('O cupão já foi utilizado ou não é válido.', 409, 'coupon')
+      const notes = typeof body.notes === 'string' && body.notes.trim() ? body.notes.trim().slice(0, 1000) : null
+
+      // Utilizador com sessão (opcional): liga o cliente à conta.
+      let userId: string | null = null
+      const auth = req.headers.get('authorization')
+      if (auth) {
+        const { data } = await createClient(SUPABASE_URL, ANON_KEY, { global: { headers: { Authorization: auth } } }).auth.getUser()
+        userId = data.user?.id ?? null
+      }
+
+      // Resgata o cupão primeiro (atómico); devolve-o se algo falhar a seguir.
+      if (code) {
+        const { data: redeemed } = await db.from('coupons')
+          .update({ used: true, used_at: new Date().toISOString() })
+          .eq('code', code).eq('used', false).select('code')
+        if (!redeemed?.length) return fail('O cupão já foi utilizado.', 409, 'coupon')
+      }
+
+      let order: OrderRow
+      try {
+        const c = await upsertCustomer(db, customer!, userId)
+        const items = quote.lines.map(l => ({
+          name: l.name, qty: l.qty, price: l.price, unitPrice: l.unitPrice,
+          ...(l.productId ? { productId: l.productId } : {}),
+          ...(l.note ? { note: l.note } : {}),
+          ...(l.size ? { size: l.size } : {}),
+          ...(l.mono != null ? { mono: l.mono } : {}),
+          ...(l.letraColorName ? { letraColorName: l.letraColorName } : {}),
+          ...(l.nomeColorName ? { nomeColorName: l.nomeColorName } : {}),
+          ...(typeof l.previewUrl === 'string' && l.previewUrl.startsWith('https://') ? { previewUrl: l.previewUrl } : {}),
+          ...(l.verified ? {} : { priceCheck: true }),
+        }))
+        const { data, error } = await db.from('orders').insert({
+          customer_id: c.id,
+          customer_name: c.name,
+          customer_email: c.email,
+          customer_phone: c.phone,
+          nif: c.nif,
+          shipping_address: { name: c.name, address_line: c.address_line, postal_code: c.postal_code, city: c.city, country: c.country },
+          items,
+          subtotal: quote.subtotal,
+          discount: Math.round((quote.promoSavings + quote.couponDiscount) * 100) / 100,
+          shipping: quote.shipping,
+          coupon_code: code || null,
+          total: quote.total,
+          notes,
+          status: 'received',
+          payment_method: method,
+          payment_status: 'pending',
+          source: 'site',
+          price_check: quote.priceCheck === 'review' ? 'review' : null,
+        }).select().single()
+        if (error) throw error
+        order = data as OrderRow
+
+        if (body.marketing_opt_in === true) {
+          await db.from('newsletter').upsert({
+            email: c.email, status: 'subscribed', consent_at: new Date().toISOString(),
+            source: 'checkout', customer_id: c.id, unsubscribed_at: null,
+          }, { onConflict: 'email' })
+        }
+      } catch (e) {
+        if (code) await db.from('coupons').update({ used: false, used_at: null }).eq('code', code)
+        throw e
+      }
+
+      let redirect: string | null = null
+      if (method === 'stripe') {
+        try {
+          const s = await createStripeSession(order)
+          await db.from('orders').update({ stripe_session_id: s.id }).eq('id', order.id)
+          redirect = s.url
+        } catch (e) {
+          console.error('stripe', e)
+        }
+      }
+
+      await sendOrderEmails(order, notes)
+      return json({ token: order.public_token, order_number: order.order_number, total: Number(order.total), redirect })
+    }
+
+    if (action === 'status' || action === 'pay') {
+      const token = typeof body.token === 'string' ? body.token : ''
+      if (!/^[0-9a-f-]{36}$/i.test(token)) return fail('Encomenda não encontrada.', 404, 'not_found')
+      const { data } = await db.from('orders').select('*').eq('public_token', token).maybeSingle()
+      if (!data) return fail('Encomenda não encontrada.', 404, 'not_found')
+      const order = data as OrderRow
+
+      if (action === 'status') {
+        return json({ order: publicSummary(order), can_pay_online: order.payment_method === 'stripe' && order.payment_status === 'pending' && !!STRIPE_KEY })
+      }
+      if (order.payment_method !== 'stripe' || order.payment_status !== 'pending' || !STRIPE_KEY) {
+        return fail('Esta encomenda não está à espera de pagamento por cartão.', 409, 'not_payable')
+      }
+      const s = await createStripeSession(order)
+      await db.from('orders').update({ stripe_session_id: s.id }).eq('id', order.id)
+      return json({ redirect: s.url })
+    }
+
+    return fail('Ação desconhecida.')
+  } catch (e) {
+    console.error('checkout', e)
+    return fail('Não foi possível concluir. Tente novamente ou fale connosco.', 500, 'server')
+  }
+})

@@ -35,3 +35,23 @@ Sempre nesta ordem:
   Deploy: `supabase functions deploy <slug> --use-api`.
 - Para ver o site localmente antes de publicar: `npm run dev` e abrir o endereço que aparecer.
 - Se o push for recusado por mudanças remotas: `git pull --rebase` e depois `git push`.
+
+## Checkout e pagamentos
+
+- O cesto leva para `/checkout`. O servidor (`supabase/functions/checkout`) recalcula o total e confere os preços
+  contra `/catalog.json`, que o build gera a partir de `src/data/shop.ts`, `src/data/index.ts` e `src/lib/blackFriday.ts`.
+  Mudar preço/promoção nesses ficheiros e publicar já basta.
+- Produtos que não estão no catálogo (ex.: Natal, variantes) são aceites com o preço do site, mas o pedido aparece
+  no admin com "conferir preço".
+- Para uma nova promoção no estilo Black Friday, mudar `BLACK_FRIDAY_WINDOW` e as percentagens em `src/lib/blackFriday.ts`.
+- Métodos de pagamento, portes e dados de MB WAY/IBAN são secrets do Supabase (não estão no código):
+  `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MBWAY_PHONE`, `BANK_IBAN`, `BANK_HOLDER`, `SHIPPING_PT_EUR`,
+  `FREE_SHIPPING_OVER_EUR` (padrão 70), `ORDER_NOTIFY_EMAIL`. Sem eles o site volta ao botão do WhatsApp.
+- Textos novos do checkout usam `t()`; faltam traduções em `src/i18n/messages.json`.
+
+## Newsletter
+
+- Tabela `newsletter` (estado, origem, data do consentimento). Só entra quem marcou a caixa (formulário ou checkout).
+- Cada inscrição/cancelamento sincroniza com os Contatos do Resend (função `sync-resend-contact`, chamada por gatilho).
+  Quem cancela pelo link do e-mail volta como "Cancelado" (função `resend-webhook`).
+- Campanhas: escrever e enviar em resend.com → Broadcasts. Secrets: `RESEND_SEGMENT_ID` (opcional), `RESEND_WEBHOOK_SECRET`.

@@ -20,7 +20,7 @@ const sections = [
       },
       {
         heading: '2. Encomendas',
-        text: 'As encomendas são realizadas através do WhatsApp após selecção dos produtos no website. A Lusoprint reserva-se o direito de recusar ou cancelar encomendas em caso de indisponibilidade de stock, erro de preço ou suspeita de uso fraudulento.',
+        text: 'As encomendas são feitas no website, através do checkout, ou pelo WhatsApp. A encomenda é confirmada após o pagamento, por cartão (processado pelo Stripe), MB WAY ou transferência bancária. A Lusoprint reserva-se o direito de recusar ou cancelar encomendas em caso de indisponibilidade de stock, erro de preço ou suspeita de uso fraudulento.',
       },
       {
         heading: '3. Preços',
@@ -58,7 +58,7 @@ const sections = [
       },
       {
         heading: '2. Dados Recolhidos',
-        text: 'Recolhemos os dados que nos fornece directamente: nome, endereço de e-mail e preferências de personalização. Não recolhemos dados de pagamento — as encomendas são processadas via WhatsApp.',
+        text: 'Recolhemos os dados que nos fornece directamente: nome, endereço de e-mail, telefone, morada de envio, NIF (quando indicado para fatura) e preferências de personalização. Usamos estes dados para processar, enviar e faturar a encomenda. Os pagamentos por cartão são processados pelo Stripe: a Lusoprint não recebe nem guarda os dados do cartão. Só enviamos novidades e promoções a quem der consentimento, que pode ser retirado a qualquer momento.',
       },
       {
         heading: '3. Finalidade do Tratamento',

@@ -8,3 +8,11 @@ entrypoint = "./functions/notify-order-status/index.ts"
 
 [functions.swift-action]
 entrypoint = "./functions/notify-stock/index.ts"
+
+# Chamado pelo Stripe (sem JWT do Supabase); autenticado pela assinatura Stripe-Signature.
+[functions.stripe-webhook]
+verify_jwt = false
+
+# Chamado pelo Resend; autenticado pela assinatura Svix.
+[functions.resend-webhook]
+verify_jwt = false

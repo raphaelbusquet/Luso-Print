@@ -1,5 +1,7 @@
 import { translate as t, translateOrderNote } from '../../i18n/translate'
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useCheckoutConfig } from '../../lib/checkout'
 import { useCart } from '../../context/CartContext'
 import { ALL_SHOP_PRODUCTS } from '../../data/shop'
 import { ProductModal } from './ProductModal'
@@ -12,6 +14,8 @@ export function CartDrawer({ open, onClose }: Props) {
   const [couponInput, setCouponInput] = useState('')
   const [couponState, setCouponState] = useState<'idle' | 'loading' | 'valid' | 'invalid' | 'used' | 'error'>('idle')
   const [selectedProduct, setSelectedProduct] = useState<ShopProduct | null>(null)
+  const checkout = useCheckoutConfig()
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (couponCode) setCouponState('valid')
@@ -345,12 +349,31 @@ export function CartDrawer({ open, onClose }: Props) {
               <span className="serif" style={{ fontSize: 30 }}>{t("€")}{t(finalTotal)}</span>
             </div>
 
-            <button
-              onClick={handleOrder}
-              className="btn btn-solid"
-              style={{ width: '100%', justifyContent: 'center', borderRadius: 999, padding: '14px 20px' }}
-            >{t("Encomendar via WhatsApp ")}<span className="arr">{t("→")}</span>
-            </button>
+            {checkout?.enabled ? (
+              <>
+                <button
+                  onClick={() => { onClose(); navigate('/checkout') }}
+                  className="btn btn-solid"
+                  style={{ width: '100%', justifyContent: 'center', borderRadius: 999, padding: '14px 20px' }}
+                >{t("Finalizar encomenda ")}<span className="arr">{t("→")}</span>
+                </button>
+                <button
+                  onClick={handleOrder}
+                  style={{
+                    marginTop: 10, width: '100%', background: 'none', border: '1px solid var(--rule)', borderRadius: 999,
+                    cursor: 'pointer', fontSize: 11, color: 'var(--ink-soft)', padding: '11px 16px',
+                    letterSpacing: '0.14em', textTransform: 'uppercase', fontFamily: 'inherit',
+                  }}
+                >{t("Prefiro encomendar pelo WhatsApp")}</button>
+              </>
+            ) : (
+              <button
+                onClick={handleOrder}
+                className="btn btn-solid"
+                style={{ width: '100%', justifyContent: 'center', borderRadius: 999, padding: '14px 20px' }}
+              >{t("Encomendar via WhatsApp ")}<span className="arr">{t("→")}</span>
+              </button>
+            )}
             <button
               onClick={clearCart}
               style={{
