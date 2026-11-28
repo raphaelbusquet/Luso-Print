@@ -7,6 +7,7 @@ import { OrdersAdmin } from '../components/admin/OrdersAdmin'
 import { CustomersAdmin } from '../components/admin/CustomersAdmin'
 import { NewsletterAdmin } from '../components/admin/NewsletterAdmin'
 import { useIsAdmin } from '../hooks/useIsAdmin'
+import { MfaGate } from '../components/admin/MfaGate'
 
 type User = { id: string; email?: string }
 
@@ -127,6 +128,7 @@ export function AdminPage() {
   }
 
   return (
+    <MfaGate email={user?.email}>
     <div style={{ minHeight: '100vh', background: 'var(--linen)' }}>
 
       {/* Top bar */}
@@ -397,5 +399,6 @@ export function AdminPage() {
         </>)}
       </div>
     </div>
+    </MfaGate>
   )
 }
