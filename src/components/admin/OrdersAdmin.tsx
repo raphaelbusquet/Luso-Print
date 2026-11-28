@@ -12,6 +12,7 @@ import {
   Badge, Modal, Field, CustomerForm, emptyCustomerDraft, validateCustomerDraft, draftToRow,
   type CustomerDraft,
 } from './ui'
+import { OrdersKanban } from './OrdersKanban'
 
 const stepIndex = (status: string) => ORDER_STEPS.findIndex(s => s.id === status)
 
@@ -555,6 +556,13 @@ export function OrdersAdmin({
   const [search, setSearch] = useState('')
   const [payFilter, setPayFilter] = useState<PayFilter>('all')
   const [shipFilter, setShipFilter] = useState<ShipFilter>('all')
+  const [view, setView] = useState<'list' | 'kanban'>(() => {
+    try { return localStorage.getItem('lp_admin_orders_view') === 'kanban' ? 'kanban' : 'list' } catch { return 'list' }
+  })
+  const changeView = (v: 'list' | 'kanban') => {
+    setView(v)
+    try { localStorage.setItem('lp_admin_orders_view', v) } catch { /* sem storage */ }
+  }
   const [selected, setSelected] = useState<Order | null>(null)
   const [showAdd, setShowAdd] = useState(false)
 
@@ -583,7 +591,7 @@ export function OrdersAdmin({
   }, [orders, payFilter])
 
   const filtered = orders.filter(o => {
-    if (!matchesPay(o, payFilter) || !matchesShip(o, shipFilter)) return false
+    if (view === 'list' && (!matchesPay(o, payFilter) || !matchesShip(o, shipFilter))) return false
     const q = search.trim().toLowerCase()
     return !q || o.customer_name.toLowerCase().includes(q)
       || o.customer_email.toLowerCase().includes(q)
@@ -620,10 +628,19 @@ export function OrdersAdmin({
             style={{ ...inputStyle, padding: '11px 14px 11px 40px', borderRadius: 8 }}
           />
         </div>
+        <div role="group" aria-label="Visualização" style={{ display: 'flex', border: '1px solid var(--rule)', borderRadius: 8, overflow: 'hidden', flexShrink: 0 }}>
+          {(['list', 'kanban'] as const).map(v => (
+            <button key={v} onClick={() => changeView(v)} aria-pressed={view === v} style={{
+              padding: '10px 16px', border: 'none', cursor: 'pointer', fontFamily: 'inherit',
+              fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase',
+              background: view === v ? 'var(--ink)' : 'var(--paper)', color: view === v ? '#fff' : 'var(--ink-soft)',
+            }}>{v === 'list' ? 'Lista' : 'Kanban'}</button>
+          ))}
+        </div>
         <button onClick={() => setShowAdd(true)} style={{ ...primaryButton(), borderRadius: 8 }}>+ Novo pedido</button>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
+      {view === 'list' && <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
         {([
           ['Pagamento', [['all', 'Todos'], ['pending', 'Por pagar'], ['paid', 'Pagos']], payFilter, setPayFilter, payCounts],
           ['Envio', [['all', 'Todos'], ['not_shipped', 'Por enviar'], ['shipped', 'Enviados'], ['delivered', 'Entregues'], ['not_delivered', 'Não entregues']], shipFilter, setShipFilter, shipCounts],
@@ -635,10 +652,16 @@ export function OrdersAdmin({
             ))}
           </div>
         ))}
-      </div>
+      </div>}
 
       {loading ? (
         <div style={{ color: 'var(--ink-mute)', fontSize: 13, padding: '40px 0' }}>A carregar…</div>
+      ) : view === 'kanban' ? (
+        <OrdersKanban
+          orders={filtered}
+          onOpen={setSelected}
+          onUpdated={o => setOrders(prev => prev.map(x => x.id === o.id ? o : x))}
+        />
       ) : filtered.length === 0 ? (
         <div style={{ color: 'var(--ink-mute)', fontSize: 13, padding: '40px 0', textAlign: 'center' }}>
           {search || payFilter !== 'all' || shipFilter !== 'all' ? 'Nenhum pedido encontrado.' : 'Nenhum pedido ainda.'}
