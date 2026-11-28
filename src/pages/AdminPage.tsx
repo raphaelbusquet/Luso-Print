@@ -5,8 +5,7 @@ import { useMaterials } from '../context/MaterialsContext'
 import { MATERIALS } from '../data/materials'
 import { VISUAL_COLORS } from '../data/shop'
 import { OrdersAdmin } from '../components/admin/OrdersAdmin'
-
-const ADMIN_EMAIL = 'raphaelbusquet@outlook.com'
+import { useIsAdmin } from '../hooks/useIsAdmin'
 
 type User = { id: string; email?: string }
 
@@ -25,7 +24,7 @@ export function AdminPage() {
     })
   }, [])
 
-  const isAdmin = user?.email === ADMIN_EMAIL
+  const { isAdmin, checked: adminChecked } = useIsAdmin(user?.id)
 
   const pendingKey = (material: string, color: string) => `${material}:${color}`
 
@@ -75,7 +74,7 @@ export function AdminPage() {
     return base + delta
   })()
 
-  if (!authChecked) return null
+  if (!authChecked || !adminChecked) return null
 
   if (!isAdmin) {
     return (
@@ -179,7 +178,7 @@ export function AdminPage() {
               Gestão de materiais
             </div>
             <div style={{ fontSize: 12, color: 'var(--ink-mute)' }}>
-              {user.email}
+              {user?.email}
             </div>
           </div>
 

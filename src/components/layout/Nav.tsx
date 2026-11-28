@@ -5,6 +5,7 @@ import { NAV_LINKS } from '../../data'
 import { supabase } from '../../lib/supabase'
 import { useFavorites } from '../../context/FavoritesContext'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import { useIsAdmin } from '../../hooks/useIsAdmin'
 import type { User } from '@supabase/supabase-js'
 
 type NavProps = {
@@ -31,6 +32,7 @@ export function Nav({ onOpenAuth, onOpenCart, onOpenFavorites, cartCount = 0 }: 
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const { isAdmin } = useIsAdmin(user?.id)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -212,7 +214,7 @@ export function Nav({ onOpenAuth, onOpenCart, onOpenFavorites, cartCount = 0 }: 
                     onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--ink)')}
                     onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--ink-soft)')}
                   >{t("Imagens Geradas")}</Link>
-                  {t(user.email === 'raphaelbusquet@outlook.com' && (
+                  {isAdmin && (
                     <Link
                       to="/admin"
                       onClick={() => setDropdownOpen(false)}
@@ -225,7 +227,7 @@ export function Nav({ onOpenAuth, onOpenCart, onOpenFavorites, cartCount = 0 }: 
                       onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--ink)')}
                       onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--ink-soft)')}
                     >{t("Admin")}</Link>
-                  ))}
+                  )}
                   <button
                     onClick={handleSignOut}
                     style={{
@@ -320,9 +322,9 @@ export function Nav({ onOpenAuth, onOpenCart, onOpenFavorites, cartCount = 0 }: 
               {t(user ? (
                 <>
                   <Link to="/perfil" onClick={() => setMenuOpen(false)} style={{ fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>{t("Perfil")}</Link>
-                  {t(user.email === 'raphaelbusquet@outlook.com' && (
+                  {isAdmin && (
                     <Link to="/admin" onClick={() => setMenuOpen(false)} style={{ fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>{t("Admin")}</Link>
-                  ))}
+                  )}
                   <button onClick={() => { handleSignOut(); setMenuOpen(false) }} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-soft)', fontFamily: 'inherit' }}>{t("Sair")}</button>
                 </>
               ) : (

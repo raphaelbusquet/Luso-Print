@@ -1,0 +1,10 @@
+# Config mínima do Supabase CLI para este projeto.
+# Os webhooks antigos apontam para slugs gerados pelo painel; aqui ligamos
+# cada slug à pasta com nome legível, para `supabase functions deploy <slug>`.
+project_id = "site-luso-print"
+
+[functions.quick-worker]
+entrypoint = "./functions/notify-order-status/index.ts"
+
+[functions.swift-action]
+entrypoint = "./functions/notify-stock/index.ts"

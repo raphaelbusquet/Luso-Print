@@ -199,7 +199,7 @@ Produtos do tipo letreiro gerado por IA existem como imagens guardadas no perfil
 
 5. **Se produto é novo**: tag `'NOVO'`. Remover após ~4 semanas.
 
-6. **Admin — disponibilidade**: na página `/admin`, ativar as combinações de cor + material disponíveis para o novo produto (guarda em Supabase, tabela `material_availability`).
+6. **Admin — disponibilidade**: na página `/admin`, ativar as combinações de cor + material disponíveis para o novo produto (guarda em Supabase, tabela `material_colors`).
 
 7. **Verificar na loja**: abrir `/loja`, filtrar pelo universo, confirmar que o produto aparece, abre modal, imagens carregam, filtro de cor funciona.
 

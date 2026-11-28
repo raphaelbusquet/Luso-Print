@@ -88,15 +88,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const applyCoupon = async (code: string): Promise<CouponStatus> => {
     const normalized = code.trim().toUpperCase()
     try {
-      const { data, error } = await supabase
-        .from('coupons')
-        .select('used')
-        .eq('code', normalized)
-        .single()
-      if (error || !data) return 'invalid'
-      if (data.used) return 'used'
+      const { data, error } = await supabase.functions.invoke('coupon', {
+        body: { action: 'check', code: normalized },
+      })
+      if (error || !data) return 'error'
+      if (data.status === 'used') return 'used'
+      if (data.status !== 'valid') return 'invalid'
       setCouponCode(normalized)
-      setDiscount(0.1)
+      setDiscount(typeof data.discount === 'number' ? data.discount : 0.1)
       return 'valid'
     } catch {
       return 'error'
@@ -107,10 +106,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const markCouponUsed = async () => {
     if (!couponCode) return
-    await supabase
-      .from('coupons')
-      .update({ used: true, used_at: new Date().toISOString() })
-      .eq('code', couponCode)
+    await supabase.functions.invoke('coupon', { body: { action: 'redeem', code: couponCode } })
     removeCoupon()
   }
 
