@@ -7,12 +7,11 @@ import { FavoritesProvider } from './context/FavoritesContext'
 import { Announce } from './components/layout/Announce'
 import { Nav } from './components/layout/Nav'
 import { Footer } from './components/layout/Footer'
-import { FeaturedProfessionalProducts } from './components/sections/FeaturedProfessionalProducts'
-import { BlackFridayBand } from './components/sections/BlackFridayBand'
+import { SeasonalHero } from './components/sections/SeasonalHero'
 import { Universos } from './components/sections/Universos'
 import { Edito } from './components/sections/Edito'
 import { Empresas } from './components/sections/Empresas'
-import { EmpresasPage } from './pages/EmpresasPage'
+import { BeautyPage, EmpresasPage } from './pages/EmpresasPage'
 import { NatalPage } from './pages/NatalPage'
 import { Diario } from './components/sections/Diario'
 import { Newsletter } from './components/sections/Newsletter'
@@ -46,8 +45,7 @@ function HomePage() {
         onOpenFavorites={() => setFavsOpen(true)}
         cartCount={count}
       />
-      <BlackFridayBand />
-      <FeaturedProfessionalProducts />
+      <SeasonalHero />
       <Universos />
       <Empresas />
       <Edito />
@@ -78,6 +76,7 @@ function AppInner() {
       <Route path="/checkout" element={<CheckoutPage />} />
       <Route path="/encomenda/:token" element={<OrderPage />} />
       <Route path="/natal" element={<NatalPage />} />
+      <Route path="/beauty" element={<BeautyPage />} />
       <Route path="/empresas" element={<EmpresasPage />} />
       <Route path="/admin" element={<AdminPage />} />
     </Routes>

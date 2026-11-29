@@ -4,6 +4,20 @@ import { Link } from 'react-router-dom'
 import { UNIVERSOS } from '../../data'
 import { useIsMobile } from '../../hooks/useIsMobile'
 
+const christmasCollection = {
+  id: 'natal',
+  nome: 'Natal',
+  cnt: 7,
+  img: '/assets/products/natal/placa-feliz-natal-2.png',
+  overlay: 'rgba(48, 71, 55, 0.25)',
+  href: '/natal',
+}
+
+const cards = [christmasCollection, ...UNIVERSOS.map(universe => ({
+  ...universe,
+  href: `/loja/${universe.id}`,
+}))]
+
 const layouts = [
   { col: 'span 4', row: 'span 2' },
   { col: 'span 4', row: 'span 1' },
@@ -12,8 +26,6 @@ const layouts = [
   { col: 'span 4', row: 'span 1' },
   { col: 'span 4', row: 'span 1' },
   { col: 'span 4', row: 'span 1' },
-  { col: 'span 6', row: 'span 1' },
-  { col: 'span 6', row: 'span 1' },
 ]
 
 export function Universos() {
@@ -41,7 +53,7 @@ export function Universos() {
           gridAutoRows: 'minmax(160px, auto)',
           gap: 14,
         }}>
-          {t(UNIVERSOS.map((u, i) => {
+          {t(cards.map((u, i) => {
             const lay = layouts[i] ?? { col: 'span 4', row: 'span 1' }
             const isH = hovered === u.id
             const isTall = lay.row.includes('2')
@@ -49,7 +61,7 @@ export function Universos() {
             return (
               <Link
                 key={u.id}
-                to={`/loja/${u.id}`}
+                to={u.href}
                 onMouseEnter={() => setHovered(u.id)}
                 onMouseLeave={() => setHovered(null)}
                 style={{
@@ -124,7 +136,7 @@ export function Universos() {
                 <div style={{
                   position: 'absolute', top: 18, left: 22, color: 'rgba(255,255,255,0.85)',
                   fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 14,
-                }}>{t("—— 0")}{t(i + 1)}
+                }}>{t("—— ")}{t(String(i + 1).padStart(2, '0'))}
                 </div>
               </Link>
             )

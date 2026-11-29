@@ -1,4 +1,3 @@
-import { blackFridayPriceLabel } from '../lib/blackFriday'
 import { translate as t } from '../i18n/translate'
 import { useState, useEffect } from 'react'
 import { useParams, useSearchParams, Link } from 'react-router-dom'
@@ -14,7 +13,6 @@ import { FavoritesDrawer } from '../components/ui/FavoritesDrawer'
 import { ProductModal } from '../components/ui/ProductModal'
 import { useIsMobile } from '../hooks/useIsMobile'
 import type { ShopProduct } from '../data/shop'
-import { blackFridayPrice, isBlackFridayActive } from '../lib/blackFriday'
 
 const TAG_COLOR: Record<string, string> = {
   'NOVO':            'var(--terracotta)',
@@ -37,7 +35,6 @@ function ShopCard({ product: p, onOpen }: { product: ShopProduct; onOpen: () => 
   const { isFav, toggle } = useFavorites()
   const [hover, setHover] = useState(false)
   const fav = isFav(p.id)
-  const salePrice = blackFridayPrice(p.price, p.id)
 
 
   return (
@@ -91,12 +88,12 @@ function ShopCard({ product: p, onOpen }: { product: ShopProduct; onOpen: () => 
           <HeartIcon filled={fav} />
         </button>
 
-        <button type="button" className="catalog-details" onClick={event => { event.stopPropagation(); onOpen() }} aria-label={t(`Ver detalhes de ${p.name}`)}>{t("Ver detalhes")}</button>
+        <button type="button" className="catalog-details" onClick={event => { event.stopPropagation(); onOpen() }} aria-label={t(`Ver detalhes de ${p.name}`)}>{t(p.quoteOnly ? 'Pedir orçamento' : ['bebes-bubble-layers', 'familia-funko'].includes(p.id) ? 'Escolher opções' : 'Ver detalhes')}</button>
       </div>
 
-      <div style={{ marginTop: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+      <div className="catalog-card-info">
         <button type="button" onClick={onOpen} className="serif" style={{ padding: 0, border: 0, background: 'transparent', color: 'inherit', textAlign: 'left', cursor: 'pointer', fontSize: 17, lineHeight: 1.2 }}>{t(p.name)}</button>
-        <div style={{ fontFamily: 'var(--serif)', fontSize: 17, flexShrink: 0, textAlign: 'right' }}>{t(p.quoteOnly ? 'Sob consulta' : p.comingSoon ? 'Em breve' : isBlackFridayActive() && salePrice < p.price ? <><s style={{ fontSize: 13, opacity: 0.55 }}>€{p.price}</s><br /><strong style={{ color: 'var(--terracotta)', fontWeight: 500 }}>{blackFridayPriceLabel(p.price, salePrice)}</strong></> : `${['bebes-bubble-layers', 'familia-funko'].includes(p.id) ? 'Desde ' : ''}€${p.price}`)}</div>
+        <div style={{ fontFamily: 'var(--serif)', fontSize: 17, flexShrink: 0, textAlign: 'right' }}>{t(p.quoteOnly ? 'Sob consulta' : p.comingSoon ? 'Em breve' : `${['bebes-bubble-layers', 'familia-funko'].includes(p.id) ? 'Desde ' : ''}€${p.price}`)}</div>
       </div>
     </div>
   )

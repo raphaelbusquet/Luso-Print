@@ -1,8 +1,7 @@
-import { blackFridayPriceLabel } from '../../lib/blackFriday'
+import { formatPrice } from '../../lib/formatPrice'
 import { translate as t } from '../../i18n/translate'
 import { NAIL_BITS } from '../../data/nail-bits'
 import { useState } from 'react'
-import { blackFridayNailKitPrice, isBlackFridayActive } from '../../lib/blackFriday'
 
 const KITS = [
   { id: 'master', name: 'Kit Master', detail: 'O kit mais completo', contents: '1 dedo didático 3D · 6 modelos de unha · 5 brocas com suporte · 2 lixas' },
@@ -48,13 +47,10 @@ export function NailKitOptions({ kit, onKitChange }: { kit: NailKitVersion; onKi
   const includedCount = kit === 'master' ? 5 : kit === 'pro' ? 4 : 2
   const included = selectedBits.slice(0, includedCount)
   const selectedKit = KITS.find(option => option.id === kit)!
-  const regularPrice = size === 20 ? NAIL_KIT_PRICES[kit][20] : NAIL_KIT_PRICES.master[size]
-  const price = regularPrice === null ? null : blackFridayNailKitPrice(regularPrice, size)
-  const hasSecondUnitOffer = isBlackFridayActive() && kit === 'master' && size === 15
-  const secondUnitPrice = hasSecondUnitOffer && price !== null ? Math.round(price * 90) / 100 : price
+  const price = size === 20 ? NAIL_KIT_PRICES[kit][20] : NAIL_KIT_PRICES.master[size]
   const extraCost = extrasCount * 7
   const personalizationCost = personalization === 'none' ? 0 : 10
-  const kitsTotal = (price ?? 0) + (quantity > 1 ? (secondUnitPrice ?? 0) : 0) + Math.max(0, quantity - 2) * (price ?? 0)
+  const kitsTotal = (price ?? 0) * quantity
   const total = kitsTotal + quantity * (extraCost + personalizationCost)
   const money = (value: number) => `€${value.toFixed(2).replace('.', ',')}`
   const bitsReady = included.length === includedCount
@@ -64,7 +60,7 @@ export function NailKitOptions({ kit, onKitChange }: { kit: NailKitVersion; onKi
   const personalisationLabel = personalization === 'none'
     ? t('Sem personalização')
     : `${t('Nome ou logótipo (+€10)')}${customName.trim() ? ` — ${customName.trim()}` : ''}. ${t('Ao finalizar no WhatsApp, confirme o nome ou envie a imagem do seu logótipo. O acréscimo é de €10.')}`
-  const message = `${t('Olá! Gostaria de encomendar')} ${quantity} × Kit Nail Instrutor — ${t(selectedKit.name)}, ${size} cm.\n${quantity > 1 ? `${t('1.ª unidade')}: ${money(price ?? 0)} · ${t('2.ª unidade')}: ${money(secondUnitPrice ?? 0)}.\n` : ''}${t('Cor da unha:')} ${t(nailColor)}.\n${t('Cor das brocas:')} ${t(bitColor)}.\n${t('Brocas incluídas:')} ${includedNames}.\n${t('Extras:')} ${extraNames || t('Nenhum')} (${money(extraCost)} ${t('por kit')}).\n${t('Personalização:')} ${personalisationLabel}.\n${t('Total:')} ${money(total)}.`
+  const message = `${t('Olá! Gostaria de encomendar')} ${quantity} × Kit Nail Instrutor — ${t(selectedKit.name)}, ${size} cm.\n${quantity > 1 ? `${t('1.ª unidade')}: ${money(price ?? 0)} · ${t('2.ª unidade')}: ${money(price ?? 0)}.\n` : ''}${t('Cor da unha:')} ${t(nailColor)}.\n${t('Cor das brocas:')} ${t(bitColor)}.\n${t('Brocas incluídas:')} ${includedNames}.\n${t('Extras:')} ${extraNames || t('Nenhum')} (${money(extraCost)} ${t('por kit')}).\n${t('Personalização:')} ${personalisationLabel}.\n${t('Total:')} ${money(total)}.`
   const contact = `https://wa.me/351928419522?text=${encodeURIComponent(message)}`
 
   return (
@@ -123,21 +119,7 @@ export function NailKitOptions({ kit, onKitChange }: { kit: NailKitVersion; onKi
           </div>
         </fieldset>
       ))}
-      {hasSecondUnitOffer ? (
-        <label style={{ display: 'grid', gap: 8, marginBottom: 20, fontSize: 14 }}>
-          {t('Escolha a sua opção')}
-          <select
-            value={quantity}
-            onChange={event => setQuantity(Number(event.target.value))}
-            style={{ width: '100%', padding: 8, font: 'inherit', border: '1px solid var(--rule)', borderRadius: 4 }}
-          >
-            <option value={1}>{t('1 unidade')} · {money(price ?? 0)}</option>
-            <option value={2}>{t('2 unidades')} · {money((price ?? 0) + (secondUnitPrice ?? 0))} ({t('2.ª unidade')}: {money(secondUnitPrice ?? 0)})</option>
-          </select>
-        </label>
-      ) : (
-        <label style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 20px', fontSize: 14 }}>{t('Quantidade')}<input type="number" min={1} step={1} value={quantity} onChange={event => setQuantity(Math.max(1, Math.floor(Number(event.target.value) || 1)))} style={{ width: 72, padding: 8, border: '1px solid var(--rule)', borderRadius: 4, font: 'inherit' }} /></label>
-      )}
+      <label style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '0 0 20px', fontSize: 14 }}>{t('Quantidade')}<input type="number" min={1} step={1} value={quantity} onChange={event => setQuantity(Math.max(1, Math.floor(Number(event.target.value) || 1)))} style={{ width: 72, padding: 8, border: '1px solid var(--rule)', borderRadius: 4, font: 'inherit' }} /></label>
       <fieldset style={{ border: '1px solid var(--rule)', padding: 16, margin: '24px 0', borderRadius: 6 }}>
         <legend style={{ fontSize: 14 }}>{t("Escolha as ")}{t(includedCount)}{t(" brocas incluídas")}</legend>
         <p aria-live="polite" style={{ fontSize: 12, color: 'var(--ink-soft)' }}>{t(included.length)}{t(" de ")}{t(includedCount)}{t(" selecionadas · 10 modelos disponíveis")}</p>
@@ -185,7 +167,7 @@ export function NailKitOptions({ kit, onKitChange }: { kit: NailKitVersion; onKi
       </fieldset>
       <div aria-live="polite" style={{ background: 'var(--linen)', padding: 16, borderRadius: 6, marginBottom: 20, lineHeight: 1.8, fontSize: 14 }}>
         <strong>{t(selectedKit.name)}{t(" · ")}{t(size)}{t(" cm")}</strong>
-        <div>{t("Kits: ")}{price !== regularPrice && regularPrice !== null && <s style={{ color: 'var(--ink-mute)', marginRight: 8 }}>{t(money(regularPrice))}</s>}{blackFridayPriceLabel(regularPrice ?? 0, price ?? 0)}{quantity > 1 && ` + ${money(secondUnitPrice ?? 0)} (${t('2.ª unidade')}${hasSecondUnitOffer ? ' · 10% OFF sobre a primeira' : ''})`}{quantity > 2 && ` + ${money((price ?? 0) * (quantity - 2))}`}</div>
+        <div>{t("Kits: ")}{formatPrice(price ?? 0)}{quantity > 1 && ` + ${money(price ?? 0)} (${t('2.ª unidade')})`}{quantity > 2 && ` + ${money((price ?? 0) * (quantity - 2))}`}</div>
         <div>{t("Extras: ")}{t(extrasCount)}{t(" brocas · ")}{t(money(extraCost))}</div>
         <div>{t("Personalização: ")}{t(money(personalizationCost))}</div>
         <div style={{ borderTop: '1px solid var(--rule)', marginTop: 10, paddingTop: 10, fontSize: 20 }}>{t("Total: ")}{t(money(total))}</div>

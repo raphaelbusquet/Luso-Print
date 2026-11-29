@@ -1,8 +1,7 @@
-import { blackFridayPrice, blackFridayPriceLabel } from '../lib/blackFriday'
+import { formatPrice } from '../lib/formatPrice'
 import { ProductOverlay } from '../components/ui/ProductOverlay'
 import { translate as t } from '../i18n/translate'
 import { NatalOrnamentos } from '../components/sections/NatalOrnamentos'
-import { NatalGrinch } from '../components/sections/NatalGrinch'
 import { NatalPresepio } from '../components/sections/NatalPresepio'
 import { NatalPlaca } from '../components/sections/NatalPlaca'
 import { NatalArvoreVela } from '../components/sections/NatalArvoreVela'
@@ -21,14 +20,13 @@ import { useCart } from '../context/CartContext'
 import { useIsMobile } from '../hooks/useIsMobile'
 
 const NATAL_ITEMS = [
-  { id: 'bolas', title: 'Bola de Natal Vazada', price: blackFridayPriceLabel(10, blackFridayPrice(10)), image: '/assets/products/natal/bola-natal-vazada-1.png', Detail: NatalProducts },
-  { id: 'ornamentos', title: 'Ornamentos para Árvore de Natal', price: blackFridayPriceLabel(10, blackFridayPrice(10)), image: '/assets/products/natal/ornamentos-arvore-2.png', Detail: NatalOrnamentos },
-  { id: 'mini-arvore', title: 'Miniárvore de Natal', price: 'Desde ' + blackFridayPriceLabel(10, blackFridayPrice(10)), image: '/assets/products/natal/mini-arvore-atual-1.png', Detail: NatalMiniArvore },
-  { id: 'porta-retrato', title: 'Porta-retrato Árvore de Natal', price: 'Desde ' + blackFridayPriceLabel(6, blackFridayPrice(6)), image: '/assets/products/natal/porta-retrato-arvore-1.png', Detail: NatalPortaRetrato },
-  { id: 'vela', title: 'Árvore de Natal para Vela', price: blackFridayPriceLabel(6.49, blackFridayPrice(6.49)), image: '/assets/products/natal/arvore-natal-vela-1.png', Detail: NatalArvoreVela },
-  { id: 'placa', title: 'Placa Feliz Natal', price: blackFridayPriceLabel(8.49, blackFridayPrice(8.49)), image: '/assets/products/natal/placa-feliz-natal-2.png', Detail: NatalPlaca },
-  { id: 'presepio', title: 'Presépio de Natal', price: blackFridayPriceLabel(16, blackFridayPrice(16)), image: '/assets/products/natal/presepio-1.png', Detail: NatalPresepio },
-  { id: 'grinch', title: 'Suporte de Parede Grinch', price: blackFridayPriceLabel(26, blackFridayPrice(26)), image: '/assets/products/natal/suporte-parede-grinch.png', Detail: NatalGrinch },
+  { id: 'bolas', title: 'Bola de Natal Vazada', price: formatPrice(10), image: '/assets/products/natal/bola-natal-vazada-1.png', Detail: NatalProducts },
+  { id: 'ornamentos', title: 'Ornamentos para Árvore de Natal', price: formatPrice(10), image: '/assets/products/natal/ornamentos-arvore-2.png', Detail: NatalOrnamentos },
+  { id: 'mini-arvore', title: 'Miniárvore de Natal', price: 'Desde ' + formatPrice(10), image: '/assets/products/natal/mini-arvore-atual-1.png', Detail: NatalMiniArvore },
+  { id: 'porta-retrato', title: 'Porta-retrato Árvore de Natal', price: 'Desde ' + formatPrice(6), image: '/assets/products/natal/porta-retrato-arvore-1.png', Detail: NatalPortaRetrato },
+  { id: 'vela', title: 'Árvore de Natal para Vela', price: formatPrice(6.49), image: '/assets/products/natal/arvore-natal-vela-1.png', Detail: NatalArvoreVela },
+  { id: 'placa', title: 'Placa Feliz Natal', price: formatPrice(8.49), image: '/assets/products/natal/placa-feliz-natal-2.png', Detail: NatalPlaca },
+  { id: 'presepio', title: 'Presépio de Natal', price: formatPrice(16), image: '/assets/products/natal/presepio-1.png', Detail: NatalPresepio },
 ]
 
 export function NatalPage() {
@@ -70,7 +68,7 @@ export function NatalPage() {
                       <img src={item.image} alt={t(item.title)} style={{ display: 'block', width: '100%', aspectRatio: '4/5', objectFit: 'contain', background: 'var(--linen)', borderRadius: 4 }} />
                       <span className="catalog-details">{t('Ver detalhes')}</span>
                     </span>
-                    <span style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '4px 8px', marginTop: 12 }}>
+                    <span className="catalog-card-info">
                       <span className="serif" style={{ fontSize: 18, lineHeight: 1.2 }}>{t(item.title)}</span>
                       <span className="serif" style={{ fontSize: 18, whiteSpace: 'nowrap' }}>{t(item.price)}</span>
                     </span>
@@ -87,7 +85,6 @@ export function NatalPage() {
               <NatalArvoreVela />
               <NatalPlaca />
               <NatalPresepio />
-              <NatalGrinch />
             </>
           )}
         </section>

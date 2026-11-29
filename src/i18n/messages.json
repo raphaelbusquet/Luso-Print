@@ -671,17 +671,17 @@
     "Lisbona, Portogallo",
     "Lisbon, Portugal"
   ],
-  "Envios gratuitos para Portugal em encomendas acima de €70": [
-    "Envío gratuito a Portugal en pedidos superiores a 70 €",
-    "Livraison gratuite au Portugal pour les commandes de plus de 70 €",
-    "Spedizione gratuita in Portogallo per ordini superiori a 70 €",
-    "Free shipping to Portugal on orders over €70"
+  "Envios gratuitos para Portugal em encomendas acima de €90": [
+    "Envío gratuito a Portugal en pedidos superiores a 90 €",
+    "Livraison gratuite au Portugal pour les commandes de plus de 90 €",
+    "Spedizione gratuita in Portogallo per ordini superiori a 90 €",
+    "Free shipping to Portugal on orders over €90"
   ],
-  "Portugal · Envios grátis acima de €70": [
-    "Portugal · Envío gratis a partir de 70 €",
-    "Portugal · Livraison offerte au-delà de 70 €",
-    "Portogallo · Spedizione gratis oltre 70 €",
-    "Portugal · Free shipping on orders over €70"
+  "Portugal · Envios grátis acima de €90": [
+    "Portugal · Envío gratis en pedidos superiores a 90 €",
+    "Portugal · Livraison offerte au-delà de 90 €",
+    "Portogallo · Spedizione gratis oltre 90 €",
+    "Portugal · Free shipping on orders over €90"
   ],
   "01 — Por universos": [
     "01 — Por universos",
@@ -4037,6 +4037,126 @@
     "La tua famiglia in una versione ricca di personalità. Scegli una composizione con una, due, tre o quattro persone per creare un articolo personalizzato su misura.",
     "Your family in a version full of character. Choose an arrangement with one, two, three or four people to create your own personalised piece."
   ],
+  "Ver coleção de Natal": [
+    "Ver colección de Navidad",
+    "Voir la collection de Noël",
+    "Vedi la collezione di Natale",
+    "View the Christmas collection"
+  ],
+  "Peças de Natal para decorar a casa e oferecer.": [
+    "Piezas navideñas para decorar la casa y regalar.",
+    "Des créations de Noël pour décorer la maison et offrir.",
+    "Creazioni natalizie per decorare la casa e da regalare.",
+    "Christmas pieces to decorate your home and give as gifts."
+  ],
+  "Peças didáticas ampliadas para demonstrações de técnicas de unhas.": [
+    "Piezas didácticas ampliadas para demostrar técnicas de uñas.",
+    "Pièces pédagogiques agrandies pour présenter les techniques de manucure.",
+    "Modelli didattici ingranditi per dimostrare le tecniche di manicure.",
+    "Oversized teaching models for demonstrating nail techniques."
+  ],
+  "Conhecer o Kit Nail Instrutor": [
+    "Descubrir el Kit Nail Instrutor",
+    "Découvrir le Kit Nail Instrutor",
+    "Scopri il Kit Nail Instrutor",
+    "Explore the Nail Instructor Kit"
+  ],
+  "Escolher opções": [
+    "Elegir opciones",
+    "Choisir les options",
+    "Scegli le opzioni",
+    "Choose options"
+  ],
+  "Pedir orçamento": [
+    "Pedir presupuesto",
+    "Demander un devis",
+    "Richiedi un preventivo",
+    "Request a quote"
+  ],
+  "Kit 3D Padrão Standard — Côncavo e Convexo": [
+    "Kit 3D estándar — Cóncavo y convexo",
+    "Kit 3D standard — Concave et convexe",
+    "Kit 3D standard — Concavo e convesso",
+    "Standard 3D Kit — Concave and Convex"
+  ],
+  "Kit didático com três modelos de unha em 3D: standard, côncavo e convexo. As peças ampliadas ajudam a comparar os perfis durante demonstrações e formações.": [
+    "Kit didáctico con tres modelos de uña en 3D: estándar, cóncavo y convexo. Las piezas ampliadas permiten comparar los perfiles en demostraciones y formaciones.",
+    "Kit pédagogique avec trois modèles d’ongle en 3D : standard, concave et convexe. Les pièces agrandies aident à comparer les profils lors des démonstrations et formations.",
+    "Kit didattico con tre modelli di unghia in 3D: standard, concavo e convesso. I modelli ingranditi aiutano a confrontare i profili durante le dimostrazioni e i corsi.",
+    "Teaching kit with three 3D nail models: standard, concave, and convex. The enlarged pieces make it easier to compare profiles in demonstrations and training."
+  ],
+  "Kit Podologia — Doenças Fúngicas": [
+    "Kit de podología — Enfermedades fúngicas",
+    "Kit de podologie — Affections fongiques",
+    "Kit di podologia — Patologie fungine",
+    "Podiatry Kit — Fungal Nail Conditions"
+  ],
+  "Kit didático com seis modelos 3D de dedos do pé. Cada peça representa uma alteração diferente da unha associada a doenças fúngicas, para comparação visual em aulas e demonstrações de podologia.": [
+    "Kit didáctico con seis modelos 3D de dedos del pie. Cada pieza representa una alteración distinta de la uña asociada a enfermedades fúngicas para su comparación visual en clases y demostraciones de podología.",
+    "Kit pédagogique de six modèles 3D d’orteils. Chaque pièce représente une modification différente de l’ongle associée à une affection fongique, à comparer en cours et en démonstration de podologie.",
+    "Kit didattico con sei modelli 3D di dita del piede. Ogni pezzo rappresenta una diversa alterazione dell’unghia associata a patologie fungine, per il confronto visivo durante lezioni e dimostrazioni di podologia.",
+    "Teaching kit with six 3D toe models. Each piece shows a different nail change associated with fungal conditions, for visual comparison in podiatry lessons and demonstrations."
+  ],
+  "Produtos para nail designers": [
+    "Productos para profesionales de uñas",
+    "Produits pour les professionnels de l’onglerie",
+    "Prodotti per nail designer",
+    "Products for nail artists"
+  ],
+  "Peças didáticas e acessórios para formação, demonstrações e atendimento.": [
+    "Piezas didácticas y accesorios para formación, demostraciones y atención al cliente.",
+    "Supports pédagogiques et accessoires pour les formations, les démonstrations et les rendez-vous clients.",
+    "Modelli didattici e accessori per corsi, dimostrazioni e appuntamenti con i clienti.",
+    "Teaching models and accessories for training, demonstrations, and client appointments."
+  ],
+  "Explorar Beauty & Formação": [
+    "Explorar Belleza y Formación",
+    "Découvrir Beauté et Formation",
+    "Esplora Beauty e Formazione",
+    "Explore Beauty & Training"
+  ],
+  "A nossa história": [
+    "Nuestra historia",
+    "Notre histoire",
+    "La nostra storia",
+    "Our story"
+  ],
+  "A LusoPrint nasceu num cantinho da nossa casa, em Lisboa. É no nosso atelier que desenhamos e imprimimos em 3D peças para a casa, presentes e projetos personalizados.": [
+    "LusoPrint nació en un rincón de nuestra casa en Lisboa. En nuestro taller diseñamos e imprimimos en 3D piezas para el hogar, regalos y proyectos personalizados.",
+    "LusoPrint est née dans un coin de notre maison, à Lisbonne. Dans notre atelier, nous concevons et imprimons en 3D des objets pour la maison, des cadeaux et des projets personnalisés.",
+    "LusoPrint è nata in un angolo della nostra casa, a Lisbona. Nel nostro laboratorio progettiamo e stampiamo in 3D oggetti per la casa, regali e progetti personalizzati.",
+    "LusoPrint started in a corner of our home in Lisbon. In our studio, we design and 3D-print pieces for the home, gifts, and custom projects."
+  ],
+  "Como embalamos": [
+    "Cómo embalamos",
+    "Comment nous emballons",
+    "Come imballiamo",
+    "How we pack your order"
+  ],
+  "Preparamos cada encomenda com cuidado e protegemos as peças para a viagem.": [
+    "Preparamos cada pedido con cuidado y protegemos las piezas para el viaje.",
+    "Nous préparons chaque commande avec soin et protégeons les pièces pour le transport.",
+    "Prepariamo ogni ordine con cura e proteggiamo i pezzi per il trasporto.",
+    "We prepare each order with care and protect the pieces for their journey."
+  ],
+  "Envios internacionais": [
+    "Envíos internacionales",
+    "Livraison internationale",
+    "Spedizioni internazionali",
+    "International shipping"
+  ],
+  "Enviamos para fora de Portugal. Indica-nos o país e o código postal para confirmarmos a disponibilidade, o valor dos portes e o prazo antes de encomendares.": [
+    "Enviamos fuera de Portugal. Indícanos el país y el código postal para confirmar la disponibilidad, el coste y el plazo antes del pedido.",
+    "Nous livrons hors du Portugal. Indiquez-nous le pays et le code postal pour confirmer la disponibilité, les frais et le délai avant de commander.",
+    "Spediamo fuori dal Portogallo. Indicaci il Paese e il codice postale per confermare disponibilità, costi e tempi prima di ordinare.",
+    "We ship outside Portugal. Tell us your country and postcode so we can confirm availability, shipping costs, and delivery times before you order."
+  ],
+  "Consultar envio pelo WhatsApp": [
+    "Consultar envío por WhatsApp",
+    "Se renseigner sur la livraison par WhatsApp",
+    "Chiedi informazioni sulla spedizione via WhatsApp",
+    "Ask about shipping on WhatsApp"
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -5387,29 +5507,29 @@
     "lisbona, portogallo",
     "lisbon, portugal"
   ],
-  "ENVIOS GRATUITOS PARA PORTUGAL EM ENCOMENDAS ACIMA DE €70": [
-    "ENVÍO GRATUITO A PORTUGAL EN PEDIDOS SUPERIORES A 70 €",
-    "LIVRAISON GRATUITE AU PORTUGAL POUR LES COMMANDES DE PLUS DE 70 €",
-    "SPEDIZIONE GRATUITA IN PORTOGALLO PER ORDINI SUPERIORI A 70 €",
-    "FREE SHIPPING TO PORTUGAL ON ORDERS OVER €70"
+  "ENVIOS GRATUITOS PARA PORTUGAL EM ENCOMENDAS ACIMA DE €90": [
+    "ENVÍO GRATUITO A PORTUGAL EN PEDIDOS SUPERIORES A 90 €",
+    "LIVRAISON GRATUITE AU PORTUGAL POUR LES COMMANDES DE PLUS DE 90 €",
+    "SPEDIZIONE GRATUITA IN PORTOGALLO PER ORDINI SUPERIORI A 90 €",
+    "FREE SHIPPING TO PORTUGAL ON ORDERS OVER €90"
   ],
-  "envios gratuitos para portugal em encomendas acima de €70": [
-    "envío gratuito a portugal en pedidos superiores a 70 €",
-    "livraison gratuite au portugal pour les commandes de plus de 70 €",
-    "spedizione gratuita in portogallo per ordini superiori a 70 €",
-    "free shipping to portugal on orders over €70"
+  "envios gratuitos para portugal em encomendas acima de €90": [
+    "envío gratuito a portugal en pedidos superiores a 90 €",
+    "livraison gratuite au portugal pour les commandes de plus de 90 €",
+    "spedizione gratuita in portogallo per ordini superiori a 90 €",
+    "free shipping to portugal on orders over €90"
   ],
-  "PORTUGAL · ENVIOS GRÁTIS ACIMA DE €70": [
-    "PORTUGAL · ENVÍO GRATIS A PARTIR DE 70 €",
-    "PORTUGAL · LIVRAISON OFFERTE AU-DELÀ DE 70 €",
-    "PORTOGALLO · SPEDIZIONE GRATIS OLTRE 70 €",
-    "PORTUGAL · FREE SHIPPING ON ORDERS OVER €70"
+  "PORTUGAL · ENVIOS GRÁTIS ACIMA DE €90": [
+    "PORTUGAL · ENVÍO GRATIS EN PEDIDOS SUPERIORES A 90 €",
+    "PORTUGAL · LIVRAISON OFFERTE AU-DELÀ DE 90 €",
+    "PORTOGALLO · SPEDIZIONE GRATIS OLTRE 90 €",
+    "PORTUGAL · FREE SHIPPING ON ORDERS OVER €90"
   ],
-  "portugal · envios grátis acima de €70": [
-    "portugal · envío gratis a partir de 70 €",
-    "portugal · livraison offerte au-delà de 70 €",
-    "portogallo · spedizione gratis oltre 70 €",
-    "portugal · free shipping on orders over €70"
+  "portugal · envios grátis acima de €90": [
+    "portugal · envío gratis en pedidos superiores a 90 €",
+    "portugal · livraison offerte au-delà de 90 €",
+    "portogallo · spedizione gratis oltre 90 €",
+    "portugal · free shipping on orders over €90"
   ],
   "01 — POR UNIVERSOS": [
     "01 — POR UNIVERSOS",
@@ -11620,6 +11740,246 @@
     "votre famille dans une version pleine de personnalité. choisissez une composition avec une, deux, trois ou quatre personnes pour créer une pièce personnalisée à votre image.",
     "la tua famiglia in una versione ricca di personalità. scegli una composizione con una, due, tre o quattro persone per creare un articolo personalizzato su misura.",
     "your family in a version full of character. choose an arrangement with one, two, three or four people to create your own personalised piece."
+  ],
+  "VER COLEÇÃO DE NATAL": [
+    "VER COLECCIÓN DE NAVIDAD",
+    "VOIR LA COLLECTION DE NOËL",
+    "VEDI LA COLLEZIONE DI NATALE",
+    "VIEW THE CHRISTMAS COLLECTION"
+  ],
+  "ver coleção de natal": [
+    "ver colección de navidad",
+    "voir la collection de noël",
+    "vedi la collezione di natale",
+    "view the christmas collection"
+  ],
+  "PEÇAS DE NATAL PARA DECORAR A CASA E OFERECER.": [
+    "PIEZAS NAVIDEÑAS PARA DECORAR LA CASA Y REGALAR.",
+    "DES CRÉATIONS DE NOËL POUR DÉCORER LA MAISON ET OFFRIR.",
+    "CREAZIONI NATALIZIE PER DECORARE LA CASA E DA REGALARE.",
+    "CHRISTMAS PIECES TO DECORATE YOUR HOME AND GIVE AS GIFTS."
+  ],
+  "peças de natal para decorar a casa e oferecer.": [
+    "piezas navideñas para decorar la casa y regalar.",
+    "des créations de noël pour décorer la maison et offrir.",
+    "creazioni natalizie per decorare la casa e da regalare.",
+    "christmas pieces to decorate your home and give as gifts."
+  ],
+  "PEÇAS DIDÁTICAS AMPLIADAS PARA DEMONSTRAÇÕES DE TÉCNICAS DE UNHAS.": [
+    "PIEZAS DIDÁCTICAS AMPLIADAS PARA DEMOSTRAR TÉCNICAS DE UÑAS.",
+    "PIÈCES PÉDAGOGIQUES AGRANDIES POUR PRÉSENTER LES TECHNIQUES DE MANUCURE.",
+    "MODELLI DIDATTICI INGRANDITI PER DIMOSTRARE LE TECNICHE DI MANICURE.",
+    "OVERSIZED TEACHING MODELS FOR DEMONSTRATING NAIL TECHNIQUES."
+  ],
+  "peças didáticas ampliadas para demonstrações de técnicas de unhas.": [
+    "piezas didácticas ampliadas para demostrar técnicas de uñas.",
+    "pièces pédagogiques agrandies pour présenter les techniques de manucure.",
+    "modelli didattici ingranditi per dimostrare le tecniche di manicure.",
+    "oversized teaching models for demonstrating nail techniques."
+  ],
+  "CONHECER O KIT NAIL INSTRUTOR": [
+    "DESCUBRIR EL KIT NAIL INSTRUTOR",
+    "DÉCOUVRIR LE KIT NAIL INSTRUTOR",
+    "SCOPRI IL KIT NAIL INSTRUTOR",
+    "EXPLORE THE NAIL INSTRUCTOR KIT"
+  ],
+  "conhecer o kit nail instrutor": [
+    "descubrir el kit nail instrutor",
+    "découvrir le kit nail instrutor",
+    "scopri il kit nail instrutor",
+    "explore the nail instructor kit"
+  ],
+  "ESCOLHER OPÇÕES": [
+    "ELEGIR OPCIONES",
+    "CHOISIR LES OPTIONS",
+    "SCEGLI LE OPZIONI",
+    "CHOOSE OPTIONS"
+  ],
+  "escolher opções": [
+    "elegir opciones",
+    "choisir les options",
+    "scegli le opzioni",
+    "choose options"
+  ],
+  "PEDIR ORÇAMENTO": [
+    "PEDIR PRESUPUESTO",
+    "DEMANDER UN DEVIS",
+    "RICHIEDI UN PREVENTIVO",
+    "REQUEST A QUOTE"
+  ],
+  "pedir orçamento": [
+    "pedir presupuesto",
+    "demander un devis",
+    "richiedi un preventivo",
+    "request a quote"
+  ],
+  "KIT 3D PADRÃO STANDARD — CÔNCAVO E CONVEXO": [
+    "KIT 3D ESTÁNDAR — CÓNCAVO Y CONVEXO",
+    "KIT 3D STANDARD — CONCAVE ET CONVEXE",
+    "KIT 3D STANDARD — CONCAVO E CONVESSO",
+    "STANDARD 3D KIT — CONCAVE AND CONVEX"
+  ],
+  "kit 3d padrão standard — côncavo e convexo": [
+    "kit 3d estándar — cóncavo y convexo",
+    "kit 3d standard — concave et convexe",
+    "kit 3d standard — concavo e convesso",
+    "standard 3d kit — concave and convex"
+  ],
+  "KIT DIDÁTICO COM TRÊS MODELOS DE UNHA EM 3D: STANDARD, CÔNCAVO E CONVEXO. AS PEÇAS AMPLIADAS AJUDAM A COMPARAR OS PERFIS DURANTE DEMONSTRAÇÕES E FORMAÇÕES.": [
+    "KIT DIDÁCTICO CON TRES MODELOS DE UÑA EN 3D: ESTÁNDAR, CÓNCAVO Y CONVEXO. LAS PIEZAS AMPLIADAS PERMITEN COMPARAR LOS PERFILES EN DEMOSTRACIONES Y FORMACIONES.",
+    "KIT PÉDAGOGIQUE AVEC TROIS MODÈLES D’ONGLE EN 3D : STANDARD, CONCAVE ET CONVEXE. LES PIÈCES AGRANDIES AIDENT À COMPARER LES PROFILS LORS DES DÉMONSTRATIONS ET FORMATIONS.",
+    "KIT DIDATTICO CON TRE MODELLI DI UNGHIA IN 3D: STANDARD, CONCAVO E CONVESSO. I MODELLI INGRANDITI AIUTANO A CONFRONTARE I PROFILI DURANTE LE DIMOSTRAZIONI E I CORSI.",
+    "TEACHING KIT WITH THREE 3D NAIL MODELS: STANDARD, CONCAVE, AND CONVEX. THE ENLARGED PIECES MAKE IT EASIER TO COMPARE PROFILES IN DEMONSTRATIONS AND TRAINING."
+  ],
+  "kit didático com três modelos de unha em 3d: standard, côncavo e convexo. as peças ampliadas ajudam a comparar os perfis durante demonstrações e formações.": [
+    "kit didáctico con tres modelos de uña en 3d: estándar, cóncavo y convexo. las piezas ampliadas permiten comparar los perfiles en demostraciones y formaciones.",
+    "kit pédagogique avec trois modèles d’ongle en 3d : standard, concave et convexe. les pièces agrandies aident à comparer les profils lors des démonstrations et formations.",
+    "kit didattico con tre modelli di unghia in 3d: standard, concavo e convesso. i modelli ingranditi aiutano a confrontare i profili durante le dimostrazioni e i corsi.",
+    "teaching kit with three 3d nail models: standard, concave, and convex. the enlarged pieces make it easier to compare profiles in demonstrations and training."
+  ],
+  "KIT PODOLOGIA — DOENÇAS FÚNGICAS": [
+    "KIT DE PODOLOGÍA — ENFERMEDADES FÚNGICAS",
+    "KIT DE PODOLOGIE — AFFECTIONS FONGIQUES",
+    "KIT DI PODOLOGIA — PATOLOGIE FUNGINE",
+    "PODIATRY KIT — FUNGAL NAIL CONDITIONS"
+  ],
+  "kit podologia — doenças fúngicas": [
+    "kit de podología — enfermedades fúngicas",
+    "kit de podologie — affections fongiques",
+    "kit di podologia — patologie fungine",
+    "podiatry kit — fungal nail conditions"
+  ],
+  "KIT DIDÁTICO COM SEIS MODELOS 3D DE DEDOS DO PÉ. CADA PEÇA REPRESENTA UMA ALTERAÇÃO DIFERENTE DA UNHA ASSOCIADA A DOENÇAS FÚNGICAS, PARA COMPARAÇÃO VISUAL EM AULAS E DEMONSTRAÇÕES DE PODOLOGIA.": [
+    "KIT DIDÁCTICO CON SEIS MODELOS 3D DE DEDOS DEL PIE. CADA PIEZA REPRESENTA UNA ALTERACIÓN DISTINTA DE LA UÑA ASOCIADA A ENFERMEDADES FÚNGICAS PARA SU COMPARACIÓN VISUAL EN CLASES Y DEMOSTRACIONES DE PODOLOGÍA.",
+    "KIT PÉDAGOGIQUE DE SIX MODÈLES 3D D’ORTEILS. CHAQUE PIÈCE REPRÉSENTE UNE MODIFICATION DIFFÉRENTE DE L’ONGLE ASSOCIÉE À UNE AFFECTION FONGIQUE, À COMPARER EN COURS ET EN DÉMONSTRATION DE PODOLOGIE.",
+    "KIT DIDATTICO CON SEI MODELLI 3D DI DITA DEL PIEDE. OGNI PEZZO RAPPRESENTA UNA DIVERSA ALTERAZIONE DELL’UNGHIA ASSOCIATA A PATOLOGIE FUNGINE, PER IL CONFRONTO VISIVO DURANTE LEZIONI E DIMOSTRAZIONI DI PODOLOGIA.",
+    "TEACHING KIT WITH SIX 3D TOE MODELS. EACH PIECE SHOWS A DIFFERENT NAIL CHANGE ASSOCIATED WITH FUNGAL CONDITIONS, FOR VISUAL COMPARISON IN PODIATRY LESSONS AND DEMONSTRATIONS."
+  ],
+  "kit didático com seis modelos 3d de dedos do pé. cada peça representa uma alteração diferente da unha associada a doenças fúngicas, para comparação visual em aulas e demonstrações de podologia.": [
+    "kit didáctico con seis modelos 3d de dedos del pie. cada pieza representa una alteración distinta de la uña asociada a enfermedades fúngicas para su comparación visual en clases y demostraciones de podología.",
+    "kit pédagogique de six modèles 3d d’orteils. chaque pièce représente une modification différente de l’ongle associée à une affection fongique, à comparer en cours et en démonstration de podologie.",
+    "kit didattico con sei modelli 3d di dita del piede. ogni pezzo rappresenta una diversa alterazione dell’unghia associata a patologie fungine, per il confronto visivo durante lezioni e dimostrazioni di podologia.",
+    "teaching kit with six 3d toe models. each piece shows a different nail change associated with fungal conditions, for visual comparison in podiatry lessons and demonstrations."
+  ],
+  "PRODUTOS PARA NAIL DESIGNERS": [
+    "PRODUCTOS PARA PROFESIONALES DE UÑAS",
+    "PRODUITS POUR LES PROFESSIONNELS DE L’ONGLERIE",
+    "PRODOTTI PER NAIL DESIGNER",
+    "PRODUCTS FOR NAIL ARTISTS"
+  ],
+  "produtos para nail designers": [
+    "productos para profesionales de uñas",
+    "produits pour les professionnels de l’onglerie",
+    "prodotti per nail designer",
+    "products for nail artists"
+  ],
+  "PEÇAS DIDÁTICAS E ACESSÓRIOS PARA FORMAÇÃO, DEMONSTRAÇÕES E ATENDIMENTO.": [
+    "PIEZAS DIDÁCTICAS Y ACCESORIOS PARA FORMACIÓN, DEMOSTRACIONES Y ATENCIÓN AL CLIENTE.",
+    "SUPPORTS PÉDAGOGIQUES ET ACCESSOIRES POUR LES FORMATIONS, LES DÉMONSTRATIONS ET LES RENDEZ-VOUS CLIENTS.",
+    "MODELLI DIDATTICI E ACCESSORI PER CORSI, DIMOSTRAZIONI E APPUNTAMENTI CON I CLIENTI.",
+    "TEACHING MODELS AND ACCESSORIES FOR TRAINING, DEMONSTRATIONS, AND CLIENT APPOINTMENTS."
+  ],
+  "peças didáticas e acessórios para formação, demonstrações e atendimento.": [
+    "piezas didácticas y accesorios para formación, demostraciones y atención al cliente.",
+    "supports pédagogiques et accessoires pour les formations, les démonstrations et les rendez-vous clients.",
+    "modelli didattici e accessori per corsi, dimostrazioni e appuntamenti con i clienti.",
+    "teaching models and accessories for training, demonstrations, and client appointments."
+  ],
+  "EXPLORAR BEAUTY & FORMAÇÃO": [
+    "EXPLORAR BELLEZA Y FORMACIÓN",
+    "DÉCOUVRIR BEAUTÉ ET FORMATION",
+    "ESPLORA BEAUTY E FORMAZIONE",
+    "EXPLORE BEAUTY & TRAINING"
+  ],
+  "explorar beauty & formação": [
+    "explorar belleza y formación",
+    "découvrir beauté et formation",
+    "esplora beauty e formazione",
+    "explore beauty & training"
+  ],
+  "A NOSSA HISTÓRIA": [
+    "NUESTRA HISTORIA",
+    "NOTRE HISTOIRE",
+    "LA NOSTRA STORIA",
+    "OUR STORY"
+  ],
+  "a nossa história": [
+    "nuestra historia",
+    "notre histoire",
+    "la nostra storia",
+    "our story"
+  ],
+  "A LUSOPRINT NASCEU NUM CANTINHO DA NOSSA CASA, EM LISBOA. É NO NOSSO ATELIER QUE DESENHAMOS E IMPRIMIMOS EM 3D PEÇAS PARA A CASA, PRESENTES E PROJETOS PERSONALIZADOS.": [
+    "LUSOPRINT NACIÓ EN UN RINCÓN DE NUESTRA CASA EN LISBOA. EN NUESTRO TALLER DISEÑAMOS E IMPRIMIMOS EN 3D PIEZAS PARA EL HOGAR, REGALOS Y PROYECTOS PERSONALIZADOS.",
+    "LUSOPRINT EST NÉE DANS UN COIN DE NOTRE MAISON, À LISBONNE. DANS NOTRE ATELIER, NOUS CONCEVONS ET IMPRIMONS EN 3D DES OBJETS POUR LA MAISON, DES CADEAUX ET DES PROJETS PERSONNALISÉS.",
+    "LUSOPRINT È NATA IN UN ANGOLO DELLA NOSTRA CASA, A LISBONA. NEL NOSTRO LABORATORIO PROGETTIAMO E STAMPIAMO IN 3D OGGETTI PER LA CASA, REGALI E PROGETTI PERSONALIZZATI.",
+    "LUSOPRINT STARTED IN A CORNER OF OUR HOME IN LISBON. IN OUR STUDIO, WE DESIGN AND 3D-PRINT PIECES FOR THE HOME, GIFTS, AND CUSTOM PROJECTS."
+  ],
+  "a lusoprint nasceu num cantinho da nossa casa, em lisboa. é no nosso atelier que desenhamos e imprimimos em 3d peças para a casa, presentes e projetos personalizados.": [
+    "lusoprint nació en un rincón de nuestra casa en lisboa. en nuestro taller diseñamos e imprimimos en 3d piezas para el hogar, regalos y proyectos personalizados.",
+    "lusoprint est née dans un coin de notre maison, à lisbonne. dans notre atelier, nous concevons et imprimons en 3d des objets pour la maison, des cadeaux et des projets personnalisés.",
+    "lusoprint è nata in un angolo della nostra casa, a lisbona. nel nostro laboratorio progettiamo e stampiamo in 3d oggetti per la casa, regali e progetti personalizzati.",
+    "lusoprint started in a corner of our home in lisbon. in our studio, we design and 3d-print pieces for the home, gifts, and custom projects."
+  ],
+  "COMO EMBALAMOS": [
+    "CÓMO EMBALAMOS",
+    "COMMENT NOUS EMBALLONS",
+    "COME IMBALLIAMO",
+    "HOW WE PACK YOUR ORDER"
+  ],
+  "como embalamos": [
+    "cómo embalamos",
+    "comment nous emballons",
+    "come imballiamo",
+    "how we pack your order"
+  ],
+  "PREPARAMOS CADA ENCOMENDA COM CUIDADO E PROTEGEMOS AS PEÇAS PARA A VIAGEM.": [
+    "PREPARAMOS CADA PEDIDO CON CUIDADO Y PROTEGEMOS LAS PIEZAS PARA EL VIAJE.",
+    "NOUS PRÉPARONS CHAQUE COMMANDE AVEC SOIN ET PROTÉGEONS LES PIÈCES POUR LE TRANSPORT.",
+    "PREPARIAMO OGNI ORDINE CON CURA E PROTEGGIAMO I PEZZI PER IL TRASPORTO.",
+    "WE PREPARE EACH ORDER WITH CARE AND PROTECT THE PIECES FOR THEIR JOURNEY."
+  ],
+  "preparamos cada encomenda com cuidado e protegemos as peças para a viagem.": [
+    "preparamos cada pedido con cuidado y protegemos las piezas para el viaje.",
+    "nous préparons chaque commande avec soin et protégeons les pièces pour le transport.",
+    "prepariamo ogni ordine con cura e proteggiamo i pezzi per il trasporto.",
+    "we prepare each order with care and protect the pieces for their journey."
+  ],
+  "ENVIOS INTERNACIONAIS": [
+    "ENVÍOS INTERNACIONALES",
+    "LIVRAISON INTERNATIONALE",
+    "SPEDIZIONI INTERNAZIONALI",
+    "INTERNATIONAL SHIPPING"
+  ],
+  "envios internacionais": [
+    "envíos internacionales",
+    "livraison internationale",
+    "spedizioni internazionali",
+    "international shipping"
+  ],
+  "ENVIAMOS PARA FORA DE PORTUGAL. INDICA-NOS O PAÍS E O CÓDIGO POSTAL PARA CONFIRMARMOS A DISPONIBILIDADE, O VALOR DOS PORTES E O PRAZO ANTES DE ENCOMENDARES.": [
+    "ENVIAMOS FUERA DE PORTUGAL. INDÍCANOS EL PAÍS Y EL CÓDIGO POSTAL PARA CONFIRMAR LA DISPONIBILIDAD, EL COSTE Y EL PLAZO ANTES DEL PEDIDO.",
+    "NOUS LIVRONS HORS DU PORTUGAL. INDIQUEZ-NOUS LE PAYS ET LE CODE POSTAL POUR CONFIRMER LA DISPONIBILITÉ, LES FRAIS ET LE DÉLAI AVANT DE COMMANDER.",
+    "SPEDIAMO FUORI DAL PORTOGALLO. INDICACI IL PAESE E IL CODICE POSTALE PER CONFERMARE DISPONIBILITÀ, COSTI E TEMPI PRIMA DI ORDINARE.",
+    "WE SHIP OUTSIDE PORTUGAL. TELL US YOUR COUNTRY AND POSTCODE SO WE CAN CONFIRM AVAILABILITY, SHIPPING COSTS, AND DELIVERY TIMES BEFORE YOU ORDER."
+  ],
+  "enviamos para fora de portugal. indica-nos o país e o código postal para confirmarmos a disponibilidade, o valor dos portes e o prazo antes de encomendares.": [
+    "enviamos fuera de portugal. indícanos el país y el código postal para confirmar la disponibilidad, el coste y el plazo antes del pedido.",
+    "nous livrons hors du portugal. indiquez-nous le pays et le code postal pour confirmer la disponibilité, les frais et le délai avant de commander.",
+    "spediamo fuori dal portogallo. indicaci il paese e il codice postale per confermare disponibilità, costi e tempi prima di ordinare.",
+    "we ship outside portugal. tell us your country and postcode so we can confirm availability, shipping costs, and delivery times before you order."
+  ],
+  "CONSULTAR ENVIO PELO WHATSAPP": [
+    "CONSULTAR ENVÍO POR WHATSAPP",
+    "SE RENSEIGNER SUR LA LIVRAISON PAR WHATSAPP",
+    "CHIEDI INFORMAZIONI SULLA SPEDIZIONE VIA WHATSAPP",
+    "ASK ABOUT SHIPPING ON WHATSAPP"
+  ],
+  "consultar envio pelo whatsapp": [
+    "consultar envío por whatsapp",
+    "se renseigner sur la livraison par whatsapp",
+    "chiedi informazioni sulla spedizione via whatsapp",
+    "ask about shipping on whatsapp"
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

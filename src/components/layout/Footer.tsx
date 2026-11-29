@@ -25,6 +25,7 @@ const FOOTER_COLS: [string, FooterLink[]][] = [
   ]],
   ['Apoio', [
     { label: 'Envios e Trocas', to: '/termos' },
+    { label: 'Envios internacionais', to: '/#envios-internacionais' },
     { label: 'Termos legais',   to: '/termos' },
     { label: 'Privacidade',     to: '/termos' },
     { label: 'Contacto',        to: '/#contacto' },

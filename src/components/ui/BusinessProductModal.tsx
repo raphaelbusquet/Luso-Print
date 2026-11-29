@@ -1,4 +1,4 @@
-import { blackFridayPriceLabel } from '../../lib/blackFriday'
+import { formatPrice } from '../../lib/formatPrice'
 import { translate as t } from '../../i18n/translate'
 import { useState } from 'react'
 import { BUSINESS_SOLUTIONS, businessContact } from '../../data/empresas'
@@ -6,7 +6,6 @@ import { NailKitGallery } from './NailKitGallery'
 import { NailKitOptions, type NailKitVersion } from './NailKitOptions'
 import { ProductOverlay } from './ProductOverlay'
 import { useIsMobile } from '../../hooks/useIsMobile'
-import { blackFridayBusinessPrice, isBlackFridayActive } from '../../lib/blackFriday'
 
 type Solution = (typeof BUSINESS_SOLUTIONS)[number]
 
@@ -29,9 +28,8 @@ export function BusinessProductModal({ solution, onClose }: { solution: Solution
   const [organizerQty, setOrganizerQty] = useState(1)
   const [plateColor, setPlateColor] = useState('')
   const [nameColor, setNameColor] = useState('')
-  const organizerPrice = blackFridayBusinessPrice('price' in solution && typeof solution.price === 'number' ? solution.price : 0)
-  const organizerSecondPrice = solution.id === 'organizador-atendimento-f1' && isBlackFridayActive() ? 8.9 : organizerPrice
-  const organizerTotal = organizerPrice + (organizerQty > 1 ? organizerSecondPrice : 0) + Math.max(0, organizerQty - 2) * organizerPrice
+  const organizerPrice = 'price' in solution && typeof solution.price === 'number' ? solution.price : 0
+  const organizerTotal = organizerPrice * organizerQty
   const organizerMessage = encodeURIComponent(`Olá! Gostaria de encomendar ${organizerQty} × ${solution.title}. Cor da placa: ${plateColor || 'por escolher'}. Cor do nome: ${nameColor || 'por escolher'}. Total indicado: €${organizerTotal.toFixed(2).replace('.', ',')}.`)
   const colorsReady = Boolean(plateColor && nameColor)
   return (
@@ -54,10 +52,14 @@ export function BusinessProductModal({ solution, onClose }: { solution: Solution
               ))}
         </div>
         <div>
-              <p className="kicker" style={{ color: 'var(--ink-mute)', marginTop: 20 }}>{t(['kit-nail-instrutor', 'kit-pedi-instrutor'].includes(solution.id) ? 'FORMAÇÃO & DEMONSTRAÇÃO' : 'À MEDIDA DA SUA MARCA')}</p>
+              <p className="kicker" style={{ color: 'var(--ink-mute)', marginTop: 20 }}>{t(['kit-nail-instrutor', 'kit-pedi-instrutor', 'kit-3d-standard', 'kit-podologia'].includes(solution.id) ? 'FORMAÇÃO & DEMONSTRAÇÃO' : 'À MEDIDA DA SUA MARCA')}</p>
               <h2 className="serif" style={{ fontWeight: 400, fontSize: 34, margin: '12px 0' }}>{t(solution.title)}</h2>
               {t('price' in solution && solution.price !== undefined && (
-                <p style={{ fontFamily: 'var(--serif)', fontSize: 28, margin: '0 0 12px' }}>{blackFridayBusinessPrice(solution.price) < solution.price && <s style={{ fontSize: 18, color: 'var(--ink-mute)', marginRight: 10 }}>€{solution.price}</s>}<span style={{ color: blackFridayBusinessPrice(solution.price) < solution.price ? 'var(--terracotta)' : 'inherit' }}>{blackFridayPriceLabel(solution.price, blackFridayBusinessPrice(solution.price))}</span> <span style={{ fontFamily: 'var(--sans)', fontSize: 13 }}>{t("/ unidade")}</span></p>
+                <p style={{ fontFamily: 'var(--serif)', fontSize: 28, margin: '0 0 12px' }}>
+                  {solution.promotionalPrice === undefined ? formatPrice(solution.price) : (
+                    <><s style={{ fontSize: 20, color: 'var(--ink-soft)', marginRight: 8 }}>{formatPrice(solution.price)}</s><strong>{formatPrice(solution.promotionalPrice)}</strong></>
+                  )}{' '}<span style={{ fontFamily: 'var(--sans)', fontSize: 13 }}>{t("/ unidade")}</span>
+                </p>
               ))}
               {t(solution.id === 'organizador-atendimento-f1' && <>
                 <fieldset style={{ border: 0, padding: 0, margin: '24px 0' }}>
@@ -72,7 +74,7 @@ export function BusinessProductModal({ solution, onClose }: { solution: Solution
                     {ORGANIZER_COLORS.map(color => <button key={`name-${color.name}`} type="button" onClick={() => setNameColor(color.name)} aria-label={`Cor do nome: ${color.name}`} aria-pressed={nameColor === color.name} title={color.name} style={{ width: 38, height: 38, borderRadius: '50%', background: color.hex, border: nameColor === color.name ? '3px solid var(--linen)' : '1px solid rgba(40,36,32,.08)', outline: nameColor === color.name ? '2px solid var(--ink)' : 'none', outlineOffset: 2, boxShadow: '0 2px 5px rgba(30,26,22,.12)', cursor: 'pointer' }} />)}
                   </div>
                 </fieldset>
-                <div style={{ margin: '0 0 20px', color: 'var(--terracotta)', fontSize: 13, lineHeight: 1.6 }}>{isBlackFridayActive() && t('Black Friday: a 2.ª unidade fica por €8,90.')}<label style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 10, color: 'var(--ink-soft)' }}>{t('Quantidade')}<input type="number" min={1} step={1} value={organizerQty} onChange={event => setOrganizerQty(Math.max(1, Math.floor(Number(event.target.value) || 1)))} style={{ width: 70, padding: 7, border: '1px solid var(--rule)', borderRadius: 4, font: 'inherit' }} /></label><strong style={{ display: 'block', marginTop: 8, color: 'var(--ink)' }}>{t('Total:')} €{organizerTotal.toFixed(2).replace('.', ',')}</strong></div>
+                <div style={{ margin: '0 0 20px', color: 'var(--terracotta)', fontSize: 13, lineHeight: 1.6 }}><label style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 10, color: 'var(--ink-soft)' }}>{t('Quantidade')}<input type="number" min={1} step={1} value={organizerQty} onChange={event => setOrganizerQty(Math.max(1, Math.floor(Number(event.target.value) || 1)))} style={{ width: 70, padding: 7, border: '1px solid var(--rule)', borderRadius: 4, font: 'inherit' }} /></label><strong style={{ display: 'block', marginTop: 8, color: 'var(--ink)' }}>{t('Total:')} €{organizerTotal.toFixed(2).replace('.', ',')}</strong></div>
               </>)}
               <p style={{ color: 'var(--ink-soft)', lineHeight: 1.7, whiteSpace: 'pre-line' }}>{t(solution.description)}</p>
               {t(solution.id === 'kit-nail-instrutor' && (

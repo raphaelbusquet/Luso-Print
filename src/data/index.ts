@@ -143,7 +143,8 @@ Há objetos que compramos por necessidade. E há objetos que compramos porque, d
 ]
 
 export const NAV_LINKS: [string, string][] = [
-  ['Universos', '/#universos'],
+  ['Loja', '/loja'],
+  ['Beauty & Formação', '/beauty'],
   ['Para empresas', '/empresas'],
   ['Diário', '/#diario'],
   ['Atelier', '/#atelier'],
