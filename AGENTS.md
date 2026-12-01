@@ -52,6 +52,9 @@ Sempre nesta ordem:
   usa o domicílio mais barato para o peso, soma `vat_pct` e arredonda para cima a `round_up_to`.
   Portugal e Espanha escolhem a zona pelo código postal (Madeira 90–94, Açores 95–99; Baleares/Canárias/
   Ceuta/Melilha). Portes grátis = `shipping_zones.free_over_eur` (só `PTC`, hoje €90 — igual ao banner).
+  Madeira/Açores: `shipping_zones.fixed_eur` (€12 fixos). Fora de Portugal/Espanha península, até 2 kg compara
+  com o Correio Registado Internacional (zonas `POST_EU`/`POST_RM`/`POST_US`, `vat_exempt`, preçário de correio
+  2026, migration `20261201150000_shipping_postal.sql`) e cobra o mais barato; o admin mostra o serviço escolhido.
   Os CTT mudam a tabela todos os anos (a de 2026 vale até 31/12/2026): repetir a recolha em
   appserver.ctt.pt/SSC_SelfServiceContract/PriceTable e gerar nova migration.
 - Peso de cada produto (gramas, com caixa) em `src/data/weights.ts` → vai no `/catalog.json`.

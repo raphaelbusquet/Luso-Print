@@ -41,8 +41,13 @@ export type Quote = {
 
 /* ── Portes (tabela CTT no banco) ───────────────────────────────────────── */
 export type ShippingRate = { service: string; max_kg: number; home_eur: number | null }
-export type ShippingZone = { code: string; name: string; customs: boolean | null; free_over_eur: number | null; rates: ShippingRate[] }
-export type ShippingCountry = { name: string; zone_code: string; customs: boolean }
+export type ShippingZone = {
+  code: string; name: string; customs: boolean | null; free_over_eur: number | null
+  fixed_eur: number | null   // preço final fixo (ex.: ilhas)
+  vat_exempt: boolean        // correio postal: sem IVA
+  rates: ShippingRate[]
+}
+export type ShippingCountry = { name: string; zone_code: string; customs: boolean; postal_zone?: string | null }
 export type ShippingTable = {
   vatPct: number
   roundUpTo: number
@@ -69,11 +74,20 @@ export function zoneCodeFor(table: ShippingTable, dest: Destination): string | n
   return table.countries[country]?.zone_code ?? null
 }
 
+// Zona do Correio Registado Internacional (alternativa ao Expresso até 2 kg).
+export function postalZoneFor(table: ShippingTable, dest: Destination, zoneCode: string | null): string | null {
+  if (zoneCode === 'SPO') return 'POST_EU' // Canárias, Ceuta e Melilha estão na "Europa" do correio
+  const country = dest.country?.trim() || 'Portugal'
+  if (isPortugal(country) || /^espanha$/i.test(country)) return null
+  return table.countries[country]?.postal_zone ?? null
+}
+
 export const lineWeightG = (l: CartLine, catalog: Catalog | null, defaultG: number) =>
   (l.productId && catalog?.weights?.[l.productId]) || defaultG
 
-// Domicílio mais barato que aguenta o peso, + IVA, arredondado para cima.
+// Domicílio mais barato que aguenta o peso, + IVA (se aplicável), arredondado para cima.
 export function shippingCost(zone: ShippingZone, weightKg: number, vatPct: number, roundUpTo: number) {
+  if (zone.fixed_eur != null) return { price: zone.fixed_eur, service: 'preço fixo' }
   let best: { net: number; service: string } | null = null
   const services = new Set(zone.rates.map(r => r.service))
   for (const service of services) {
@@ -83,7 +97,7 @@ export function shippingCost(zone: ShippingZone, weightKg: number, vatPct: numbe
     if (fit && (!best || fit.home_eur! < best.net)) best = { net: fit.home_eur!, service }
   }
   if (!best) return null
-  const gross = Math.round(best.net * (1 + vatPct / 100) * 100) / 100
+  const gross = Math.round(best.net * (1 + (zone.vat_exempt ? 0 : vatPct) / 100) * 100) / 100
   const price = Math.ceil(gross / roundUpTo - 1e-9) * roundUpTo
   return { price: Math.round(price * 100) / 100, service: best.service }
 }
@@ -157,7 +171,13 @@ export function quoteOrder(opts: {
   if (!zone) shippingPending = true
   else if (zone.free_over_eur != null && itemsTotal >= zone.free_over_eur) shippingService = 'Grátis'
   else {
-    const c = shippingCost(zone, weightKg, shipping!.vatPct, shipping!.roundUpTo)
+    const postal = shipping!.zones[postalZoneFor(shipping!, destination, code) ?? '']
+    const options = [zone, postal]
+      .filter((z): z is ShippingZone => !!z)
+      .map(z => shippingCost(z, weightKg, shipping!.vatPct, shipping!.roundUpTo))
+      .filter((c): c is { price: number; service: string } => !!c)
+      .sort((a, b) => a.price - b.price)
+    const c = options[0]
     if (c) { shippingTotal = c.price; shippingService = c.service }
     else shippingPending = true
   }

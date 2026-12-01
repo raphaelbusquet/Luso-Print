@@ -67,9 +67,9 @@ async function getShipping(db: SupabaseClient): Promise<ShippingTable | null> {
   try {
     const [settings, zones, rates, countries] = await Promise.all([
       db.from('shipping_settings').select('*').maybeSingle(),
-      db.from('shipping_zones').select('code,name,customs,free_over_eur').eq('active', true),
+      db.from('shipping_zones').select('code,name,customs,free_over_eur,fixed_eur,vat_exempt').eq('active', true),
       db.from('shipping_rates').select('zone_code,service,max_kg,home_eur').limit(5000),
-      db.from('shipping_countries').select('name,zone_code,customs,sort').limit(1000),
+      db.from('shipping_countries').select('name,zone_code,customs,sort,postal_zone').limit(1000),
     ])
     const err = settings.error ?? zones.error ?? rates.error ?? countries.error
     if (err) throw err
@@ -81,13 +81,16 @@ async function getShipping(db: SupabaseClient): Promise<ShippingTable | null> {
       countries: {},
     }
     for (const z of zones.data ?? []) {
-      table.zones[z.code] = { ...z, free_over_eur: z.free_over_eur == null ? null : Number(z.free_over_eur), rates: [] } as ShippingZone
+      table.zones[z.code] = {
+        ...z, free_over_eur: z.free_over_eur == null ? null : Number(z.free_over_eur),
+        fixed_eur: z.fixed_eur == null ? null : Number(z.fixed_eur), vat_exempt: !!z.vat_exempt, rates: [],
+      } as ShippingZone
     }
     for (const r of rates.data ?? []) {
       table.zones[r.zone_code]?.rates.push({ service: r.service, max_kg: Number(r.max_kg), home_eur: r.home_eur == null ? null : Number(r.home_eur) })
     }
     const sorted = [...(countries.data ?? [])].sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name, 'pt'))
-    for (const c of sorted) if (table.zones[c.zone_code]) table.countries[c.name] = { name: c.name, zone_code: c.zone_code, customs: c.customs }
+    for (const c of sorted) if (table.zones[c.zone_code]) table.countries[c.name] = { name: c.name, zone_code: c.zone_code, customs: c.customs, postal_zone: c.postal_zone }
     if (!table.zones.PTC?.rates.length) throw new Error('tabela de portes vazia')
     shippingCache = { at: Date.now(), data: table }
     return table
