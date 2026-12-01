@@ -57,6 +57,7 @@ export type Order = {
   payment_status: PaymentStatus
   paid_at?: string | null
   payment_claimed_at?: string | null  // cliente carregou em "Já fiz o pagamento"
+  refunded_amount?: number | null     // valor devolvido (reembolsos do Stripe)
   source: 'site' | 'manual'
   price_check?: string | null
   kanban_rank?: number | null  // posição no Kanban (menor = mais acima)

@@ -50,14 +50,22 @@ async function sendTelegram(text: string, buttons: Button[][] = []) {
   })))
 }
 
-export async function notifyShop(o: ShopOrder, reason: 'paid' | 'claimed') {
+export async function notifyShop(
+  o: ShopOrder, reason: 'paid' | 'claimed' | 'refunded', refund?: { refunded: number; full: boolean },
+) {
   const method = METHOD[o.payment_method] ?? o.payment_method
   const headline = reason === 'paid'
     ? `✅ Encomenda paga #${o.order_number} — ${euro(o.total)} (${method})`
-    : `💶 Cliente diz que pagou #${o.order_number} — ${euro(o.total)} (${method}) — confirmar`
+    : reason === 'refunded'
+      ? `↩️ Reembolso ${refund?.full ? 'total' : 'parcial'} #${o.order_number} — ${euro(refund?.refunded ?? 0)} de ${euro(o.total)}`
+      : `💶 Cliente diz que pagou #${o.order_number} — ${euro(o.total)} (${method}) — confirmar`
   const todo = reason === 'paid'
     ? 'Pagamento confirmado pelo Stripe. A encomenda já está em "Pago" no admin.'
-    : `Confirme no ${method === 'MB WAY' ? 'MB WAY' : 'banco'} que o valor chegou (referência ${o.order_number}) e marque como pago (no Telegram ou no admin).`
+    : reason === 'refunded'
+      ? (refund?.full
+        ? 'Reembolso feito no Stripe. A encomenda passou a "Reembolsado" no admin e o cliente recebeu um e-mail.'
+        : 'Reembolso parcial feito no Stripe. A encomenda continua "Pago"; o valor devolvido ficou registado no admin.')
+      : `Confirme no ${method === 'MB WAY' ? 'MB WAY' : 'banco'} que o valor chegou (referência ${o.order_number}) e marque como pago (no Telegram ou no admin).`
   const address = addressLines(o.shipping_address)
   const items = (o.items ?? []).map(i => `${i.qty}× ${i.name}${i.note ? ` (${i.note})` : ''}`).join('\n')
   const admin = `${SITE_URL()}/admin`
@@ -76,7 +84,7 @@ export async function notifyShop(o: ShopOrder, reason: 'paid' | 'claimed') {
       replyTo: o.customer_email,
       subject: headline,
       html: layout(
-        reason === 'paid' ? 'Encomenda paga' : 'Confirmar pagamento',
+        reason === 'paid' ? 'Encomenda paga' : reason === 'refunded' ? 'Reembolso' : 'Confirmar pagamento',
         `${esc(todo)}<br><br>${esc(o.customer_name)} · ${esc(o.customer_email)}${o.customer_phone ? ` · ${esc(o.customer_phone)}` : ''}`,
         itemsBox(o) +
           (address ? box('Envio', [['', esc(address).replace(/\n/g, '<br>')]]) : '') +

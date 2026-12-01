@@ -111,7 +111,7 @@ export function OrdersKanban({
       <div style={{ fontSize: 11, color: 'var(--ink-mute)', marginBottom: 12, lineHeight: 1.6 }}>
         Arraste os cartões: largados na coluna vão para o topo; largados sobre outro cartão ficam nessa posição.
         As setas levam para o topo da coluna ao lado. Mudar de etapa envia ao cliente o e-mail correspondente.
-        {hidden > 0 && ` ${hidden} cancelado(s) não aparecem no quadro.`}
+        {hidden > 0 && ` ${hidden} cancelado(s) ou reembolsado(s) não aparecem no quadro.`}
       </div>
       {error && <div style={{ fontSize: 12, color: 'var(--terracotta)', marginBottom: 12 }}>{error}</div>}
 

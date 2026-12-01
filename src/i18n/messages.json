@@ -4289,6 +4289,24 @@
     "Invio…",
     "Sending…"
   ],
+  "Encomenda reembolsada": [
+    "Pedido reembolsado",
+    "Commande remboursée",
+    "Ordine rimborsato",
+    "Order refunded"
+  ],
+  "Fizemos o reembolso desta encomenda. Se tiver dúvidas, fale connosco.": [
+    "Hemos reembolsado este pedido. Si tienes dudas, contáctanos.",
+    "Nous avons remboursé cette commande. Pour toute question, contactez-nous.",
+    "Abbiamo rimborsato questo ordine. Per qualsiasi dubbio, contattaci.",
+    "We've refunded this order. If you have any questions, get in touch."
+  ],
+  "Reembolsado": [
+    "Reembolsado",
+    "Remboursé",
+    "Rimborsato",
+    "Refunded"
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -12376,6 +12394,42 @@
     "envoi…",
     "invio…",
     "sending…"
+  ],
+  "ENCOMENDA REEMBOLSADA": [
+    "PEDIDO REEMBOLSADO",
+    "COMMANDE REMBOURSÉE",
+    "ORDINE RIMBORSATO",
+    "ORDER REFUNDED"
+  ],
+  "encomenda reembolsada": [
+    "pedido reembolsado",
+    "commande remboursée",
+    "ordine rimborsato",
+    "order refunded"
+  ],
+  "FIZEMOS O REEMBOLSO DESTA ENCOMENDA. SE TIVER DÚVIDAS, FALE CONNOSCO.": [
+    "HEMOS REEMBOLSADO ESTE PEDIDO. SI TIENES DUDAS, CONTÁCTANOS.",
+    "NOUS AVONS REMBOURSÉ CETTE COMMANDE. POUR TOUTE QUESTION, CONTACTEZ-NOUS.",
+    "ABBIAMO RIMBORSATO QUESTO ORDINE. PER QUALSIASI DUBBIO, CONTATTACI.",
+    "WE'VE REFUNDED THIS ORDER. IF YOU HAVE ANY QUESTIONS, GET IN TOUCH."
+  ],
+  "fizemos o reembolso desta encomenda. se tiver dúvidas, fale connosco.": [
+    "hemos reembolsado este pedido. si tienes dudas, contáctanos.",
+    "nous avons remboursé cette commande. pour toute question, contactez-nous.",
+    "abbiamo rimborsato questo ordine. per qualsiasi dubbio, contattaci.",
+    "we've refunded this order. if you have any questions, get in touch."
+  ],
+  "REEMBOLSADO": [
+    "REEMBOLSADO",
+    "REMBOURSÉ",
+    "RIMBORSATO",
+    "REFUNDED"
+  ],
+  "reembolsado": [
+    "reembolsado",
+    "remboursé",
+    "rimborsato",
+    "refunded"
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

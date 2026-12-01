@@ -326,6 +326,7 @@ const eventLabel = (e: OrderEvent) => {
   if (e.type === 'created') return 'Pedido criado'
   if (e.type === 'status') return `Estado: ${statusLabel(e.from_value ?? '')} → ${statusLabel(e.to_value ?? '')}`
   if (e.to_value === 'claimed') return 'Cliente avisou que já pagou'
+  if (e.to_value?.startsWith('partial_refund:')) return `Reembolso parcial de ${money(Number(e.to_value.split(':')[1]))}`
   const p = (v: string | null) => (v ? PAYMENT_STATUS_LABEL[v as PaymentStatus] ?? v : '—')
   return `Pagamento: ${p(e.from_value)} → ${p(e.to_value)}`
 }
@@ -441,6 +442,7 @@ function OrderDetail({
             ['Método', PAYMENT_METHOD_LABEL[order.payment_method] ?? order.payment_method],
             order.payment_claimed_at ? ['Cliente diz que pagou', formatDate(order.payment_claimed_at, true)] : null,
             order.paid_at ? ['Pago em', formatDate(order.paid_at, true)] : null,
+            order.refunded_amount ? ['Reembolsado', money(order.refunded_amount)] : null,
             order.coupon_code ? ['Cupão', order.coupon_code] : null,
           ].filter(Boolean) as string[][]).map(([label, val]) => (
             <div key={label} style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 0', borderBottom: '1px solid var(--rule)', fontSize: 12 }}>

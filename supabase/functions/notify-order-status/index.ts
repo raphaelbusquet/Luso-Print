@@ -44,6 +44,28 @@ Deno.serve(async (req) => {
     if (!r.ok) console.error('e-mail pagamento', r.error)
   }
 
+  // Reembolso total (Stripe ou marcado no admin).
+  if (oldRecord && record.payment_status === 'refunded' && oldRecord.payment_status !== 'refunded') {
+    const site = (Deno.env.get('SITE_URL') ?? 'https://www.lusoprint.com').replace(/\/$/, '')
+    const first = esc(String(record.customer_name ?? '').split(' ')[0])
+    const amount = record.refunded_amount ?? record.total
+    const how = record.payment_method === 'stripe'
+      ? 'O valor volta ao cartão usado no pagamento, normalmente em 5 a 10 dias úteis.'
+      : 'Devolvemos o valor pelo mesmo meio do pagamento.'
+    const r = await sendEmail({
+      to: record.customer_email,
+      subject: `Reembolso efetuado — Pedido #${record.order_number}`,
+      html: layout(
+        'Reembolso efetuado',
+        `Olá ${first}, fizemos o reembolso da sua encomenda. ${how}`,
+        box('Detalhes', [['Nº Pedido', `#${esc(record.order_number)}`], ['Valor reembolsado', euro(amount)]]),
+        record.public_token ? { href: `${site}/encomenda/${record.public_token}`, label: 'Ver encomenda' } : undefined,
+      ),
+      text: `Reembolso efetuado para o pedido #${record.order_number} (${euro(amount)}). ${how}`,
+    })
+    if (!r.ok) console.error('e-mail reembolso', r.error)
+  }
+
   if (record.status === oldRecord?.status) {
     return new Response('ok', { status: 200 })
   }

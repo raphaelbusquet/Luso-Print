@@ -128,13 +128,15 @@ export function OrderPage() {
     <div>
       <div className="kicker">{t('Encomenda')} #{order.order_number}</div>
       <h1 className="serif" style={{ fontSize: mobile ? 34 : 46, fontWeight: 400, margin: '14px 0 10px' }}>
-        {paid ? `${t('Obrigado')}, ${first}!` : order.payment_status === 'cancelled' ? t('Encomenda cancelada') : `${t('Encomenda recebida')}, ${first}`}
+        {paid ? `${t('Obrigado')}, ${first}!` : order.payment_status === 'cancelled' ? t('Encomenda cancelada') : order.payment_status === 'refunded' ? t('Encomenda reembolsada') : `${t('Encomenda recebida')}, ${first}`}
       </h1>
       <p style={{ color: 'var(--ink-soft)', fontSize: 16, lineHeight: 1.7, margin: '0 0 32px' }}>
         {paid
           ? t('Pagamento confirmado. A sua peça segue para produção no nosso atelier — avisamos por e-mail a cada passo.')
           : order.payment_status === 'cancelled'
             ? t('Esta encomenda foi cancelada. Se tiver dúvidas, fale connosco.')
+            : order.payment_status === 'refunded'
+              ? t('Fizemos o reembolso desta encomenda. Se tiver dúvidas, fale connosco.')
             : returnedFromStripe && order.payment_method === 'stripe'
               ? t('A confirmar o pagamento com o Stripe…')
               : manual && claimed
@@ -202,7 +204,7 @@ export function OrderPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 12, flexWrap: 'wrap' }}>
           <div style={{ ...kicker, marginBottom: 0 }}>{t('Resumo')}</div>
           <span style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: 999, background: paid ? 'rgba(60,160,80,0.12)' : 'rgba(201,130,110,0.12)', color: paid ? 'rgb(50,140,70)' : 'var(--terracotta)' }}>
-            {t(paid ? 'Pago' : order.payment_status === 'cancelled' ? 'Cancelado' : manual && claimed ? 'A confirmar pagamento' : 'Por pagar')} · {t(STATUS_LABEL[order.payment_status === 'pending' && claimed ? 'received' : order.status] ?? order.status)}
+            {t(paid ? 'Pago' : order.payment_status === 'cancelled' ? 'Cancelado' : order.payment_status === 'refunded' ? 'Reembolsado' : manual && claimed ? 'A confirmar pagamento' : 'Por pagar')} · {t(STATUS_LABEL[order.payment_status === 'pending' && claimed ? 'received' : order.status] ?? order.status)}
           </span>
         </div>
         {order.items.map((i, idx) => (
