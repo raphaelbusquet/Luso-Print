@@ -44,9 +44,17 @@ Sempre nesta ordem:
 - Produtos que não estão no catálogo (ex.: Natal, variantes) são aceites com o preço do site, mas o pedido aparece
   no admin com "conferir preço".
 - Para uma nova promoção no estilo Black Friday, mudar `BLACK_FRIDAY_WINDOW` e as percentagens em `src/lib/blackFriday.ts`.
-- Métodos de pagamento, portes e dados de MB WAY/IBAN são secrets do Supabase (não estão no código):
-  `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MBWAY_PHONE`, `BANK_IBAN`, `BANK_HOLDER`, `SHIPPING_PT_EUR`,
-  `FREE_SHIPPING_OVER_EUR` (padrão 70), `ORDER_NOTIFY_EMAIL`. Sem eles o site volta ao botão do WhatsApp.
+- Métodos de pagamento e dados de MB WAY/IBAN são secrets do Supabase (não estão no código):
+  `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MBWAY_PHONE`, `BANK_IBAN`, `BANK_HOLDER`,
+  `ORDER_NOTIFY_EMAIL`. Sem nenhum método o site volta ao botão do WhatsApp. MB WAY só aparece para Portugal.
+- Portes = tabela CTT Expresso no banco (`shipping_zones`, `shipping_rates`, `shipping_countries`,
+  `shipping_settings`; migration `20261201120000_shipping_ctt.sql`). Preços guardados SEM IVA; o checkout
+  usa o domicílio mais barato para o peso, soma `vat_pct` e arredonda para cima a `round_up_to`.
+  Portugal e Espanha escolhem a zona pelo código postal (Madeira 90–94, Açores 95–99; Baleares/Canárias/
+  Ceuta/Melilha). Portes grátis = `shipping_zones.free_over_eur` (só `PTC`, hoje €90 — igual ao banner).
+  Os CTT mudam a tabela todos os anos (a de 2026 vale até 31/12/2026): repetir a recolha em
+  appserver.ctt.pt/SSC_SelfServiceContract/PriceTable e gerar nova migration.
+- Peso de cada produto (gramas, com caixa) em `src/data/weights.ts` → vai no `/catalog.json`.
 - Textos novos do checkout usam `t()`; faltam traduções em `src/i18n/messages.json`.
 
 ## Newsletter

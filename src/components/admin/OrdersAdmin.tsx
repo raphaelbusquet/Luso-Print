@@ -3,7 +3,7 @@ import { supabase } from '../../lib/supabase'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import {
   ORDER_STEPS, PAYMENT_METHOD_LABEL, PAYMENT_STATUS_LABEL,
-  statusLabel, money, formatDate, formatAddress,
+  statusLabel, money, formatDate, formatAddress, formatShipping,
   type Order, type OrderItem, type OrderEvent, type Customer,
   type PaymentMethod, type PaymentStatus,
 } from './types'
@@ -378,6 +378,7 @@ function OrderDetail({
     order.customer_phone ? ['Telefone', order.customer_phone] : null,
     order.nif ? ['NIF', order.nif] : null,
     address ? ['Morada', address] : null,
+    formatShipping(order.shipping_address) ? ['Envio', formatShipping(order.shipping_address)] : null,
     order.notes ? ['Notas', order.notes] : null,
   ].filter(Boolean) as string[][])
 

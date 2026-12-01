@@ -4157,6 +4157,90 @@
     "Chiedi informazioni sulla spedizione via WhatsApp",
     "Ask about shipping on WhatsApp"
   ],
+  "A combinar": [
+    "A acordar",
+    "À convenir",
+    "Da concordare",
+    "To be arranged"
+  ],
+  "CTT, entrega ao domicílio": [
+    "CTT, entrega a domicilio",
+    "CTT, livraison à domicile",
+    "CTT, consegna a domicilio",
+    "CTT, home delivery"
+  ],
+  "Envio grátis em Portugal Continental acima de": [
+    "Envío gratis a Portugal continental a partir de",
+    "Livraison offerte au Portugal continental dès",
+    "Spedizione gratuita nel Portogallo continentale oltre",
+    "Free shipping to mainland Portugal over"
+  ],
+  "Não conseguimos calcular os portes para este destino ou peso.": [
+    "No podemos calcular el envío para este destino o peso.",
+    "Nous ne pouvons pas calculer les frais de port pour cette destination ou ce poids.",
+    "Non riusciamo a calcolare la spedizione per questa destinazione o questo peso.",
+    "We can't calculate shipping for this destination or weight."
+  ],
+  "Fale connosco pelo WhatsApp": [
+    "Habla con nosotros por WhatsApp",
+    "Contactez-nous sur WhatsApp",
+    "Scrivici su WhatsApp",
+    "Contact us on WhatsApp"
+  ],
+  "País *": [
+    "País *",
+    "Pays *",
+    "Paese *",
+    "Country *"
+  ],
+  "Formato 00000.": [
+    "Formato 00000.",
+    "Format 00000.",
+    "Formato 00000.",
+    "Format 00000."
+  ],
+  "Código postal inválido.": [
+    "Código postal no válido.",
+    "Code postal invalide.",
+    "Codice postale non valido.",
+    "Invalid postcode."
+  ],
+  "Enviamos por CTT, com entrega ao domicílio. Os portes dependem do peso e do destino.": [
+    "Enviamos con CTT, con entrega a domicilio. El coste del envío depende del peso y del destino.",
+    "Nous expédions avec CTT, livraison à domicile. Les frais de port dépendent du poids et de la destination.",
+    "Spediamo con CTT, con consegna a domicilio. Il costo dipende dal peso e dalla destinazione.",
+    "We ship with CTT, delivered to your door. Shipping depends on weight and destination."
+  ],
+  "Envio para fora da União Europeia: pode haver taxas alfandegárias e impostos de importação no destino, pagos por quem recebe.": [
+    "Envío fuera de la Unión Europea: puede haber aranceles e impuestos de importación en destino, a cargo del destinatario.",
+    "Envoi hors de l'Union européenne : des droits de douane et taxes d'importation peuvent s'appliquer à destination, à la charge du destinataire.",
+    "Spedizione fuori dall'Unione Europea: possono esserci dazi e imposte di importazione a destinazione, a carico del destinatario.",
+    "Shipping outside the European Union: customs duties and import taxes may apply at destination, paid by the recipient."
+  ],
+  "Ainda não enviamos para este país. Fale connosco pelo WhatsApp.": [
+    "Todavía no enviamos a este país. Habla con nosotros por WhatsApp.",
+    "Nous n'expédions pas encore vers ce pays. Contactez-nous sur WhatsApp.",
+    "Non spediamo ancora in questo Paese. Scrivici su WhatsApp.",
+    "We don't ship to this country yet. Contact us on WhatsApp."
+  ],
+  "Não conseguimos calcular os portes desta encomenda. Fale connosco pelo WhatsApp.": [
+    "No podemos calcular el envío de este pedido. Habla con nosotros por WhatsApp.",
+    "Nous ne pouvons pas calculer les frais de port de cette commande. Contactez-nous sur WhatsApp.",
+    "Non riusciamo a calcolare la spedizione di questo ordine. Scrivici su WhatsApp.",
+    "We can't calculate shipping for this order. Contact us on WhatsApp."
+  ],
+  "Método de pagamento indisponível para este destino.": [
+    "Método de pago no disponible para este destino.",
+    "Moyen de paiement indisponible pour cette destination.",
+    "Metodo di pagamento non disponibile per questa destinazione.",
+    "Payment method unavailable for this destination."
+  ],
+  "Portugal Continental": [
+    "Portugal continental",
+    "Portugal continental",
+    "Portogallo continentale",
+    "Mainland Portugal"
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -11980,6 +12064,174 @@
     "se renseigner sur la livraison par whatsapp",
     "chiedi informazioni sulla spedizione via whatsapp",
     "ask about shipping on whatsapp"
+  ],
+  "A COMBINAR": [
+    "A ACORDAR",
+    "À CONVENIR",
+    "DA CONCORDARE",
+    "TO BE ARRANGED"
+  ],
+  "a combinar": [
+    "a acordar",
+    "à convenir",
+    "da concordare",
+    "to be arranged"
+  ],
+  "CTT, ENTREGA AO DOMICÍLIO": [
+    "CTT, ENTREGA A DOMICILIO",
+    "CTT, LIVRAISON À DOMICILE",
+    "CTT, CONSEGNA A DOMICILIO",
+    "CTT, HOME DELIVERY"
+  ],
+  "ctt, entrega ao domicílio": [
+    "ctt, entrega a domicilio",
+    "ctt, livraison à domicile",
+    "ctt, consegna a domicilio",
+    "ctt, home delivery"
+  ],
+  "ENVIO GRÁTIS EM PORTUGAL CONTINENTAL ACIMA DE": [
+    "ENVÍO GRATIS A PORTUGAL CONTINENTAL A PARTIR DE",
+    "LIVRAISON OFFERTE AU PORTUGAL CONTINENTAL DÈS",
+    "SPEDIZIONE GRATUITA NEL PORTOGALLO CONTINENTALE OLTRE",
+    "FREE SHIPPING TO MAINLAND PORTUGAL OVER"
+  ],
+  "envio grátis em portugal continental acima de": [
+    "envío gratis a portugal continental a partir de",
+    "livraison offerte au portugal continental dès",
+    "spedizione gratuita nel portogallo continentale oltre",
+    "free shipping to mainland portugal over"
+  ],
+  "NÃO CONSEGUIMOS CALCULAR OS PORTES PARA ESTE DESTINO OU PESO.": [
+    "NO PODEMOS CALCULAR EL ENVÍO PARA ESTE DESTINO O PESO.",
+    "NOUS NE POUVONS PAS CALCULER LES FRAIS DE PORT POUR CETTE DESTINATION OU CE POIDS.",
+    "NON RIUSCIAMO A CALCOLARE LA SPEDIZIONE PER QUESTA DESTINAZIONE O QUESTO PESO.",
+    "WE CAN'T CALCULATE SHIPPING FOR THIS DESTINATION OR WEIGHT."
+  ],
+  "não conseguimos calcular os portes para este destino ou peso.": [
+    "no podemos calcular el envío para este destino o peso.",
+    "nous ne pouvons pas calculer les frais de port pour cette destination ou ce poids.",
+    "non riusciamo a calcolare la spedizione per questa destinazione o questo peso.",
+    "we can't calculate shipping for this destination or weight."
+  ],
+  "FALE CONNOSCO PELO WHATSAPP": [
+    "HABLA CON NOSOTROS POR WHATSAPP",
+    "CONTACTEZ-NOUS SUR WHATSAPP",
+    "SCRIVICI SU WHATSAPP",
+    "CONTACT US ON WHATSAPP"
+  ],
+  "fale connosco pelo whatsapp": [
+    "habla con nosotros por whatsapp",
+    "contactez-nous sur whatsapp",
+    "scrivici su whatsapp",
+    "contact us on whatsapp"
+  ],
+  "PAÍS *": [
+    "PAÍS *",
+    "PAYS *",
+    "PAESE *",
+    "COUNTRY *"
+  ],
+  "país *": [
+    "país *",
+    "pays *",
+    "paese *",
+    "country *"
+  ],
+  "FORMATO 00000.": [
+    "FORMATO 00000.",
+    "FORMAT 00000.",
+    "FORMATO 00000.",
+    "FORMAT 00000."
+  ],
+  "formato 00000.": [
+    "formato 00000.",
+    "format 00000.",
+    "formato 00000.",
+    "format 00000."
+  ],
+  "CÓDIGO POSTAL INVÁLIDO.": [
+    "CÓDIGO POSTAL NO VÁLIDO.",
+    "CODE POSTAL INVALIDE.",
+    "CODICE POSTALE NON VALIDO.",
+    "INVALID POSTCODE."
+  ],
+  "código postal inválido.": [
+    "código postal no válido.",
+    "code postal invalide.",
+    "codice postale non valido.",
+    "invalid postcode."
+  ],
+  "ENVIAMOS POR CTT, COM ENTREGA AO DOMICÍLIO. OS PORTES DEPENDEM DO PESO E DO DESTINO.": [
+    "ENVIAMOS CON CTT, CON ENTREGA A DOMICILIO. EL COSTE DEL ENVÍO DEPENDE DEL PESO Y DEL DESTINO.",
+    "NOUS EXPÉDIONS AVEC CTT, LIVRAISON À DOMICILE. LES FRAIS DE PORT DÉPENDENT DU POIDS ET DE LA DESTINATION.",
+    "SPEDIAMO CON CTT, CON CONSEGNA A DOMICILIO. IL COSTO DIPENDE DAL PESO E DALLA DESTINAZIONE.",
+    "WE SHIP WITH CTT, DELIVERED TO YOUR DOOR. SHIPPING DEPENDS ON WEIGHT AND DESTINATION."
+  ],
+  "enviamos por ctt, com entrega ao domicílio. os portes dependem do peso e do destino.": [
+    "enviamos con ctt, con entrega a domicilio. el coste del envío depende del peso y del destino.",
+    "nous expédions avec ctt, livraison à domicile. les frais de port dépendent du poids et de la destination.",
+    "spediamo con ctt, con consegna a domicilio. il costo dipende dal peso e dalla destinazione.",
+    "we ship with ctt, delivered to your door. shipping depends on weight and destination."
+  ],
+  "ENVIO PARA FORA DA UNIÃO EUROPEIA: PODE HAVER TAXAS ALFANDEGÁRIAS E IMPOSTOS DE IMPORTAÇÃO NO DESTINO, PAGOS POR QUEM RECEBE.": [
+    "ENVÍO FUERA DE LA UNIÓN EUROPEA: PUEDE HABER ARANCELES E IMPUESTOS DE IMPORTACIÓN EN DESTINO, A CARGO DEL DESTINATARIO.",
+    "ENVOI HORS DE L'UNION EUROPÉENNE : DES DROITS DE DOUANE ET TAXES D'IMPORTATION PEUVENT S'APPLIQUER À DESTINATION, À LA CHARGE DU DESTINATAIRE.",
+    "SPEDIZIONE FUORI DALL'UNIONE EUROPEA: POSSONO ESSERCI DAZI E IMPOSTE DI IMPORTAZIONE A DESTINAZIONE, A CARICO DEL DESTINATARIO.",
+    "SHIPPING OUTSIDE THE EUROPEAN UNION: CUSTOMS DUTIES AND IMPORT TAXES MAY APPLY AT DESTINATION, PAID BY THE RECIPIENT."
+  ],
+  "envio para fora da união europeia: pode haver taxas alfandegárias e impostos de importação no destino, pagos por quem recebe.": [
+    "envío fuera de la unión europea: puede haber aranceles e impuestos de importación en destino, a cargo del destinatario.",
+    "envoi hors de l'union européenne : des droits de douane et taxes d'importation peuvent s'appliquer à destination, à la charge du destinataire.",
+    "spedizione fuori dall'unione europea: possono esserci dazi e imposte di importazione a destinazione, a carico del destinatario.",
+    "shipping outside the european union: customs duties and import taxes may apply at destination, paid by the recipient."
+  ],
+  "AINDA NÃO ENVIAMOS PARA ESTE PAÍS. FALE CONNOSCO PELO WHATSAPP.": [
+    "TODAVÍA NO ENVIAMOS A ESTE PAÍS. HABLA CON NOSOTROS POR WHATSAPP.",
+    "NOUS N'EXPÉDIONS PAS ENCORE VERS CE PAYS. CONTACTEZ-NOUS SUR WHATSAPP.",
+    "NON SPEDIAMO ANCORA IN QUESTO PAESE. SCRIVICI SU WHATSAPP.",
+    "WE DON'T SHIP TO THIS COUNTRY YET. CONTACT US ON WHATSAPP."
+  ],
+  "ainda não enviamos para este país. fale connosco pelo whatsapp.": [
+    "todavía no enviamos a este país. habla con nosotros por whatsapp.",
+    "nous n'expédions pas encore vers ce pays. contactez-nous sur whatsapp.",
+    "non spediamo ancora in questo paese. scrivici su whatsapp.",
+    "we don't ship to this country yet. contact us on whatsapp."
+  ],
+  "NÃO CONSEGUIMOS CALCULAR OS PORTES DESTA ENCOMENDA. FALE CONNOSCO PELO WHATSAPP.": [
+    "NO PODEMOS CALCULAR EL ENVÍO DE ESTE PEDIDO. HABLA CON NOSOTROS POR WHATSAPP.",
+    "NOUS NE POUVONS PAS CALCULER LES FRAIS DE PORT DE CETTE COMMANDE. CONTACTEZ-NOUS SUR WHATSAPP.",
+    "NON RIUSCIAMO A CALCOLARE LA SPEDIZIONE DI QUESTO ORDINE. SCRIVICI SU WHATSAPP.",
+    "WE CAN'T CALCULATE SHIPPING FOR THIS ORDER. CONTACT US ON WHATSAPP."
+  ],
+  "não conseguimos calcular os portes desta encomenda. fale connosco pelo whatsapp.": [
+    "no podemos calcular el envío de este pedido. habla con nosotros por whatsapp.",
+    "nous ne pouvons pas calculer les frais de port de cette commande. contactez-nous sur whatsapp.",
+    "non riusciamo a calcolare la spedizione di questo ordine. scrivici su whatsapp.",
+    "we can't calculate shipping for this order. contact us on whatsapp."
+  ],
+  "MÉTODO DE PAGAMENTO INDISPONÍVEL PARA ESTE DESTINO.": [
+    "MÉTODO DE PAGO NO DISPONIBLE PARA ESTE DESTINO.",
+    "MOYEN DE PAIEMENT INDISPONIBLE POUR CETTE DESTINATION.",
+    "METODO DI PAGAMENTO NON DISPONIBILE PER QUESTA DESTINAZIONE.",
+    "PAYMENT METHOD UNAVAILABLE FOR THIS DESTINATION."
+  ],
+  "método de pagamento indisponível para este destino.": [
+    "método de pago no disponible para este destino.",
+    "moyen de paiement indisponible pour cette destination.",
+    "metodo di pagamento non disponibile per questa destinazione.",
+    "payment method unavailable for this destination."
+  ],
+  "PORTUGAL CONTINENTAL": [
+    "PORTUGAL CONTINENTAL",
+    "PORTUGAL CONTINENTAL",
+    "PORTOGALLO CONTINENTALE",
+    "MAINLAND PORTUGAL"
+  ],
+  "portugal continental": [
+    "portugal continental",
+    "portugal continental",
+    "portogallo continentale",
+    "mainland portugal"
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

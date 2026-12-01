@@ -31,14 +31,24 @@ const METHOD_INFO: Record<PaymentMethod, { label: string; hint: string }> = {
 
 type Errors = Partial<Record<keyof CheckoutCustomer | 'terms', string>>
 
+const POSTAL_HINT: Record<string, { placeholder: string; error: string }> = {
+  Portugal: { placeholder: '0000-000', error: 'Formato 0000-000.' },
+  Espanha: { placeholder: '00000', error: 'Formato 00000.' },
+}
+const postalHint = (country: string) => POSTAL_HINT[country] ?? { placeholder: '', error: 'Código postal inválido.' }
+
+// Só o país e o início do código postal mudam os portes (ilhas, Canárias…).
+const destinationKey = (c: CheckoutCustomer) =>
+  c.country === 'Portugal' || c.country === 'Espanha' ? `${c.country}:${c.postal_code.replace(/\D/g, '').slice(0, 2)}` : c.country
+
 function validate(c: CheckoutCustomer, terms: boolean): Errors {
   const e: Errors = {}
   if (!c.name.trim()) e.name = 'Indique o nome.'
   if (!isValidEmail(c.email)) e.email = 'E-mail inválido.'
   if (!isValidPhone(c.phone)) e.phone = 'Telefone inválido.'
-  if (c.nif.trim() && !isValidNif(c.nif)) e.nif = 'NIF inválido.'
+  if (c.nif.trim() && !isValidNif(c.nif, c.country)) e.nif = 'NIF inválido.'
   if (!c.address_line.trim()) e.address_line = 'Indique a morada.'
-  if (!isValidPostalCode(c.postal_code)) e.postal_code = 'Formato 0000-000.'
+  if (!isValidPostalCode(c.postal_code, c.country)) e.postal_code = postalHint(c.country).error
   if (!c.city.trim()) e.city = 'Indique a localidade.'
   if (!terms) e.terms = 'É preciso aceitar os termos.'
   return e
@@ -76,7 +86,7 @@ export function CheckoutPage() {
   const [favsOpen, setFavsOpen] = useState(false)
 
   const [customer, setCustomer] = useState<CheckoutCustomer>(() => {
-    try { return { ...emptyCustomer, ...JSON.parse(localStorage.getItem(CONTACT_KEY) ?? '{}'), country: 'Portugal' } }
+    try { return { ...emptyCustomer, ...JSON.parse(localStorage.getItem(CONTACT_KEY) ?? '{}') } }
     catch { return emptyCustomer }
   })
   const [method, setMethod] = useState<PaymentMethod | null>(null)
@@ -85,6 +95,7 @@ export function CheckoutPage() {
   const [terms, setTerms] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const [quote, setQuote] = useState<Quote | null>(null)
+  const [allowedMethods, setAllowedMethods] = useState<PaymentMethod[] | null>(null)
   const [quoteError, setQuoteError] = useState('')
   const [couponInvalid, setCouponInvalid] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -103,24 +114,38 @@ export function CheckoutPage() {
     })
   }, [])
 
+  // País guardado que deixou de estar na lista → volta a Portugal.
   useEffect(() => {
-    if (config && !method && config.methods.length) setMethod(config.methods[0])
-  }, [config, method])
+    if (config?.countries.length && !config.countries.some(c => c.name === customer.country)) {
+      setCustomer(c => ({ ...c, country: 'Portugal' }))
+    }
+  }, [config]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const methods = allowedMethods ?? config?.methods ?? []
+  useEffect(() => {
+    if (methods.length && (!method || !methods.includes(method))) setMethod(methods[0])
+  }, [methods.join(), method]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const itemsKey = useMemo(() => JSON.stringify(items.map(i => [i.productId, i.name, i.price, i.qty, i.note])), [items])
+  const destKey = destinationKey(customer)
   useEffect(() => {
     if (!config?.enabled || items.length === 0) return
     let alive = true
     setQuoteError('')
-    quoteCheckout(items, couponCode)
-      .then(r => {
-        if (!alive) return
-        setQuote(r.quote)
-        setCouponInvalid(!!r.coupon && !r.coupon.valid)
-      })
-      .catch((e: Error) => { if (alive) setQuoteError(e.message) })
-    return () => { alive = false }
-  }, [config?.enabled, itemsKey, couponCode]) // eslint-disable-line react-hooks/exhaustive-deps
+    const timer = setTimeout(() => {
+      quoteCheckout(items, couponCode, { country: customer.country, postal_code: customer.postal_code })
+        .then(r => {
+          if (!alive) return
+          setQuote(r.quote)
+          setAllowedMethods(r.methods)
+          setCouponInvalid(!!r.coupon && !r.coupon.valid)
+        })
+        .catch((e: Error) => { if (alive) setQuoteError(e.message) })
+    }, quote ? 350 : 0)
+    return () => { alive = false; clearTimeout(timer) }
+  }, [config?.enabled, itemsKey, couponCode, destKey]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const customs = quote?.customs ?? config?.countries.find(c => c.name === customer.country)?.customs ?? false
 
   const set = (k: keyof CheckoutCustomer) => (e: { target: { value: string } }) => {
     setCustomer(c => ({ ...c, [k]: e.target.value }))
@@ -136,7 +161,7 @@ export function CheckoutPage() {
     }
     setSubmitting(true)
     setSubmitError('')
-    const clean = { ...customer, postal_code: normalizePostalCode(customer.postal_code) }
+    const clean = { ...customer, postal_code: normalizePostalCode(customer.postal_code, customer.country) }
     try {
       try { localStorage.setItem(CONTACT_KEY, JSON.stringify({ ...clean, nif: clean.nif })) } catch { /* sem storage */ }
       const r = await createOrder({
@@ -215,10 +240,19 @@ export function CheckoutPage() {
         <div style={{ fontSize: 13, marginTop: 12 }}>
           {quote.promoSavings > 0 && <Row k={t('Promoção')} v={`−${euro(quote.promoSavings)}`} color="var(--terracotta)" />}
           {quote.couponDiscount > 0 && <Row k={`${t('Cupão')} ${couponCode ?? ''}`} v={`−${euro(quote.couponDiscount)}`} color="var(--olive)" />}
-          <Row k={t('Portes')} v={quote.shipping > 0 ? euro(quote.shipping) : t('Grátis')} />
-          {quote.shipping > 0 && (
-            <div style={{ fontSize: 11, color: 'var(--ink-mute)', margin: '2px 0 6px' }}>
-              {t('Envio grátis em Portugal acima de')} {euro(config.shipping.freeOver)}
+          <Row k={t('Portes')} v={quote.shippingPending ? t('A combinar') : quote.shipping > 0 ? euro(quote.shipping) : t('Grátis')} />
+          {!quote.shippingPending && quote.shippingZone && (
+            <div style={{ fontSize: 11, color: 'var(--ink-mute)', margin: '2px 0 6px', lineHeight: 1.5 }}>
+              {t('CTT, entrega ao domicílio')} · {t(customer.country === 'Portugal' || customer.country === 'Espanha' ? quote.shippingZone : customer.country)} · {quote.weightKg.toLocaleString('pt-PT', { maximumFractionDigits: 1 })} kg
+              {quote.shipping > 0 && customer.country === 'Portugal' && config.freeOver != null && quote.shippingZone === 'Portugal Continental' && (
+                <span style={{ display: 'block' }}>{t('Envio grátis em Portugal Continental acima de')} {euro(config.freeOver)}</span>
+              )}
+            </div>
+          )}
+          {quote.shippingPending && (
+            <div style={{ fontSize: 11, color: 'var(--terracotta)', margin: '2px 0 6px', lineHeight: 1.5 }}>
+              {t('Não conseguimos calcular os portes para este destino ou peso.')}{' '}
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" style={{ color: 'var(--terracotta)' }}>{t('Fale connosco pelo WhatsApp')}</a>.
             </div>
           )}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderTop: '1px solid var(--rule)', marginTop: 10, paddingTop: 12 }}>
@@ -261,23 +295,34 @@ export function CheckoutPage() {
             <Field id="co-address" title="Morada *" error={errors.address_line} span>
               <input id="co-address" style={input} value={customer.address_line} onChange={set('address_line')} autoComplete="street-address" placeholder={t('Rua, número, andar')} />
             </Field>
+            <Field id="co-country" title="País *" error={errors.country} span>
+              <select id="co-country" style={{ ...input, appearance: 'auto' }} value={customer.country} onChange={set('country')} autoComplete="country-name">
+                {(config.countries.length ? config.countries : [{ name: 'Portugal', customs: false }]).map(c => (
+                  <option key={c.name} value={c.name}>{t(c.name)}</option>
+                ))}
+              </select>
+            </Field>
             <Field id="co-postal" title="Código postal *" error={errors.postal_code}>
-              <input id="co-postal" style={input} value={customer.postal_code} onChange={set('postal_code')} autoComplete="postal-code" placeholder="0000-000" />
+              <input id="co-postal" style={input} value={customer.postal_code} onChange={set('postal_code')} autoComplete="postal-code" placeholder={postalHint(customer.country).placeholder} />
             </Field>
             <Field id="co-city" title="Localidade *" error={errors.city}>
               <input id="co-city" style={input} value={customer.city} onChange={set('city')} autoComplete="address-level2" />
             </Field>
           </div>
           <p style={{ fontSize: 12, color: 'var(--ink-mute)', marginTop: 12, lineHeight: 1.6 }}>
-            {t('Enviamos para Portugal (continente e ilhas). Para outros países,')}{' '}
-            <a href={WHATSAPP} target="_blank" rel="noreferrer" style={{ color: 'var(--terracotta)' }}>{t('fale connosco pelo WhatsApp')}</a>.
+            {t('Enviamos por CTT, com entrega ao domicílio. Os portes dependem do peso e do destino.')}
           </p>
+          {customs && (
+            <p style={{ fontSize: 12, color: 'var(--ink-soft)', marginTop: 8, lineHeight: 1.6, padding: '10px 12px', background: 'var(--paper)', borderRadius: 4, border: '1px solid var(--rule)' }}>
+              {t('Envio para fora da União Europeia: pode haver taxas alfandegárias e impostos de importação no destino, pagos por quem recebe.')}
+            </p>
+          )}
         </div>
 
         <div style={section}>
           <h2 className="serif" style={sectionTitle}>{t('Pagamento')}</h2>
           <div role="radiogroup" aria-label={t('Método de pagamento')} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {config.methods.map(m => (
+            {methods.map(m => (
               <label key={m} style={{
                 display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px 16px', borderRadius: 6, cursor: 'pointer',
                 border: `1px solid ${method === m ? 'var(--ink)' : 'var(--rule)'}`, background: method === m ? 'var(--paper)' : 'transparent',
@@ -314,9 +359,9 @@ export function CheckoutPage() {
 
         <button
           onClick={submit}
-          disabled={submitting || !quote}
+          disabled={submitting || !quote || quote.shippingPending}
           className="btn btn-solid"
-          style={{ width: '100%', justifyContent: 'center', borderRadius: 999, padding: '16px 20px', opacity: submitting || !quote ? 0.6 : 1 }}
+          style={{ width: '100%', justifyContent: 'center', borderRadius: 999, padding: '16px 20px', opacity: submitting || !quote || quote.shippingPending ? 0.6 : 1 }}
         >
           {submitting ? t('A enviar…') : payLabel} {!submitting && <span className="arr">→</span>}
         </button>

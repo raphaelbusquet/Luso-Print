@@ -9,7 +9,8 @@ export type PaymentMethod = 'stripe' | 'mbway' | 'transfer'
 export type CheckoutConfig = {
   enabled: boolean
   methods: PaymentMethod[]
-  shipping: { flat: number | null; freeOver: number }
+  countries: { name: string; customs: boolean }[]
+  freeOver: number | null // portes grátis em Portugal Continental a partir deste valor
 }
 
 export type CheckoutCustomer = {
@@ -67,8 +68,10 @@ const toLines = (items: CartItem[]) => items.map(i => ({
 
 export const getCheckoutConfig = () => call<CheckoutConfig>({ action: 'config' })
 
-export const quoteCheckout = (items: CartItem[], coupon: string | null) =>
-  call<{ quote: Quote; coupon: { code: string; valid: boolean } | null }>({ action: 'quote', items: toLines(items), coupon })
+export const quoteCheckout = (items: CartItem[], coupon: string | null, destination: { country: string; postal_code: string }) =>
+  call<{ quote: Quote; coupon: { code: string; valid: boolean } | null; methods: PaymentMethod[] }>({
+    action: 'quote', items: toLines(items), coupon, customer: destination,
+  })
 
 export const createOrder = (p: {
   items: CartItem[]; coupon: string | null; customer: CheckoutCustomer; payment_method: PaymentMethod
@@ -88,7 +91,7 @@ export function useCheckoutConfig() {
   const [config, setConfig] = useState<CheckoutConfig | null>(null)
   useEffect(() => {
     let alive = true
-    configPromise ??= getCheckoutConfig().catch(() => ({ enabled: false, methods: [], shipping: { flat: null, freeOver: 70 } }))
+    configPromise ??= getCheckoutConfig().catch(() => ({ enabled: false, methods: [], countries: [], freeOver: null }))
     configPromise.then(c => { if (alive) setConfig(c) })
     return () => { alive = false }
   }, [])

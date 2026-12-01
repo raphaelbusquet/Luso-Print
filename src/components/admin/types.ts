@@ -18,6 +18,19 @@ export type ShippingAddress = {
   postal_code?: string | null
   city?: string | null
   country?: string | null
+  // Preenchidos pelo checkout do site (tabela de portes CTT)
+  zone?: string | null
+  service?: string | null
+  weight_kg?: string | null
+  customs?: string | null
+}
+
+// "CTT Para Amanhã · Madeira · 0,8 kg · alfândega"
+export function formatShipping(a: ShippingAddress | null | undefined): string {
+  if (!a?.zone) return ''
+  const kg = a.weight_kg ? `${Number(a.weight_kg).toLocaleString('pt-PT', { maximumFractionDigits: 2 })} kg (estimado)` : ''
+  const service = a.service && a.service !== 'Grátis' ? `CTT ${a.service}` : 'CTT (portes grátis)'
+  return [service, a.zone, kg, a.customs ? 'declaração aduaneira' : ''].filter(Boolean).join(' · ')
 }
 
 export type PaymentMethod = 'stripe' | 'mbway' | 'transfer' | 'whatsapp' | 'cash' | 'manual'

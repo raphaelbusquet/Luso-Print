@@ -5,7 +5,10 @@
 //   status → resumo público da encomenda (por token)
 //   pay    → nova sessão Stripe para uma encomenda por pagar (por token)
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { checkLines, quoteOrder, isPortugal, type CartLine, type Catalog, type Quote } from '../_shared/pricing.ts'
+import {
+  checkLines, quoteOrder, isPortugal,
+  type CartLine, type Catalog, type Quote, type ShippingTable, type ShippingZone, type Destination,
+} from '../_shared/pricing.ts'
 import {
   isValidEmail, isValidNif, isValidPhone, isValidPostalCode,
   normalizeEmail, normalizeNif, normalizePhone, normalizePostalCode,
@@ -21,11 +24,7 @@ const MBWAY_PHONE = Deno.env.get('MBWAY_PHONE') ?? ''
 const BANK_IBAN = Deno.env.get('BANK_IBAN') ?? ''
 const BANK_HOLDER = Deno.env.get('BANK_HOLDER') ?? ''
 const ORDER_NOTIFY_EMAIL = Deno.env.get('ORDER_NOTIFY_EMAIL') ?? ''
-const SHIPPING_FLAT = Deno.env.get('SHIPPING_PT_EUR')
-const FREE_SHIPPING_OVER = Number(Deno.env.get('FREE_SHIPPING_OVER_EUR') ?? '70')
 const COUPON_PCT = 0.1
-
-const shippingRule = { flat: SHIPPING_FLAT != null && SHIPPING_FLAT !== '' ? Number(SHIPPING_FLAT) : null, freeOver: FREE_SHIPPING_OVER }
 
 type Method = 'stripe' | 'mbway' | 'transfer'
 const availableMethods = (): Method[] => [
@@ -33,7 +32,8 @@ const availableMethods = (): Method[] => [
   ...(MBWAY_PHONE ? ['mbway' as const] : []),
   ...(BANK_IBAN && BANK_HOLDER ? ['transfer' as const] : []),
 ]
-const checkoutEnabled = () => availableMethods().length > 0 && shippingRule.flat != null && Number.isFinite(shippingRule.flat)
+// MB WAY só funciona com número português.
+const methodsFor = (country: string) => availableMethods().filter(m => m !== 'mbway' || isPortugal(country))
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -60,6 +60,48 @@ async function getCatalog(): Promise<Catalog | null> {
   }
 }
 
+/* ── Tabela de portes (shipping_* no banco) ────────────────────────────── */
+let shippingCache: { at: number; data: ShippingTable | null } = { at: 0, data: null }
+async function getShipping(db: SupabaseClient): Promise<ShippingTable | null> {
+  if (shippingCache.data && Date.now() - shippingCache.at < 5 * 60_000) return shippingCache.data
+  try {
+    const [settings, zones, rates, countries] = await Promise.all([
+      db.from('shipping_settings').select('*').maybeSingle(),
+      db.from('shipping_zones').select('code,name,customs,free_over_eur').eq('active', true),
+      db.from('shipping_rates').select('zone_code,service,max_kg,home_eur').limit(5000),
+      db.from('shipping_countries').select('name,zone_code,customs,sort').limit(1000),
+    ])
+    const err = settings.error ?? zones.error ?? rates.error ?? countries.error
+    if (err) throw err
+    const table: ShippingTable = {
+      vatPct: Number(settings.data?.vat_pct ?? 23),
+      roundUpTo: Number(settings.data?.round_up_to ?? 1),
+      defaultWeightG: Number(settings.data?.default_weight_g ?? 400),
+      zones: {},
+      countries: {},
+    }
+    for (const z of zones.data ?? []) {
+      table.zones[z.code] = { ...z, free_over_eur: z.free_over_eur == null ? null : Number(z.free_over_eur), rates: [] } as ShippingZone
+    }
+    for (const r of rates.data ?? []) {
+      table.zones[r.zone_code]?.rates.push({ service: r.service, max_kg: Number(r.max_kg), home_eur: r.home_eur == null ? null : Number(r.home_eur) })
+    }
+    const sorted = [...(countries.data ?? [])].sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name, 'pt'))
+    for (const c of sorted) if (table.zones[c.zone_code]) table.countries[c.name] = { name: c.name, zone_code: c.zone_code, customs: c.customs }
+    if (!table.zones.PTC?.rates.length) throw new Error('tabela de portes vazia')
+    shippingCache = { at: Date.now(), data: table }
+    return table
+  } catch (e) {
+    console.error('portes indisponíveis', e)
+    return shippingCache.data
+  }
+}
+
+const destinationOf = (c: Partial<CustomerInput> | undefined): Destination => ({
+  country: c?.country?.trim() || 'Portugal',
+  postalCode: c?.postal_code ?? '',
+})
+
 /* ── Cupão ──────────────────────────────────────────────────────────────── */
 const normCoupon = (c: unknown) => (typeof c === 'string' ? c.trim().toUpperCase() : '')
 
@@ -80,9 +122,10 @@ function validateCustomer(c: Partial<CustomerInput> | undefined): string | null 
   if (!c.name?.trim() || c.name.length > 120) return 'Indique o nome.'
   if (!c.email || !isValidEmail(c.email)) return 'E-mail inválido.'
   if (!c.phone || !isValidPhone(c.phone)) return 'Telefone inválido.'
-  if (c.nif && c.nif.trim() && !isValidNif(c.nif)) return 'NIF inválido.'
+  const country = c.country?.trim() || 'Portugal'
+  if (c.nif && c.nif.trim() && !isValidNif(c.nif, country)) return 'NIF inválido.'
   if (!c.address_line?.trim() || c.address_line.length > 200) return 'Indique a morada.'
-  if (!c.postal_code || !isValidPostalCode(c.postal_code, c.country || 'Portugal')) return 'Código postal inválido (0000-000).'
+  if (!c.postal_code || !isValidPostalCode(c.postal_code, country)) return 'Código postal inválido.'
   if (!c.city?.trim() || c.city.length > 80) return 'Indique a localidade.'
   return null
 }
@@ -261,36 +304,42 @@ Deno.serve(async (req) => {
   const db = createClient(SUPABASE_URL, SERVICE_KEY)
 
   try {
+    const shipping = await getShipping(db)
+    const enabled = availableMethods().length > 0 && !!shipping
+
     if (action === 'config') {
       return json({
-        enabled: checkoutEnabled(),
+        enabled,
         methods: availableMethods(),
-        shipping: { flat: shippingRule.flat, freeOver: shippingRule.freeOver },
+        countries: shipping ? Object.values(shipping.countries).map(c => ({ name: c.name, customs: c.customs })) : [],
+        freeOver: shipping?.zones.PTC?.free_over_eur ?? null,
       })
     }
 
     if (action === 'quote' || action === 'create') {
-      if (!checkoutEnabled()) return fail('O checkout ainda não está disponível.', 503, 'disabled')
+      if (!enabled) return fail('O checkout ainda não está disponível.', 503, 'disabled')
       const lines = body.items as CartLine[]
       const lineErr = checkLines(lines)
       if (lineErr) return fail(lineErr)
       const customer = body.customer as CustomerInput | undefined
-      const country = customer?.country?.trim() || 'Portugal'
+      const destination = destinationOf(customer)
+      const country = destination.country
       const code = normCoupon(body.coupon)
       const pct = await couponPct(db, code)
-      const quote: Quote = quoteOrder({ lines, catalog: await getCatalog(), now: new Date(), couponPct: pct, country, shipping: shippingRule })
+      const quote: Quote = quoteOrder({ lines, catalog: await getCatalog(), now: new Date(), couponPct: pct, destination, shipping })
 
       if (action === 'quote') {
-        return json({ quote, coupon: code ? { code, valid: pct > 0 } : null })
+        return json({ quote, coupon: code ? { code, valid: pct > 0 } : null, methods: methodsFor(country) })
       }
 
       // ── create ──
       const custErr = validateCustomer(customer)
       if (custErr) return fail(custErr)
-      if (!isPortugal(country)) return fail('Por agora só enviamos para Portugal. Para outros países fale connosco pelo WhatsApp.', 400, 'country')
+      if (!isPortugal(country) && !shipping!.countries[country]) return fail('Ainda não enviamos para este país. Fale connosco pelo WhatsApp.', 400, 'country')
+      if (quote.shippingPending) return fail('Não conseguimos calcular os portes desta encomenda. Fale connosco pelo WhatsApp.', 400, 'shipping')
       if (body.accept_terms !== true) return fail('É preciso aceitar os termos.')
       const method = body.payment_method as Method
-      if (!availableMethods().includes(method)) return fail('Método de pagamento indisponível.')
+      if (!methodsFor(country).includes(method)) return fail('Método de pagamento indisponível para este destino.')
       if (code && pct === 0) return fail('O cupão já foi utilizado ou não é válido.', 409, 'coupon')
       const notes = typeof body.notes === 'string' && body.notes.trim() ? body.notes.trim().slice(0, 1000) : null
 
@@ -330,7 +379,11 @@ Deno.serve(async (req) => {
           customer_email: c.email,
           customer_phone: c.phone,
           nif: c.nif,
-          shipping_address: { name: c.name, address_line: c.address_line, postal_code: c.postal_code, city: c.city, country: c.country },
+          shipping_address: {
+            name: c.name, address_line: c.address_line, postal_code: c.postal_code, city: c.city, country: c.country,
+            zone: quote.shippingZone, service: quote.shippingService, weight_kg: String(quote.weightKg),
+            ...(quote.customs ? { customs: 'sim' } : {}),
+          },
           items,
           subtotal: quote.subtotal,
           discount: Math.round((quote.promoSavings + quote.couponDiscount) * 100) / 100,

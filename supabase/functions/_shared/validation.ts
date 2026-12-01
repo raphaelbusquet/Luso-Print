@@ -6,7 +6,9 @@ export const isValidEmail = (email: string) =>
 export const normalizeEmail = (email: string) => email.trim().toLowerCase()
 
 // NIF português: 9 dígitos, o último é dígito de controlo (módulo 11).
-export function isValidNif(raw: string): boolean {
+// Fora de Portugal aceita o número fiscal local (letras, dígitos, 4 a 20).
+export function isValidNif(raw: string, country = 'Portugal'): boolean {
+  if (country !== 'Portugal') return /^[A-Z0-9.\- ]{4,20}$/i.test(raw.trim())
   const nif = raw.replace(/\s/g, '')
   if (!/^[1-9][0-9]{8}$/.test(nif)) return false
   const digits = nif.split('').map(Number)
@@ -26,8 +28,12 @@ export function normalizePostalCode(raw: string, country = 'Portugal'): string {
   return digits.length === 7 ? `${digits.slice(0, 4)}-${digits.slice(4)}` : v
 }
 
-export const isValidPostalCode = (raw: string, country = 'Portugal') =>
-  country !== 'Portugal' || /^\d{4}-\d{3}$/.test(normalizePostalCode(raw, country))
+export function isValidPostalCode(raw: string, country = 'Portugal'): boolean {
+  const v = normalizePostalCode(raw, country)
+  if (country === 'Portugal') return /^\d{4}-\d{3}$/.test(v)
+  if (country === 'Espanha') return /^\d{5}$/.test(v)
+  return /^[A-Z0-9][A-Z0-9 -]{1,11}$/i.test(v)
+}
 
 // Telefone: aceita +351 e espaços; exige 9 a 15 dígitos.
 export function isValidPhone(raw: string): boolean {
