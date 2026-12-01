@@ -12,12 +12,18 @@ const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
 type Row = { id: string; email: string; status: string; resend_contact_id: string | null; customer_id: string | null }
 
-const resend = (path: string, method: string, body: unknown) =>
-  fetch(`https://api.resend.com${path}`, {
-    method,
-    headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  })
+// O Resend limita a ~10 pedidos/s: em 429 espera um pouco e tenta de novo (importações em lote).
+async function resend(path: string, method: string, body: unknown): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(`https://api.resend.com${path}`, {
+      method,
+      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    if (res.status !== 429 || attempt >= 4) return res
+    await new Promise(r => setTimeout(r, 1000 + Math.random() * 1500 * (attempt + 1)))
+  }
+}
 
 Deno.serve(async (req) => {
   if (!isServiceRoleRequest(req)) return unauthorized()
