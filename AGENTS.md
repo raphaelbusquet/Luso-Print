@@ -47,6 +47,8 @@ Sempre nesta ordem:
 - Métodos de pagamento e dados de MB WAY/IBAN são secrets do Supabase (não estão no código):
   `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MBWAY_PHONE`, `BANK_IBAN`, `BANK_HOLDER`,
   `ORDER_NOTIFY_EMAIL`. Sem nenhum método o site volta ao botão do WhatsApp. MB WAY só aparece para Portugal.
+- Newsletter → Resend (`sync-resend-contact`) usa `RESEND_CONTACTS_API_KEY` (chave Full access); a `RESEND_API_KEY`
+  é só de envio e o Resend recusa-a nos contactos (401 restricted_api_key).
 - Fluxo de avisos (`_shared/shop-notify.ts`): a loja (e-mail `ORDER_NOTIFY_EMAIL` + Telegram `TELEGRAM_BOT_TOKEN`
   e `TELEGRAM_CHAT_ID`, vários ids separados por vírgula) só é avisada quando há algo a fazer:
   cartão → quando o `stripe-webhook` confirma (encomenda já em "Pago"); MB WAY/transferência → quando o cliente

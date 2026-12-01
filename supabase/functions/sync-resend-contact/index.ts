@@ -4,7 +4,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { isServiceRoleRequest, unauthorized } from '../_shared/auth.ts'
 
-const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')!
+// Gerir contactos exige uma chave com "Full access"; a RESEND_API_KEY do site só envia e-mails.
+const RESEND_API_KEY = Deno.env.get('RESEND_CONTACTS_API_KEY') || Deno.env.get('RESEND_API_KEY')!
 const SEGMENT_ID = Deno.env.get('RESEND_SEGMENT_ID') ?? ''
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -50,7 +51,8 @@ Deno.serve(async (req) => {
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
     console.error('resend', res.status, data)
-    return new Response('erro resend', { status: 502 })
+    // Só o código e a mensagem do Resend (ficam em net._http_response para diagnóstico).
+    return new Response(`erro resend ${res.status}: ${String(data?.name ?? '')} ${String(data?.message ?? '').slice(0, 160)}`, { status: 502 })
   }
 
   if (data?.id && data.id !== record.resend_contact_id) {
