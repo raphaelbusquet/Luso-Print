@@ -325,6 +325,7 @@ export function AddOrderModal({
 const eventLabel = (e: OrderEvent) => {
   if (e.type === 'created') return 'Pedido criado'
   if (e.type === 'status') return `Estado: ${statusLabel(e.from_value ?? '')} → ${statusLabel(e.to_value ?? '')}`
+  if (e.to_value === 'claimed') return 'Cliente avisou que já pagou'
   const p = (v: string | null) => (v ? PAYMENT_STATUS_LABEL[v as PaymentStatus] ?? v : '—')
   return `Pagamento: ${p(e.from_value)} → ${p(e.to_value)}`
 }
@@ -438,6 +439,7 @@ function OrderDetail({
           </div>
           {([
             ['Método', PAYMENT_METHOD_LABEL[order.payment_method] ?? order.payment_method],
+            order.payment_claimed_at ? ['Cliente diz que pagou', formatDate(order.payment_claimed_at, true)] : null,
             order.paid_at ? ['Pago em', formatDate(order.paid_at, true)] : null,
             order.coupon_code ? ['Cupão', order.coupon_code] : null,
           ].filter(Boolean) as string[][]).map(([label, val]) => (
@@ -693,6 +695,7 @@ export function OrdersAdmin({
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0, flexWrap: 'wrap' }}>
                 <span style={{ fontFamily: 'var(--serif)', fontSize: 16, color: 'var(--ink)' }}>{money(order.total)}</span>
                 <Badge tone={paymentTone(order.payment_status)}>{PAYMENT_STATUS_LABEL[order.payment_status]}</Badge>
+                {order.payment_status === 'pending' && order.payment_claimed_at && <Badge tone="ok">Cliente diz que pagou</Badge>}
                 <Badge tone={statusTone(order.status)}>{statusLabel(order.status)}</Badge>
                 {!isMobile && <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink-mute)" strokeWidth="1.8"><path d="M9 18l6-6-6-6"/></svg>}
               </div>

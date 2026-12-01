@@ -1,6 +1,8 @@
-// Webhook do Stripe: marca a encomenda como paga quando o Checkout conclui.
+// Webhook do Stripe: marca a encomenda como paga quando o Checkout conclui e avisa a loja.
+// O e-mail "Pagamento confirmado" ao cliente sai do gatilho order-status-changed (notify-order-status).
 // verify_jwt = false (config.toml) — a autenticidade vem da assinatura Stripe-Signature.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { notifyShop, type ShopOrder } from '../_shared/shop-notify.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -59,12 +61,15 @@ Deno.serve(async (req) => {
     return new Response('valor diferente', { status: 200 })
   }
 
-  const { error } = await db.from('orders')
+  const { data: updated, error } = await db.from('orders')
     .update({ payment_status: 'paid', payment_method: 'stripe', stripe_session_id: session.id })
     .eq('id', orderId).neq('payment_status', 'paid')
+    .select()
   if (error) {
     console.error(error)
     return new Response('erro', { status: 500 }) // Stripe volta a tentar
   }
+  // Só quem mudou o estado avisa (o Stripe pode repetir o evento).
+  if (updated?.length) await notifyShop(updated[0] as ShopOrder, 'paid')
   return new Response(JSON.stringify({ received: true }), { status: 200 })
 })

@@ -9,7 +9,7 @@ import { CartDrawer } from '../components/ui/CartDrawer'
 import { FavoritesDrawer } from '../components/ui/FavoritesDrawer'
 import { useCart } from '../context/CartContext'
 import { useIsMobile } from '../hooks/useIsMobile'
-import { getOrderStatus, payOrderOnline, euro, type PublicOrder } from '../lib/checkout'
+import { getOrderStatus, payOrderOnline, claimPayment, euro, type PublicOrder } from '../lib/checkout'
 
 const STATUS_LABEL: Record<string, string> = {
   received: 'Pedido recebido',
@@ -49,6 +49,8 @@ export function OrderPage() {
   const [canPay, setCanPay] = useState(false)
   const [error, setError] = useState('')
   const [paying, setPaying] = useState(false)
+  const [claiming, setClaiming] = useState(false)
+  const [claimError, setClaimError] = useState('')
   const [polls, setPolls] = useState(0)
   const returnedFromStripe = params.get('pagamento') === 'ok'
 
@@ -75,6 +77,18 @@ export function OrderPage() {
       setError(e instanceof Error ? e.message : 'Erro')
       setPaying(false)
     }
+  }
+
+  const claim = async () => {
+    setClaiming(true)
+    setClaimError('')
+    try {
+      const r = await claimPayment(token)
+      setOrder(r.order)
+    } catch (e) {
+      setClaimError(e instanceof Error ? e.message : 'Erro')
+    }
+    setClaiming(false)
   }
 
   const page = (children: ReactNode) => (
@@ -107,6 +121,8 @@ export function OrderPage() {
   const kicker = { fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'var(--ink-mute)', marginBottom: 12 }
   const first = order.customer_name.split(' ')[0]
   const paid = order.payment_status === 'paid'
+  const manual = order.payment_method === 'mbway' || order.payment_method === 'transfer'
+  const claimed = !!order.payment_claimed_at
 
   return page(
     <div>
@@ -121,7 +137,9 @@ export function OrderPage() {
             ? t('Esta encomenda foi cancelada. Se tiver dúvidas, fale connosco.')
             : returnedFromStripe && order.payment_method === 'stripe'
               ? t('A confirmar o pagamento com o Stripe…')
-              : t('Falta só o pagamento. Enviámos também estes dados para o seu e-mail.')}
+              : manual && claimed
+                ? t('Obrigado! Recebemos o seu aviso de pagamento. Assim que o confirmarmos, avisamos por e-mail e a encomenda segue para produção.')
+                : t('Falta só o pagamento. Enviámos também estes dados para o seu e-mail.')}
       </p>
 
       {!paid && ins && 'phone' in ins && (
@@ -149,6 +167,27 @@ export function OrderPage() {
         </div>
       )}
 
+      {!paid && manual && ins && order.payment_status === 'pending' && (
+        <div style={{ ...card, display: 'flex', flexDirection: 'column', gap: 10, alignItems: mobile ? 'stretch' : 'flex-start' }}>
+          {claimed ? (
+            <div style={{ fontSize: 14, color: 'var(--ink-soft)', lineHeight: 1.6 }}>
+              <span style={{ color: 'rgb(50,140,70)' }}>✓ </span>
+              {t('Aviso de pagamento enviado. Estamos a confirmar — receberá um e-mail quando estiver confirmado.')}
+            </div>
+          ) : (
+            <>
+              <div style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.6 }}>
+                {t('Depois de pagar, avise-nos aqui para confirmarmos mais depressa.')}
+              </div>
+              <button onClick={claim} disabled={claiming} className="btn btn-solid" style={{ borderRadius: 999, padding: '14px 24px', justifyContent: 'center', opacity: claiming ? 0.6 : 1 }}>
+                {claiming ? t('A enviar…') : t(order.payment_method === 'mbway' ? 'Já fiz o MB WAY' : 'Já fiz a transferência')} {!claiming && <span className="arr">→</span>}
+              </button>
+              {claimError && <div role="alert" style={{ fontSize: 12, color: 'var(--terracotta)' }}>{t(claimError)}</div>}
+            </>
+          )}
+        </div>
+      )}
+
       {!paid && canPay && (
         <div style={card}>
           <div style={kicker}>{t('Pagar com cartão')}</div>
@@ -163,7 +202,7 @@ export function OrderPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 12, flexWrap: 'wrap' }}>
           <div style={{ ...kicker, marginBottom: 0 }}>{t('Resumo')}</div>
           <span style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: 999, background: paid ? 'rgba(60,160,80,0.12)' : 'rgba(201,130,110,0.12)', color: paid ? 'rgb(50,140,70)' : 'var(--terracotta)' }}>
-            {t(paid ? 'Pago' : order.payment_status === 'cancelled' ? 'Cancelado' : 'Por pagar')} · {t(STATUS_LABEL[order.status] ?? order.status)}
+            {t(paid ? 'Pago' : order.payment_status === 'cancelled' ? 'Cancelado' : manual && claimed ? 'A confirmar pagamento' : 'Por pagar')} · {t(STATUS_LABEL[order.payment_status === 'pending' && claimed ? 'received' : order.status] ?? order.status)}
           </span>
         </div>
         {order.items.map((i, idx) => (

@@ -196,6 +196,12 @@ export function OrdersKanban({
                             {o.items.slice(0, 2).map(i => `${i.qty}× ${i.name}`).join(' · ')}
                             {o.items.length > 2 && ` · +${o.items.length - 2}`}
                           </div>
+                          {o.payment_status === 'pending' && o.payment_claimed_at && (
+                            <div style={{ fontSize: 10, color: 'rgb(50,140,70)', marginTop: 6, letterSpacing: '0.04em' }}>● Cliente diz que pagou — confirmar</div>
+                          )}
+                          {o.payment_status === 'pending' && o.payment_method === 'stripe' && (
+                            <div style={{ fontSize: 10, color: 'var(--ink-mute)', marginTop: 6 }}>Cartão: pagamento não concluído</div>
+                          )}
                           {(o.payment_method !== 'manual' || o.price_check === 'review') && (
                             <div style={{ fontSize: 10, color: 'var(--ink-mute)', marginTop: 6 }}>
                               {PAYMENT_METHOD_LABEL[o.payment_method]}

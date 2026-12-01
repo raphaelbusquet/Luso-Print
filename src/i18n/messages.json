@@ -4241,6 +4241,54 @@
     "Portogallo continentale",
     "Mainland Portugal"
   ],
+  "Obrigado! Recebemos o seu aviso de pagamento. Assim que o confirmarmos, avisamos por e-mail e a encomenda segue para produção.": [
+    "¡Gracias! Hemos recibido tu aviso de pago. En cuanto lo confirmemos, te avisaremos por e-mail y el pedido pasará a producción.",
+    "Merci ! Nous avons bien reçu votre avis de paiement. Dès confirmation, nous vous préviendrons par e-mail et la commande passera en production.",
+    "Grazie! Abbiamo ricevuto il tuo avviso di pagamento. Appena lo confermiamo ti avvisiamo via e-mail e l'ordine passa in produzione.",
+    "Thank you! We've received your payment notice. As soon as we confirm it, we'll email you and your order will go into production."
+  ],
+  "Aviso de pagamento enviado. Estamos a confirmar — receberá um e-mail quando estiver confirmado.": [
+    "Aviso de pago enviado. Lo estamos comprobando: recibirás un e-mail cuando esté confirmado.",
+    "Avis de paiement envoyé. Nous vérifions — vous recevrez un e-mail une fois confirmé.",
+    "Avviso di pagamento inviato. Lo stiamo verificando: riceverai un'e-mail quando sarà confermato.",
+    "Payment notice sent. We're checking it — you'll get an email once it's confirmed."
+  ],
+  "Depois de pagar, avise-nos aqui para confirmarmos mais depressa.": [
+    "Después de pagar, avísanos aquí para confirmarlo más rápido.",
+    "Après le paiement, prévenez-nous ici pour que nous confirmions plus vite.",
+    "Dopo aver pagato, avvisaci qui per confermare più in fretta.",
+    "Once you've paid, let us know here so we can confirm faster."
+  ],
+  "Já fiz o MB WAY": [
+    "Ya hice el MB WAY",
+    "J'ai fait le MB WAY",
+    "Ho fatto il MB WAY",
+    "I've sent the MB WAY"
+  ],
+  "Já fiz a transferência": [
+    "Ya hice la transferencia",
+    "J'ai fait le virement",
+    "Ho fatto il bonifico",
+    "I've made the transfer"
+  ],
+  "A confirmar pagamento": [
+    "Confirmando el pago",
+    "Paiement en cours de vérification",
+    "Pagamento in verifica",
+    "Confirming payment"
+  ],
+  "Esta encomenda não é paga por MB WAY ou transferência.": [
+    "Este pedido no se paga por MB WAY ni transferencia.",
+    "Cette commande n'est pas payée par MB WAY ou virement.",
+    "Questo ordine non è pagato con MB WAY o bonifico.",
+    "This order isn't paid by MB WAY or bank transfer."
+  ],
+  "A enviar…": [
+    "Enviando…",
+    "Envoi…",
+    "Invio…",
+    "Sending…"
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -12232,6 +12280,102 @@
     "portugal continental",
     "portogallo continentale",
     "mainland portugal"
+  ],
+  "OBRIGADO! RECEBEMOS O SEU AVISO DE PAGAMENTO. ASSIM QUE O CONFIRMARMOS, AVISAMOS POR E-MAIL E A ENCOMENDA SEGUE PARA PRODUÇÃO.": [
+    "¡GRACIAS! HEMOS RECIBIDO TU AVISO DE PAGO. EN CUANTO LO CONFIRMEMOS, TE AVISAREMOS POR E-MAIL Y EL PEDIDO PASARÁ A PRODUCCIÓN.",
+    "MERCI ! NOUS AVONS BIEN REÇU VOTRE AVIS DE PAIEMENT. DÈS CONFIRMATION, NOUS VOUS PRÉVIENDRONS PAR E-MAIL ET LA COMMANDE PASSERA EN PRODUCTION.",
+    "GRAZIE! ABBIAMO RICEVUTO IL TUO AVVISO DI PAGAMENTO. APPENA LO CONFERMIAMO TI AVVISIAMO VIA E-MAIL E L'ORDINE PASSA IN PRODUZIONE.",
+    "THANK YOU! WE'VE RECEIVED YOUR PAYMENT NOTICE. AS SOON AS WE CONFIRM IT, WE'LL EMAIL YOU AND YOUR ORDER WILL GO INTO PRODUCTION."
+  ],
+  "obrigado! recebemos o seu aviso de pagamento. assim que o confirmarmos, avisamos por e-mail e a encomenda segue para produção.": [
+    "¡gracias! hemos recibido tu aviso de pago. en cuanto lo confirmemos, te avisaremos por e-mail y el pedido pasará a producción.",
+    "merci ! nous avons bien reçu votre avis de paiement. dès confirmation, nous vous préviendrons par e-mail et la commande passera en production.",
+    "grazie! abbiamo ricevuto il tuo avviso di pagamento. appena lo confermiamo ti avvisiamo via e-mail e l'ordine passa in produzione.",
+    "thank you! we've received your payment notice. as soon as we confirm it, we'll email you and your order will go into production."
+  ],
+  "AVISO DE PAGAMENTO ENVIADO. ESTAMOS A CONFIRMAR — RECEBERÁ UM E-MAIL QUANDO ESTIVER CONFIRMADO.": [
+    "AVISO DE PAGO ENVIADO. LO ESTAMOS COMPROBANDO: RECIBIRÁS UN E-MAIL CUANDO ESTÉ CONFIRMADO.",
+    "AVIS DE PAIEMENT ENVOYÉ. NOUS VÉRIFIONS — VOUS RECEVREZ UN E-MAIL UNE FOIS CONFIRMÉ.",
+    "AVVISO DI PAGAMENTO INVIATO. LO STIAMO VERIFICANDO: RICEVERAI UN'E-MAIL QUANDO SARÀ CONFERMATO.",
+    "PAYMENT NOTICE SENT. WE'RE CHECKING IT — YOU'LL GET AN EMAIL ONCE IT'S CONFIRMED."
+  ],
+  "aviso de pagamento enviado. estamos a confirmar — receberá um e-mail quando estiver confirmado.": [
+    "aviso de pago enviado. lo estamos comprobando: recibirás un e-mail cuando esté confirmado.",
+    "avis de paiement envoyé. nous vérifions — vous recevrez un e-mail une fois confirmé.",
+    "avviso di pagamento inviato. lo stiamo verificando: riceverai un'e-mail quando sarà confermato.",
+    "payment notice sent. we're checking it — you'll get an email once it's confirmed."
+  ],
+  "DEPOIS DE PAGAR, AVISE-NOS AQUI PARA CONFIRMARMOS MAIS DEPRESSA.": [
+    "DESPUÉS DE PAGAR, AVÍSANOS AQUÍ PARA CONFIRMARLO MÁS RÁPIDO.",
+    "APRÈS LE PAIEMENT, PRÉVENEZ-NOUS ICI POUR QUE NOUS CONFIRMIONS PLUS VITE.",
+    "DOPO AVER PAGATO, AVVISACI QUI PER CONFERMARE PIÙ IN FRETTA.",
+    "ONCE YOU'VE PAID, LET US KNOW HERE SO WE CAN CONFIRM FASTER."
+  ],
+  "depois de pagar, avise-nos aqui para confirmarmos mais depressa.": [
+    "después de pagar, avísanos aquí para confirmarlo más rápido.",
+    "après le paiement, prévenez-nous ici pour que nous confirmions plus vite.",
+    "dopo aver pagato, avvisaci qui per confermare più in fretta.",
+    "once you've paid, let us know here so we can confirm faster."
+  ],
+  "JÁ FIZ O MB WAY": [
+    "YA HICE EL MB WAY",
+    "J'AI FAIT LE MB WAY",
+    "HO FATTO IL MB WAY",
+    "I'VE SENT THE MB WAY"
+  ],
+  "já fiz o mb way": [
+    "ya hice el mb way",
+    "j'ai fait le mb way",
+    "ho fatto il mb way",
+    "i've sent the mb way"
+  ],
+  "JÁ FIZ A TRANSFERÊNCIA": [
+    "YA HICE LA TRANSFERENCIA",
+    "J'AI FAIT LE VIREMENT",
+    "HO FATTO IL BONIFICO",
+    "I'VE MADE THE TRANSFER"
+  ],
+  "já fiz a transferência": [
+    "ya hice la transferencia",
+    "j'ai fait le virement",
+    "ho fatto il bonifico",
+    "i've made the transfer"
+  ],
+  "A CONFIRMAR PAGAMENTO": [
+    "CONFIRMANDO EL PAGO",
+    "PAIEMENT EN COURS DE VÉRIFICATION",
+    "PAGAMENTO IN VERIFICA",
+    "CONFIRMING PAYMENT"
+  ],
+  "a confirmar pagamento": [
+    "confirmando el pago",
+    "paiement en cours de vérification",
+    "pagamento in verifica",
+    "confirming payment"
+  ],
+  "ESTA ENCOMENDA NÃO É PAGA POR MB WAY OU TRANSFERÊNCIA.": [
+    "ESTE PEDIDO NO SE PAGA POR MB WAY NI TRANSFERENCIA.",
+    "CETTE COMMANDE N'EST PAS PAYÉE PAR MB WAY OU VIREMENT.",
+    "QUESTO ORDINE NON È PAGATO CON MB WAY O BONIFICO.",
+    "THIS ORDER ISN'T PAID BY MB WAY OR BANK TRANSFER."
+  ],
+  "esta encomenda não é paga por mb way ou transferência.": [
+    "este pedido no se paga por mb way ni transferencia.",
+    "cette commande n'est pas payée par mb way ou virement.",
+    "questo ordine non è pagato con mb way o bonifico.",
+    "this order isn't paid by mb way or bank transfer."
+  ],
+  "A ENVIAR…": [
+    "ENVIANDO…",
+    "ENVOI…",
+    "INVIO…",
+    "SENDING…"
+  ],
+  "a enviar…": [
+    "enviando…",
+    "envoi…",
+    "invio…",
+    "sending…"
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

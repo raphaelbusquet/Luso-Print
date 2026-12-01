@@ -4,6 +4,7 @@
 //   create → grava cliente + encomenda, resgata cupão, envia e-mails; Stripe devolve URL de pagamento
 //   status → resumo público da encomenda (por token)
 //   pay    → nova sessão Stripe para uma encomenda por pagar (por token)
+//   claim  → cliente diz que já pagou por MB WAY/transferência (avisa a loja; o admin confirma)
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import {
   checkLines, quoteOrder, isPortugal,
@@ -14,6 +15,7 @@ import {
   normalizeEmail, normalizeNif, normalizePhone, normalizePostalCode,
 } from '../_shared/validation.ts'
 import { sendEmail, layout, box, esc, euro } from '../_shared/email.ts'
+import { notifyShop, itemsBox } from '../_shared/shop-notify.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -23,10 +25,6 @@ const STRIPE_KEY = Deno.env.get('STRIPE_SECRET_KEY') ?? ''
 const MBWAY_PHONE = Deno.env.get('MBWAY_PHONE') ?? ''
 const BANK_IBAN = Deno.env.get('BANK_IBAN') ?? ''
 const BANK_HOLDER = Deno.env.get('BANK_HOLDER') ?? ''
-const ORDER_NOTIFY_EMAIL = Deno.env.get('ORDER_NOTIFY_EMAIL') ?? ''
-// Aviso de encomenda nova por WhatsApp (CallMeBot). Sem os dois, não envia nada.
-const WHATSAPP_NOTIFY_PHONE = Deno.env.get('WHATSAPP_NOTIFY_PHONE') ?? ''
-const WHATSAPP_NOTIFY_APIKEY = Deno.env.get('WHATSAPP_NOTIFY_APIKEY') ?? ''
 const COUPON_PCT = 0.1
 
 type Method = 'stripe' | 'mbway' | 'transfer'
@@ -168,6 +166,7 @@ type OrderRow = {
   subtotal: number; discount: number; shipping: number; total: number; coupon_code: string | null
   status: string; payment_method: string; payment_status: string; created_at: string; paid_at: string | null
   shipping_address: Record<string, string | null> | null; stripe_session_id: string | null
+  customer_phone: string | null; notes: string | null; payment_claimed_at: string | null
 }
 
 function paymentInstructions(o: Pick<OrderRow, 'payment_method' | 'order_number' | 'total'>) {
@@ -191,6 +190,7 @@ function publicSummary(o: OrderRow) {
     payment_method: o.payment_method,
     payment_status: o.payment_status,
     paid_at: o.paid_at,
+    payment_claimed_at: o.payment_claimed_at,
     items: (o.items ?? []).map(i => ({ name: i.name, qty: i.qty, unitPrice: i.unitPrice ?? i.price, note: i.note })),
     subtotal: Number(o.subtotal ?? o.total),
     discount: Number(o.discount ?? 0),
@@ -238,17 +238,6 @@ async function createStripeSession(o: OrderRow): Promise<{ id: string; url: stri
 }
 
 /* ── E-mails ────────────────────────────────────────────────────────────── */
-function itemsBox(o: OrderRow) {
-  const rows: [string, string][] = (o.items ?? []).map(i => [
-    `${i.qty}× ${esc(i.name)}${i.note ? `<br><span style="color:#a09488;font-size:11px">${esc(i.note)}</span>` : ''}`,
-    euro((i.unitPrice ?? i.price) * i.qty),
-  ])
-  if (Number(o.discount) > 0) rows.push(['Descontos', `−${euro(o.discount)}`])
-  rows.push(['Portes', Number(o.shipping) > 0 ? euro(o.shipping) : 'Grátis'])
-  rows.push(['<strong>Total</strong>', `<strong>${euro(o.total)}</strong>`])
-  return box(`Encomenda #${esc(o.order_number)}`, rows)
-}
-
 function instructionsBox(o: OrderRow) {
   if (o.payment_method === 'mbway') {
     return box('Pagamento por MB WAY', [
@@ -268,51 +257,25 @@ function instructionsBox(o: OrderRow) {
   return ''
 }
 
-async function sendOrderEmails(o: OrderRow, notes: string | null) {
+// Cliente: dados de pagamento (MB WAY / transferência). Cartão: o e-mail sai quando o Stripe confirmar.
+// A loja só é avisada quando há algo a fazer (notifyShop): cartão pago ou cliente diz que já pagou.
+async function sendOrderEmails(o: OrderRow) {
+  if (o.payment_method === 'stripe') return
   const first = esc(o.customer_name.split(' ')[0])
-  if (o.payment_method !== 'stripe') {
-    const html = layout(
-      'Recebemos a sua encomenda',
-      `Olá ${first}, obrigado pela sua encomenda! Falta só o pagamento — os dados estão abaixo.`,
-      instructionsBox(o) + itemsBox(o),
-      { href: orderUrl(o), label: 'Ver encomenda' },
-    )
-    const text = `Recebemos a sua encomenda #${o.order_number}.\nTotal: ${euro(o.total)}\n` +
-      (o.payment_method === 'mbway' ? `MB WAY para ${MBWAY_PHONE}, mensagem ${o.order_number}.\n` : `Transferência para ${BANK_IBAN} (${BANK_HOLDER}), descritivo ${o.order_number}.\n`) +
-      `Acompanhe em ${orderUrl(o)}`
-    const r = await sendEmail({ to: o.customer_email, subject: `Encomenda #${o.order_number} — dados de pagamento`, html, text })
-    if (!r.ok) console.error('e-mail cliente', r.error)
-  }
-  if (ORDER_NOTIFY_EMAIL) {
-    const html = layout(
-      'Nova encomenda no site',
-      `${esc(o.customer_name)} · ${esc(o.customer_email)} · pagamento: ${esc(o.payment_method)}`,
-      itemsBox(o) + (notes ? box('Observações do cliente', [['', esc(notes)]]) : ''),
-      { href: `${SITE_URL}/admin`, label: 'Abrir admin' },
-    )
-    const r = await sendEmail({
-      to: ORDER_NOTIFY_EMAIL, replyTo: o.customer_email,
-      subject: `Nova encomenda #${o.order_number} — ${euro(o.total)}`, html,
-      text: `Nova encomenda #${o.order_number} de ${o.customer_name} (${o.customer_email}). Total ${euro(o.total)}. Pagamento: ${o.payment_method}.`,
-    })
-    if (!r.ok) console.error('e-mail loja', r.error)
-  }
-}
-
-// Só o essencial (primeiro nome, artigos, total): o texto passa por um serviço externo.
-async function notifyWhatsApp(o: OrderRow) {
-  if (!WHATSAPP_NOTIFY_PHONE || !WHATSAPP_NOTIFY_APIKEY) return
-  const method = ({ stripe: 'cartão', mbway: 'MB WAY', transfer: 'transferência' } as Record<string, string>)[o.payment_method] ?? o.payment_method
-  const items = (o.items ?? []).map(i => `${i.qty}× ${i.name}`).join(', ').slice(0, 300)
-  const text = `🛒 Nova encomenda #${o.order_number}\n${o.customer_name.split(' ')[0]} · ${euro(o.total)} · ${method} (por pagar)\n${items}\n${SITE_URL}/admin`
-  const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(WHATSAPP_NOTIFY_PHONE)}` +
-    `&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(WHATSAPP_NOTIFY_APIKEY)}`
-  try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(8000) })
-    if (!r.ok) console.error('whatsapp', r.status, (await r.text()).slice(0, 200))
-  } catch (e) {
-    console.error('whatsapp', e)
-  }
+  const button = o.payment_method === 'mbway' ? 'Já fiz o MB WAY' : 'Já fiz a transferência'
+  const html = layout(
+    'Recebemos a sua encomenda',
+    `Olá ${first}, obrigado pela sua encomenda! Falta só o pagamento — os dados estão abaixo.<br><br>` +
+      `Depois de pagar, abra a encomenda e carregue em «${button}». ` +
+      'Assim que confirmarmos o pagamento, avisamos por e-mail e a sua encomenda segue para produção.',
+    instructionsBox(o) + itemsBox(o),
+    { href: orderUrl(o), label: 'Abrir encomenda' },
+  )
+  const text = `Recebemos a sua encomenda #${o.order_number}.\nTotal: ${euro(o.total)}\n` +
+    (o.payment_method === 'mbway' ? `MB WAY para ${MBWAY_PHONE}, mensagem ${o.order_number}.\n` : `Transferência para ${BANK_IBAN} (${BANK_HOLDER}), descritivo ${o.order_number}.\n`) +
+    `Depois de pagar, carregue em «${button}» em ${orderUrl(o)}. Assim que confirmarmos o pagamento, avisamos por e-mail.`
+  const r = await sendEmail({ to: o.customer_email, subject: `Encomenda #${o.order_number} — dados de pagamento`, html, text })
+  if (!r.ok) console.error('e-mail cliente', r.error)
 }
 
 /* ── Handler ────────────────────────────────────────────────────────────── */
@@ -444,11 +407,11 @@ Deno.serve(async (req) => {
         }
       }
 
-      await Promise.all([sendOrderEmails(order, notes), notifyWhatsApp(order)])
+      await sendOrderEmails(order)
       return json({ token: order.public_token, order_number: order.order_number, total: Number(order.total), redirect })
     }
 
-    if (action === 'status' || action === 'pay') {
+    if (action === 'status' || action === 'pay' || action === 'claim') {
       const token = typeof body.token === 'string' ? body.token : ''
       if (!/^[0-9a-f-]{36}$/i.test(token)) return fail('Encomenda não encontrada.', 404, 'not_found')
       const { data } = await db.from('orders').select('*').eq('public_token', token).maybeSingle()
@@ -457,6 +420,21 @@ Deno.serve(async (req) => {
 
       if (action === 'status') {
         return json({ order: publicSummary(order), can_pay_online: order.payment_method === 'stripe' && order.payment_status === 'pending' && !!STRIPE_KEY })
+      }
+      if (action === 'claim') {
+        // "Já fiz o pagamento": regista uma vez e avisa a loja; o admin confirma depois.
+        if (order.payment_method !== 'mbway' && order.payment_method !== 'transfer') return fail('Esta encomenda não é paga por MB WAY ou transferência.', 409, 'not_manual')
+        if (order.payment_status !== 'pending') return json({ order: publicSummary(order) })
+        if (!order.payment_claimed_at) {
+          const { data: claimed } = await db.from('orders')
+            .update({ payment_claimed_at: new Date().toISOString() })
+            .eq('id', order.id).is('payment_claimed_at', null).select().maybeSingle()
+          if (claimed) {
+            await notifyShop(claimed as OrderRow, 'claimed')
+            return json({ order: publicSummary(claimed as OrderRow) })
+          }
+        }
+        return json({ order: publicSummary(order) })
       }
       if (order.payment_method !== 'stripe' || order.payment_status !== 'pending' || !STRIPE_KEY) {
         return fail('Esta encomenda não está à espera de pagamento por cartão.', 409, 'not_payable')

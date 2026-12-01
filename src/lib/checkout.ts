@@ -31,6 +31,7 @@ export type PublicOrder = {
   payment_method: string
   payment_status: 'pending' | 'paid' | 'refunded' | 'cancelled'
   paid_at: string | null
+  payment_claimed_at: string | null
   items: { name: string; qty: number; unitPrice: number; note?: string }[]
   subtotal: number
   discount: number
@@ -82,6 +83,8 @@ export const createOrder = (p: {
 
 export const getOrderStatus = (token: string) =>
   call<{ order: PublicOrder; can_pay_online: boolean }>({ action: 'status', token })
+
+export const claimPayment = (token: string) => call<{ order: PublicOrder }>({ action: 'claim', token })
 
 export const payOrderOnline = (token: string) => call<{ redirect: string }>({ action: 'pay', token })
 

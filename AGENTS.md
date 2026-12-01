@@ -47,8 +47,12 @@ Sempre nesta ordem:
 - Métodos de pagamento e dados de MB WAY/IBAN são secrets do Supabase (não estão no código):
   `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MBWAY_PHONE`, `BANK_IBAN`, `BANK_HOLDER`,
   `ORDER_NOTIFY_EMAIL`. Sem nenhum método o site volta ao botão do WhatsApp. MB WAY só aparece para Portugal.
-  Aviso de encomenda nova por WhatsApp (CallMeBot): `WHATSAPP_NOTIFY_PHONE` (ex. 351939158345) +
-  `WHATSAPP_NOTIFY_APIKEY` (a dona do número pede a chave ao CallMeBot). Sem eles não envia.
+- Fluxo de avisos (`_shared/shop-notify.ts`): a loja (e-mail `ORDER_NOTIFY_EMAIL` + Telegram `TELEGRAM_BOT_TOKEN`
+  e `TELEGRAM_CHAT_ID`, vários ids separados por vírgula) só é avisada quando há algo a fazer:
+  cartão → quando o `stripe-webhook` confirma (encomenda já em "Pago"); MB WAY/transferência → quando o cliente
+  carrega em "Já fiz o pagamento" na página da encomenda (ação `claim`, grava `orders.payment_claimed_at`;
+  continua "Por pagar" até o admin marcar pago). Marcar pago (Stripe ou admin) envia ao cliente
+  "Pagamento confirmado" pelo gatilho `order-status-changed` → `notify-order-status`.
 - Portes = tabela CTT Expresso no banco (`shipping_zones`, `shipping_rates`, `shipping_countries`,
   `shipping_settings`; migration `20261201120000_shipping_ctt.sql`). Preços guardados SEM IVA; o checkout
   usa o domicílio mais barato para o peso, soma `vat_pct` e arredonda para cima a `round_up_to`.
