@@ -16,3 +16,6 @@ verify_jwt = false
 # Chamado pelo Resend; autenticado pela assinatura Svix.
 [functions.resend-webhook]
 verify_jwt = false
+
+[functions.telegram-webhook]
+verify_jwt = false

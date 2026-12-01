@@ -53,6 +53,9 @@ Sempre nesta ordem:
   carrega em "Já fiz o pagamento" na página da encomenda (ação `claim`, grava `orders.payment_claimed_at`;
   continua "Por pagar" até o admin marcar pago). Marcar pago (Stripe ou admin) envia ao cliente
   "Pagamento confirmado" pelo gatilho `order-status-changed` → `notify-order-status`.
+- Telegram: o aviso "cliente diz que pagou" leva o botão "✅ Confirmo o recebimento" → função `telegram-webhook`
+  (verify_jwt=false; aceita só o cabeçalho secreto derivado do token e cliques de ids em `TELEGRAM_CHAT_ID`)
+  marca pago e regista "Telegram · Nome" no histórico. O webhook do bot é registado sozinho (`ensureWebhook`).
 - Portes = tabela CTT Expresso no banco (`shipping_zones`, `shipping_rates`, `shipping_countries`,
   `shipping_settings`; migration `20261201120000_shipping_ctt.sql`). Preços guardados SEM IVA; o checkout
   usa o domicílio mais barato para o peso, soma `vat_pct` e arredonda para cima a `round_up_to`.
