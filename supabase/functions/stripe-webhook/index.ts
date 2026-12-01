@@ -70,6 +70,10 @@ Deno.serve(async (req) => {
     return new Response('erro', { status: 500 }) // Stripe volta a tentar
   }
   // Só quem mudou o estado avisa (o Stripe pode repetir o evento).
-  if (updated?.length) await notifyShop(updated[0] as ShopOrder, 'paid')
+  if (updated?.length) {
+    await db.from('order_events').update({ by_email: 'Stripe' })
+      .eq('order_id', orderId).eq('type', 'payment').eq('to_value', 'paid').is('by_email', null)
+    await notifyShop(updated[0] as ShopOrder, 'paid')
+  }
   return new Response(JSON.stringify({ received: true }), { status: 200 })
 })
