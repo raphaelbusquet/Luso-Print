@@ -47,6 +47,8 @@ Sempre nesta ordem:
 - Métodos de pagamento e dados de MB WAY/IBAN são secrets do Supabase (não estão no código):
   `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MBWAY_PHONE`, `BANK_IBAN`, `BANK_HOLDER`,
   `ORDER_NOTIFY_EMAIL`. Sem nenhum método o site volta ao botão do WhatsApp. MB WAY só aparece para Portugal.
+  Aviso de encomenda nova por WhatsApp (CallMeBot): `WHATSAPP_NOTIFY_PHONE` (ex. 351939158345) +
+  `WHATSAPP_NOTIFY_APIKEY` (a dona do número pede a chave ao CallMeBot). Sem eles não envia.
 - Portes = tabela CTT Expresso no banco (`shipping_zones`, `shipping_rates`, `shipping_countries`,
   `shipping_settings`; migration `20261201120000_shipping_ctt.sql`). Preços guardados SEM IVA; o checkout
   usa o domicílio mais barato para o peso, soma `vat_pct` e arredonda para cima a `round_up_to`.

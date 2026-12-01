@@ -24,6 +24,9 @@ const MBWAY_PHONE = Deno.env.get('MBWAY_PHONE') ?? ''
 const BANK_IBAN = Deno.env.get('BANK_IBAN') ?? ''
 const BANK_HOLDER = Deno.env.get('BANK_HOLDER') ?? ''
 const ORDER_NOTIFY_EMAIL = Deno.env.get('ORDER_NOTIFY_EMAIL') ?? ''
+// Aviso de encomenda nova por WhatsApp (CallMeBot). Sem os dois, não envia nada.
+const WHATSAPP_NOTIFY_PHONE = Deno.env.get('WHATSAPP_NOTIFY_PHONE') ?? ''
+const WHATSAPP_NOTIFY_APIKEY = Deno.env.get('WHATSAPP_NOTIFY_APIKEY') ?? ''
 const COUPON_PCT = 0.1
 
 type Method = 'stripe' | 'mbway' | 'transfer'
@@ -296,6 +299,22 @@ async function sendOrderEmails(o: OrderRow, notes: string | null) {
   }
 }
 
+// Só o essencial (primeiro nome, artigos, total): o texto passa por um serviço externo.
+async function notifyWhatsApp(o: OrderRow) {
+  if (!WHATSAPP_NOTIFY_PHONE || !WHATSAPP_NOTIFY_APIKEY) return
+  const method = ({ stripe: 'cartão', mbway: 'MB WAY', transfer: 'transferência' } as Record<string, string>)[o.payment_method] ?? o.payment_method
+  const items = (o.items ?? []).map(i => `${i.qty}× ${i.name}`).join(', ').slice(0, 300)
+  const text = `🛒 Nova encomenda #${o.order_number}\n${o.customer_name.split(' ')[0]} · ${euro(o.total)} · ${method} (por pagar)\n${items}\n${SITE_URL}/admin`
+  const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(WHATSAPP_NOTIFY_PHONE)}` +
+    `&text=${encodeURIComponent(text)}&apikey=${encodeURIComponent(WHATSAPP_NOTIFY_APIKEY)}`
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(8000) })
+    if (!r.ok) console.error('whatsapp', r.status, (await r.text()).slice(0, 200))
+  } catch (e) {
+    console.error('whatsapp', e)
+  }
+}
+
 /* ── Handler ────────────────────────────────────────────────────────────── */
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
@@ -425,7 +444,7 @@ Deno.serve(async (req) => {
         }
       }
 
-      await sendOrderEmails(order, notes)
+      await Promise.all([sendOrderEmails(order, notes), notifyWhatsApp(order)])
       return json({ token: order.public_token, order_number: order.order_number, total: Number(order.total), redirect })
     }
 
