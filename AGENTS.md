@@ -61,3 +61,10 @@ Sempre nesta ordem:
 - A lista de materiais e cores do admin vem das tabelas `materials` e `colors` (botões "+ Novo material" / "+ Nova cor").
 - Os produtos continuam a dizer em `src/data/shop.ts` (`colorOptions`) que cores/materiais oferecem: para um produto
   oferecer uma cor ou material novo, acrescentar lá o nome exatamente como foi criado no admin.
+
+## Acesso ao admin (código de 6 dígitos)
+
+- O admin pede um código de uma app de autenticação (TOTP). Na primeira entrada mostra um QR code para ativar.
+- O banco só deixa ver/alterar dados de admin com o código verificado (`is_admin()` exige `aal2`).
+- Perdeu o telemóvel: apagar o fator da pessoa e ela ativa de novo na próxima entrada:
+  `delete from auth.mfa_factors where user_id = (select id from auth.users where email = '<email>');`
