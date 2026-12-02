@@ -13,6 +13,8 @@ type Goals = { month: string; daily_revenue_goal: number; daily_messages_goal: n
 const WEEKDAYS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
 const MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
 const MONTHS_SHORT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+// A Lusoprint começou em outubro de 2026: o Analytics não mostra meses anteriores.
+const START_MONTH = '2026-10'
 const DEFAULT_GOALS = { daily_revenue_goal: 100, daily_messages_goal: 100, monthly_revenue_goal: 2000 }
 
 const GOOD_BG = 'rgba(60,160,80,0.14)'
@@ -123,6 +125,7 @@ export function AnalyticsAdmin() {
 
   const shiftMonth = (delta: number) => setYm(({ y, m }) => {
     const d = new Date(y, m + delta, 1)
+    if (monthKey(d.getFullYear(), d.getMonth()) < START_MONTH) return { y, m }
     return { y: d.getFullYear(), m: d.getMonth() }
   })
   const isCurrentMonth = key === today.slice(0, 7)
@@ -131,7 +134,7 @@ export function AnalyticsAdmin() {
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 20, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <button onClick={() => shiftMonth(-1)} style={navButton} aria-label="Mês anterior">‹</button>
+          <button onClick={() => shiftMonth(-1)} disabled={key <= START_MONTH} style={{ ...navButton, opacity: key <= START_MONTH ? 0.3 : 1, cursor: key <= START_MONTH ? 'default' : 'pointer' }} aria-label="Mês anterior">‹</button>
           <h2 className="serif" style={{ fontSize: mobile ? 24 : 30, fontWeight: 400, margin: 0, minWidth: mobile ? 0 : 230, textAlign: 'center' }}>
             {MONTHS[ym.m]} {ym.y}
           </h2>
@@ -321,18 +324,19 @@ function MonthlyChart({ endY, endM, byMonth, countByMonth, goalsFor, selected, o
 }) {
   const [hover, setHover] = useState<number | null>(null)
   const mobile = useIsMobile()
-  const N = mobile ? 6 : 12 // no telemóvel, 6 meses com letra legível
-  const months = Array.from({ length: N }, (_, i) => {
-    const d = new Date(endY, endM - (N - 1) + i, 1)
+  const MAX = mobile ? 6 : 12 // no telemóvel, até 6 meses com letra legível
+  const months = Array.from({ length: MAX }, (_, i) => {
+    const d = new Date(endY, endM - (MAX - 1) + i, 1)
     const k = monthKey(d.getFullYear(), d.getMonth())
     return { y: d.getFullYear(), m: d.getMonth(), k, value: byMonth[k] ?? 0, count: countByMonth[k] ?? 0, goal: goalsFor(k).monthly_revenue_goal }
-  })
+  }).filter(x => x.k >= START_MONTH)
+  const N = Math.max(1, months.length)
   const max = Math.max(1, ...months.map(x => Math.max(x.value, x.goal)))
   const nice = niceMax(max)
   const W = mobile ? 340 : 640, H = mobile ? 210 : 240, L = mobile ? 40 : 44, R = 8, T = 16, B = 28
   const fs = mobile ? 11 : 10
   const pw = W - L - R, ph = H - T - B
-  const slot = pw / N, bw = Math.min(28, slot * 0.56)
+  const slot = pw / N, bw = Math.min(N <= 4 ? 56 : 28, slot * 0.56)
   const y = (v: number) => T + ph - (v / nice) * ph
   const ticks = [0, nice / 2, nice]
   const h = hover != null ? months[hover] : null
