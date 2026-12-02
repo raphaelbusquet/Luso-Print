@@ -4307,6 +4307,54 @@
     "Rimborsato",
     "Refunded"
   ],
+  "Adicionado ao cesto.": [
+    "Añadido a la cesta.",
+    "Ajouté au panier.",
+    "Aggiunto al carrello.",
+    "Added to basket."
+  ],
+  "Finalizar encomenda": [
+    "Finalizar pedido",
+    "Finaliser la commande",
+    "Completa l'ordine",
+    "Checkout"
+  ],
+  "Continuar a comprar": [
+    "Seguir comprando",
+    "Continuer mes achats",
+    "Continua gli acquisti",
+    "Continue shopping"
+  ],
+  "Prefere falar connosco antes de encomendar?": [
+    "¿Prefieres hablar con nosotros antes de pedir?",
+    "Vous préférez nous parler avant de commander ?",
+    "Preferisci parlarci prima di ordinare?",
+    "Would you rather talk to us before ordering?"
+  ],
+  "Pedir informações por WhatsApp": [
+    "Pedir información por WhatsApp",
+    "Demander des informations sur WhatsApp",
+    "Chiedi informazioni su WhatsApp",
+    "Ask for information on WhatsApp"
+  ],
+  "por e-mail": [
+    "por e-mail",
+    "par e-mail",
+    "via e-mail",
+    "by email"
+  ],
+  "Escolha as duas cores para continuar.": [
+    "Elige los dos colores para continuar.",
+    "Choisissez les deux couleurs pour continuer.",
+    "Scegli i due colori per continuare.",
+    "Choose both colours to continue."
+  ],
+  "Se for o logótipo, envie-nos a imagem por e-mail ou WhatsApp depois da encomenda. O acréscimo é de €10 por kit.": [
+    "Si es el logotipo, envíanos la imagen por e-mail o WhatsApp después del pedido. El suplemento es de 10 € por kit.",
+    "S'il s'agit du logo, envoyez-nous l'image par e-mail ou WhatsApp après la commande. Le supplément est de 10 € par kit.",
+    "Se si tratta del logo, inviaci l'immagine via e-mail o WhatsApp dopo l'ordine. Il supplemento è di 10 € per kit.",
+    "If it's your logo, send us the image by email or WhatsApp after ordering. The extra cost is €10 per kit."
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -12430,6 +12478,96 @@
     "remboursé",
     "rimborsato",
     "refunded"
+  ],
+  "ADICIONADO AO CESTO.": [
+    "AÑADIDO A LA CESTA.",
+    "AJOUTÉ AU PANIER.",
+    "AGGIUNTO AL CARRELLO.",
+    "ADDED TO BASKET."
+  ],
+  "adicionado ao cesto.": [
+    "añadido a la cesta.",
+    "ajouté au panier.",
+    "aggiunto al carrello.",
+    "added to basket."
+  ],
+  "FINALIZAR ENCOMENDA": [
+    "FINALIZAR PEDIDO",
+    "FINALISER LA COMMANDE",
+    "COMPLETA L'ORDINE",
+    "CHECKOUT"
+  ],
+  "finalizar encomenda": [
+    "finalizar pedido",
+    "finaliser la commande",
+    "completa l'ordine",
+    "checkout"
+  ],
+  "CONTINUAR A COMPRAR": [
+    "SEGUIR COMPRANDO",
+    "CONTINUER MES ACHATS",
+    "CONTINUA GLI ACQUISTI",
+    "CONTINUE SHOPPING"
+  ],
+  "continuar a comprar": [
+    "seguir comprando",
+    "continuer mes achats",
+    "continua gli acquisti",
+    "continue shopping"
+  ],
+  "PREFERE FALAR CONNOSCO ANTES DE ENCOMENDAR?": [
+    "¿PREFIERES HABLAR CON NOSOTROS ANTES DE PEDIR?",
+    "VOUS PRÉFÉREZ NOUS PARLER AVANT DE COMMANDER ?",
+    "PREFERISCI PARLARCI PRIMA DI ORDINARE?",
+    "WOULD YOU RATHER TALK TO US BEFORE ORDERING?"
+  ],
+  "prefere falar connosco antes de encomendar?": [
+    "¿prefieres hablar con nosotros antes de pedir?",
+    "vous préférez nous parler avant de commander ?",
+    "preferisci parlarci prima di ordinare?",
+    "would you rather talk to us before ordering?"
+  ],
+  "PEDIR INFORMAÇÕES POR WHATSAPP": [
+    "PEDIR INFORMACIÓN POR WHATSAPP",
+    "DEMANDER DES INFORMATIONS SUR WHATSAPP",
+    "CHIEDI INFORMAZIONI SU WHATSAPP",
+    "ASK FOR INFORMATION ON WHATSAPP"
+  ],
+  "pedir informações por whatsapp": [
+    "pedir información por whatsapp",
+    "demander des informations sur whatsapp",
+    "chiedi informazioni su whatsapp",
+    "ask for information on whatsapp"
+  ],
+  "POR E-MAIL": [
+    "POR E-MAIL",
+    "PAR E-MAIL",
+    "VIA E-MAIL",
+    "BY EMAIL"
+  ],
+  "ESCOLHA AS DUAS CORES PARA CONTINUAR.": [
+    "ELIGE LOS DOS COLORES PARA CONTINUAR.",
+    "CHOISISSEZ LES DEUX COULEURS POUR CONTINUER.",
+    "SCEGLI I DUE COLORI PER CONTINUARE.",
+    "CHOOSE BOTH COLOURS TO CONTINUE."
+  ],
+  "escolha as duas cores para continuar.": [
+    "elige los dos colores para continuar.",
+    "choisissez les deux couleurs pour continuer.",
+    "scegli i due colori per continuare.",
+    "choose both colours to continue."
+  ],
+  "SE FOR O LOGÓTIPO, ENVIE-NOS A IMAGEM POR E-MAIL OU WHATSAPP DEPOIS DA ENCOMENDA. O ACRÉSCIMO É DE €10 POR KIT.": [
+    "SI ES EL LOGOTIPO, ENVÍANOS LA IMAGEN POR E-MAIL O WHATSAPP DESPUÉS DEL PEDIDO. EL SUPLEMENTO ES DE 10 € POR KIT.",
+    "S'IL S'AGIT DU LOGO, ENVOYEZ-NOUS L'IMAGE PAR E-MAIL OU WHATSAPP APRÈS LA COMMANDE. LE SUPPLÉMENT EST DE 10 € PAR KIT.",
+    "SE SI TRATTA DEL LOGO, INVIACI L'IMMAGINE VIA E-MAIL O WHATSAPP DOPO L'ORDINE. IL SUPPLEMENTO È DI 10 € PER KIT.",
+    "IF IT'S YOUR LOGO, SEND US THE IMAGE BY EMAIL OR WHATSAPP AFTER ORDERING. THE EXTRA COST IS €10 PER KIT."
+  ],
+  "se for o logótipo, envie-nos a imagem por e-mail ou whatsapp depois da encomenda. o acréscimo é de €10 por kit.": [
+    "si es el logotipo, envíanos la imagen por e-mail o whatsapp después del pedido. el suplemento es de 10 € por kit.",
+    "s'il s'agit du logo, envoyez-nous l'image par e-mail ou whatsapp après la commande. le supplément est de 10 € par kit.",
+    "se si tratta del logo, inviaci l'immagine via e-mail o whatsapp dopo l'ordine. il supplemento è di 10 € per kit.",
+    "if it's your logo, send us the image by email or whatsapp after ordering. the extra cost is €10 per kit."
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

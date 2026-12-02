@@ -53,6 +53,13 @@ export const WEIGHT_BY_PRODUCT_G: Record<string, number> = {
   'escrit-suporte-telemovel': 200,
   'organiz-cintos': 300,
   'quarto-oculos-elefante': 250,
+  // Beauty & Formação
+  'kit-3d-standard': 500,
+  'kit-pedi-instrutor': 500,
+  'kit-podologia': 600,
+  'organizador-atendimento-f1': 250,
+  'kit-nail-broca-extra': 20,
+  'kit-nail-personalizacao': 1, // não pesa (0 contaria como "sem peso")
   // quadros de pets: base + cada busto
   'pets-quadro-busto-1': 450,
   'pets-quadro-busto-2': 550,

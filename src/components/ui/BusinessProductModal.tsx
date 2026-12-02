@@ -6,6 +6,9 @@ import { NailKitGallery } from './NailKitGallery'
 import { NailKitOptions, type NailKitVersion } from './NailKitOptions'
 import { ProductOverlay } from './ProductOverlay'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import { useCart } from '../../context/CartContext'
+import { BEAUTY_CART_IDS } from '../../data/nail-kit'
+import { BuyActions } from './BuyActions'
 
 type Solution = (typeof BUSINESS_SOLUTIONS)[number]
 
@@ -32,6 +35,21 @@ export function BusinessProductModal({ solution, onClose }: { solution: Solution
   const organizerTotal = organizerPrice * organizerQty
   const organizerMessage = encodeURIComponent(`Olá! Gostaria de encomendar ${organizerQty} × ${solution.title}. Cor da placa: ${plateColor || 'por escolher'}. Cor do nome: ${nameColor || 'por escolher'}. Total indicado: €${organizerTotal.toFixed(2).replace('.', ',')}.`)
   const colorsReady = Boolean(plateColor && nameColor)
+  const { addItem } = useCart()
+  // Produtos Beauty com preço: compra pelo cesto (o servidor confere o preço no catálogo).
+  const unitPrice = 'price' in solution && typeof solution.price === 'number'
+    ? ('promotionalPrice' in solution && typeof solution.promotionalPrice === 'number' ? solution.promotionalPrice : solution.price)
+    : null
+  const buyable = unitPrice != null && (BEAUTY_CART_IDS as readonly string[]).includes(solution.id)
+  const isOrganizer = solution.id === 'organizador-atendimento-f1'
+  const buyQty = isOrganizer ? organizerQty : 1
+  const addToCart = () => {
+    if (unitPrice == null) return
+    addItem({
+      name: solution.title, price: unitPrice, productId: solution.id, img: solution.image,
+      ...(isOrganizer ? { note: `Cor da placa: ${plateColor} · Cor do nome: ${nameColor}` } : {}),
+    }, buyQty)
+  }
   return (
     <ProductOverlay title={t(solution.title)} onClose={onClose}>
       <div style={{ display: 'grid', gridTemplateColumns: mobile ? '1fr' : '1.1fr 1fr', gap: mobile ? 24 : 40, alignItems: 'start' }}>
@@ -82,7 +100,19 @@ export function BusinessProductModal({ solution, onClose }: { solution: Solution
                   <em>{t("Material didático demonstrativo. As brocas e lixas do kit não substituem ferramentas de uso profissional.")}</em>
                 </p>
               ))}
-              {t(solution.id === 'kit-nail-instrutor' ? <NailKitOptions kit={nailKit} onKitChange={setNailKit} /> : (
+              {t(solution.id === 'kit-nail-instrutor' ? <NailKitOptions kit={nailKit} onKitChange={setNailKit} onDone={onClose} /> : buyable ? (
+                <BuyActions
+                  ready={!isOrganizer || colorsReady}
+                  notReadyHint="Escolha as duas cores para continuar."
+                  total={(unitPrice ?? 0) * buyQty}
+                  onAdd={addToCart}
+                  onContinue={onClose}
+                  infoSubject={`Informações — ${solution.title}`}
+                  infoMessage={isOrganizer
+                    ? `Olá! Gostaria de saber mais sobre ${buyQty} × ${solution.title}. Cor da placa: ${plateColor || 'por escolher'}. Cor do nome: ${nameColor || 'por escolher'}.`
+                    : `Olá! Gostaria de saber mais sobre ${solution.title}.`}
+                />
+              ) : (
                 <a href={solution.id === 'organizador-atendimento-f1' ? (colorsReady ? `https://wa.me/351928419522?text=${organizerMessage}` : undefined) : businessContact(solution.title)} aria-disabled={solution.id === 'organizador-atendimento-f1' && !colorsReady} onClick={event => { if (solution.id === 'organizador-atendimento-f1' && !colorsReady) event.preventDefault() }} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={solution.id === 'organizador-atendimento-f1' && !colorsReady ? { opacity: .5, cursor: 'default' } : undefined}>{t(solution.id === 'organizador-atendimento-f1' && !colorsReady ? 'Escolha as duas cores para continuar' : 'Pedir informações →')}</a>
               ))}
         </div>
