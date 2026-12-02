@@ -138,7 +138,7 @@ export function AnalyticsAdmin() {
           <button onClick={() => shiftMonth(1)} style={navButton} aria-label="Mês seguinte">›</button>
         </div>
         {!isCurrentMonth && (
-          <button onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) - 1 })} style={ghostButton}>Voltar a este mês</button>
+          <button onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) - 1 })} style={ghostButton}>Voltar ao mês atual</button>
         )}
       </div>
 
