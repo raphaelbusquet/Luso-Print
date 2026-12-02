@@ -68,7 +68,12 @@ Sempre nesta ordem:
   com `active = false`; se ativas, o checkout compara com o Expresso e cobra o mais barato.
   Os CTT mudam a tabela todos os anos (a de 2026 vale até 31/12/2026): repetir a recolha em
   appserver.ctt.pt/SSC_SelfServiceContract/PriceTable e gerar nova migration.
-- Peso de cada produto (gramas, com caixa) em `src/data/weights.ts` → vai no `/catalog.json`.
+- Produtos: TUDO o que se põe no cesto tem de estar em `src/data/catalog.ts` (loja, Beauty, Natal em
+  `src/data/natal.ts`, variantes como `familia-funko-2p`, `kit-nail-master-15`, `letreiro-custom-23`).
+  Produto novo fora dessa lista = preço não conferido no checkout (fica "conferir preço") e sem peso.
+  O `/catalog.json` leva preços, pesos e a lista; a função `checkout` copia-a para a tabela `products`
+  a cada publicação (ou "Atualizar do site" na aba Produtos). Peso padrão em `src/data/weights.ts`;
+  o peso corrigido no admin (`products.weight_override_g`) tem prioridade nos portes.
 - Textos novos do checkout usam `t()`; faltam traduções em `src/i18n/messages.json`.
 
 ## Newsletter
