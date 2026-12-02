@@ -50,6 +50,7 @@ export const PRODUCTS: Product[] = [
 ]
 
 export const UNIVERSOS: Universo[] = [
+  { id: 'natal',      nome: 'Natal',           cnt: 7,  img: '/assets/products/natal/placa-feliz-natal-2.png',                          hue: 'var(--olive)',      overlay: 'rgba(48,71,55,0.25)' },
   { id: 'mamaes',     nome: 'Família',         cnt: 3,  img: '/assets/products/familia/familia-funko-logo-capa.png',                   hue: 'var(--terracotta)', overlay: 'rgba(201,130,110,0.32)' },
   { id: 'pets', nome: 'Pets', cnt: 4, img: '/assets/products/pets/capa-universo-pets.png', hue: 'var(--cream)', overlay: 'rgba(217,206,188,0.24)' },
   { id: 'bebes',      nome: 'Bebés & Crianças',cnt: 18, img: '/assets/products/bebe-crianca/bubble-layers-1.jpg',        hue: 'var(--cream)',      overlay: 'rgba(217,206,188,0.30)' },

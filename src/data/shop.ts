@@ -1,6 +1,10 @@
 import { FUNKO_OPTIONS } from './funko'
 import { PET_FRAME_OPTIONS } from './pets'
 import type { ColorOption } from './materials'
+import {
+  NATAL_BOLAS, NATAL_ORNAMENTOS, NATAL_ARVORE_VELA, NATAL_PLACA, NATAL_PRESEPIO,
+  NATAL_MINI_ARVORE_SIZES, NATAL_PORTA_RETRATO_SIZES,
+} from './natal'
 
 export type { ColorOption }
 
@@ -10,6 +14,7 @@ export type ShopProduct = {
   petCount?: number
   quoteOnly?: boolean
   comingSoon?: boolean
+  priceFrom?: boolean // mostra "Desde €…" (produto com tamanhos/opções de preços diferentes)
   description?: string
   universoId: string
   price: number
@@ -173,7 +178,20 @@ const PETS_PRODUCTS: ShopProduct[] = PET_FRAME_OPTIONS.map(option => ({
   dominantColors: ['branco', 'bege', 'preto'],
 }))
 
+// ─── Natal (cada produto abre o seu detalhe próprio em ProductModal → NATAL_DETAILS) ───
+const nat = (file: string, n: number) => Array.from({ length: n }, (_, i) => `/assets/products/natal/${file}-${i + 1}.png`)
+const NATAL_SHOP_PRODUCTS: ShopProduct[] = [
+  { id: NATAL_BOLAS.id, name: 'Bola de Natal Vazada', universoId: 'natal', price: NATAL_BOLAS.price, img: NATAL_BOLAS.img, imgs: nat('bola-natal-vazada', 3), color: 'Terracota', dominantColors: ['vermelho', 'verde', 'amarelo', 'cinza'] },
+  { id: NATAL_ORNAMENTOS.id, name: 'Ornamentos para Árvore de Natal', universoId: 'natal', price: NATAL_ORNAMENTOS.price, img: NATAL_ORNAMENTOS.img, imgs: ['/assets/products/natal/ornamentos-arvore-2.png', '/assets/products/natal/ornamentos-arvore-1.png'], color: 'Terracota', dominantColors: ['vermelho', 'verde', 'amarelo', 'cinza'] },
+  { id: 'natal-mini-arvore', name: 'Miniárvore de Natal', universoId: 'natal', price: Math.min(...NATAL_MINI_ARVORE_SIZES.map(s => s.price)), priceFrom: true, img: '/assets/products/natal/mini-arvore-atual-1.png', imgs: nat('mini-arvore-atual', 2), color: 'Olive', dominantColors: ['verde'] },
+  { id: 'natal-porta-retrato-arvore', name: 'Porta-retrato Árvore de Natal', universoId: 'natal', price: Math.min(...NATAL_PORTA_RETRATO_SIZES.map(s => s.price)), priceFrom: true, img: '/assets/products/natal/porta-retrato-arvore-1.png', imgs: nat('porta-retrato-arvore', 2), color: 'Olive', dominantColors: ['verde'] },
+  { id: NATAL_ARVORE_VELA.id, name: 'Árvore de Natal para Vela', universoId: 'natal', price: NATAL_ARVORE_VELA.price, img: NATAL_ARVORE_VELA.img, imgs: nat('arvore-natal-vela', 3), color: 'Olive', dominantColors: ['verde'] },
+  { id: NATAL_PLACA.id, name: 'Placa Feliz Natal', universoId: 'natal', price: NATAL_PLACA.price, img: NATAL_PLACA.img, imgs: ['/assets/products/natal/placa-feliz-natal-2.png', '/assets/products/natal/placa-feliz-natal-1.png'], color: 'Terracota', dominantColors: ['vermelho', 'branco'] },
+  { id: NATAL_PRESEPIO.id, name: 'Presépio de Natal', universoId: 'natal', price: NATAL_PRESEPIO.price, img: NATAL_PRESEPIO.img, imgs: nat('presepio', 3), color: 'Natural', dominantColors: ['bege', 'branco'] },
+]
+
 export const SHOP_PRODUCTS: Record<string, ShopProduct[]> = {
+  natal:       NATAL_SHOP_PRODUCTS,
   mamaes:      FAMILIA_PRODUCTS,
   pets:        PETS_PRODUCTS,
   bebes:       [...BEBES_PRODUCTS, ...CRIANCAS_PRODUCTS, ...BRINQUEDOS_PRODUCTS],

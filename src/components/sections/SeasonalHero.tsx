@@ -9,7 +9,7 @@ export function SeasonalHero() {
           <div>
             <h1 className="serif">{t('Neste Natal,')} <em>{t('ofereça com alma.')}</em></h1>
             <p>{t('Peças de Natal para decorar a casa e oferecer.')}</p>
-            <Link to="/natal" className="btn btn-solid">{t('Ver coleção de Natal')}</Link>
+            <Link to="/loja/natal" className="btn btn-solid">{t('Ver coleção de Natal')}</Link>
           </div>
           <img src="/assets/products/natal/placa-feliz-natal-2.png" alt={t('Placa decorativa Feliz Natal')} fetchPriority="high" />
         </div>

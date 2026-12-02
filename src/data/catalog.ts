@@ -37,7 +37,7 @@ export function siteProducts(): SiteProduct[] {
 
   // Loja (tem prioridade sobre a lista antiga da página inicial)
   for (const p of ALL_SHOP_PRODUCTS) {
-    if (p.quoteOnly || p.comingSoon) continue
+    if (p.quoteOnly || p.comingSoon || p.universoId === 'natal') continue // Natal: ids reais do cesto mais abaixo
     add({ id: p.id, name: p.name, price: p.price, img: p.img, category: CATEGORY[p.universoId] ?? p.universoId, weightG: weightFor(p.id, WEIGHT_BY_UNIVERSO_G[p.universoId] ?? DEFAULT_WEIGHT_G) })
   }
   // Funko: um preço por número de pessoas

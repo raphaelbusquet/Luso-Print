@@ -4,16 +4,7 @@ import { Link } from 'react-router-dom'
 import { UNIVERSOS } from '../../data'
 import { useIsMobile } from '../../hooks/useIsMobile'
 
-const christmasCollection = {
-  id: 'natal',
-  nome: 'Natal',
-  cnt: 7,
-  img: '/assets/products/natal/placa-feliz-natal-2.png',
-  overlay: 'rgba(48, 71, 55, 0.25)',
-  href: '/natal',
-}
-
-const cards = [christmasCollection, ...UNIVERSOS.map(universe => ({
+const cards = [...UNIVERSOS.map(universe => ({
   ...universe,
   href: `/loja/${universe.id}`,
 }))]

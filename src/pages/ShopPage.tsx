@@ -88,12 +88,12 @@ function ShopCard({ product: p, onOpen }: { product: ShopProduct; onOpen: () => 
           <HeartIcon filled={fav} />
         </button>
 
-        <button type="button" className="catalog-details" onClick={event => { event.stopPropagation(); onOpen() }} aria-label={t(`Ver detalhes de ${p.name}`)}>{t(p.quoteOnly ? 'Pedir orçamento' : ['bebes-bubble-layers', 'familia-funko'].includes(p.id) ? 'Escolher opções' : 'Ver detalhes')}</button>
+        <button type="button" className="catalog-details" onClick={event => { event.stopPropagation(); onOpen() }} aria-label={t(`Ver detalhes de ${p.name}`)}>{t(p.quoteOnly ? 'Pedir orçamento' : (p.priceFrom || ['bebes-bubble-layers', 'familia-funko'].includes(p.id)) ? 'Escolher opções' : 'Ver detalhes')}</button>
       </div>
 
       <div className="catalog-card-info">
         <button type="button" onClick={onOpen} className="serif" style={{ padding: 0, border: 0, background: 'transparent', color: 'inherit', textAlign: 'left', cursor: 'pointer', fontSize: 17, lineHeight: 1.2 }}>{t(p.name)}</button>
-        <div style={{ fontFamily: 'var(--serif)', fontSize: 17, flexShrink: 0, textAlign: 'right' }}>{t(p.quoteOnly ? 'Sob consulta' : p.comingSoon ? 'Em breve' : `${['bebes-bubble-layers', 'familia-funko'].includes(p.id) ? 'Desde ' : ''}€${p.price}`)}</div>
+        <div style={{ fontFamily: 'var(--serif)', fontSize: 17, flexShrink: 0, textAlign: 'right' }}>{t(p.quoteOnly ? 'Sob consulta' : p.comingSoon ? 'Em breve' : `${p.priceFrom || ['bebes-bubble-layers', 'familia-funko'].includes(p.id) ? 'Desde ' : ''}€${Number.isInteger(p.price) ? p.price : p.price.toFixed(2).replace('.', ',')}`)}</div>
       </div>
     </div>
   )

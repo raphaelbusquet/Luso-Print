@@ -2,6 +2,15 @@ import { formatPrice } from '../../lib/formatPrice'
 import { FunkoFamilyModal } from './FunkoFamilyModal'
 import { translate as t } from '../../i18n/translate'
 import { PetFrameModal } from './PetFrameModal'
+import { ProductOverlay } from './ProductOverlay'
+import { NatalProducts } from '../sections/NatalProducts'
+import { NatalOrnamentos } from '../sections/NatalOrnamentos'
+import { NatalMiniArvore } from '../sections/NatalMiniArvore'
+import { NatalPortaRetrato } from '../sections/NatalPortaRetrato'
+import { NatalArvoreVela } from '../sections/NatalArvoreVela'
+import { NatalPlaca } from '../sections/NatalPlaca'
+import { NatalPresepio } from '../sections/NatalPresepio'
+import { NATAL_BOLAS, NATAL_ORNAMENTOS, NATAL_ARVORE_VELA, NATAL_PLACA, NATAL_PRESEPIO } from '../../data/natal'
 import { useState, useEffect, useRef } from 'react'
 import { useFavorites } from '../../context/FavoritesContext'
 import { useCart } from '../../context/CartContext'
@@ -107,6 +116,16 @@ function FamilyConfig({ value, onChange }: {
 }
 
 
+const NATAL_DETAILS: Record<string, () => JSX.Element> = {
+  [NATAL_BOLAS.id]: NatalProducts,
+  [NATAL_ORNAMENTOS.id]: NatalOrnamentos,
+  'natal-mini-arvore': NatalMiniArvore,
+  'natal-porta-retrato-arvore': NatalPortaRetrato,
+  [NATAL_ARVORE_VELA.id]: NatalArvoreVela,
+  [NATAL_PLACA.id]: NatalPlaca,
+  [NATAL_PRESEPIO.id]: NatalPresepio,
+}
+
 export function ProductModal({ product: p, onClose }: Props) {
   const { isFav, toggle } = useFavorites()
   const { addItem, items } = useCart()
@@ -172,6 +191,14 @@ export function ProductModal({ product: p, onClose }: Props) {
   if (!p) return null
 
   if (p.id === 'familia-funko') return <FunkoFamilyModal key={p.id} product={p} onClose={onClose} />
+
+  // Natal: cada produto tem o seu detalhe próprio (cores, packs, tamanhos), aberto na mesma janela.
+  const NatalDetail = p.universoId === 'natal' ? NATAL_DETAILS[p.id] : undefined
+  if (NatalDetail) return (
+    <ProductOverlay key={p.id} title={t(p.name)} onClose={onClose}>
+      <div className="natal-product-detail"><NatalDetail /></div>
+    </ProductOverlay>
+  )
 
   if (p.universoId === 'pets') return <PetFrameModal key={p.id} product={p} onClose={onClose} />
 

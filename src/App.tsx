@@ -12,7 +12,6 @@ import { Universos } from './components/sections/Universos'
 import { Edito } from './components/sections/Edito'
 import { Empresas } from './components/sections/Empresas'
 import { BeautyPage, EmpresasPage } from './pages/EmpresasPage'
-import { NatalPage } from './pages/NatalPage'
 import { Diario } from './components/sections/Diario'
 import { Newsletter } from './components/sections/Newsletter'
 import { Contacto } from './components/sections/Contacto'
@@ -75,7 +74,7 @@ function AppInner() {
       <Route path="/termos" element={<TermosPage />} />
       <Route path="/checkout" element={<CheckoutPage />} />
       <Route path="/encomenda/:token" element={<OrderPage />} />
-      <Route path="/natal" element={<NatalPage />} />
+      <Route path="/natal" element={<Navigate to="/loja/natal" replace />} />
       <Route path="/beauty" element={<BeautyPage />} />
       <Route path="/empresas" element={<EmpresasPage />} />
       <Route path="/admin" element={<AdminPage />} />
