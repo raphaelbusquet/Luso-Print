@@ -11,6 +11,16 @@ export const inputStyle: CSSProperties = {
   fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box',
 }
 
+// Menus de escolha: seta própria com espaço à direita (a seta nativa fica colada à borda).
+export const selectStyle: CSSProperties = {
+  ...inputStyle,
+  appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none',
+  background: undefined, backgroundColor: 'var(--paper)',
+  paddingRight: 40, cursor: 'pointer',
+  backgroundImage: `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8a7f76" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>')}")`,
+  backgroundRepeat: 'no-repeat', backgroundPosition: 'right 14px center', backgroundSize: '12px',
+}
+
 export const labelStyle: CSSProperties = {
   fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
   color: 'var(--ink-mute)', display: 'block', marginBottom: 6,

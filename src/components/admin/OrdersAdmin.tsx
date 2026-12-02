@@ -8,7 +8,7 @@ import {
   type PaymentMethod, type PaymentStatus,
 } from './types'
 import {
-  inputStyle, labelStyle, cardStyle, cardTitleStyle, primaryButton, ghostButton, linkButton,
+  inputStyle, selectStyle, labelStyle, cardStyle, cardTitleStyle, primaryButton, ghostButton, linkButton,
   Badge, Modal, Field, CustomerForm, emptyCustomerDraft, validateCustomerDraft, draftToRow,
   type CustomerDraft,
 } from './ui'
@@ -345,9 +345,9 @@ export function AddOrderModal({
           <input style={{ ...inputStyle, textAlign: 'right' }} type="number" min={0} step={0.01} value={shipping || ''} onChange={e => setShipping(parseFloat(e.target.value) || 0)} placeholder="0,00" />
         </Field>
         <Field label="Pagamento">
-          <select style={inputStyle} value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as PaymentMethod)}>
+          <select style={selectStyle} value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as PaymentMethod)}>
             {(['stripe', 'mbway', 'transfer', 'whatsapp', 'cash', 'manual'] as PaymentMethod[]).map(m => (
-              <option key={m} value={m}>{m === 'stripe' ? 'Cartão (link de pagamento)' : PAYMENT_METHOD_LABEL[m]}</option>
+              <option key={m} value={m}>{m === 'stripe' ? 'Cartão (link Stripe)' : PAYMENT_METHOD_LABEL[m]}</option>
             ))}
           </select>
         </Field>
