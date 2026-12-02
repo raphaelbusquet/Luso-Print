@@ -3,10 +3,11 @@ import { supabase } from '../../lib/supabase'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import { cardStyle, cardTitleStyle, inputStyle, labelStyle, primaryButton, ghostButton } from './ui'
 
-// Analytics: faturamento das encomendas PAGAS (por dia de pagamento, hora de Lisboa),
-// mensagens enviadas por dia (escritas à mão) e metas do mês.
+// Analytics: € do dia = encomendas PAGAS do admin (dia do pagamento, hora de Lisboa)
+// + vendas fora do site escritas à mão (Instagram…); mensagens enviadas por dia (à mão) e metas do mês.
 
 type PaidOrder = { total: number; refunded_amount: number | null; paid_at: string | null; created_at: string }
+type Activity = { messages_sent: number; other_revenue: number }
 type Goals = { month: string; daily_revenue_goal: number; daily_messages_goal: number; monthly_revenue_goal: number }
 
 const WEEKDAYS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
@@ -31,7 +32,7 @@ export function AnalyticsAdmin() {
   const today = lisbonDay(new Date())
   const [ym, setYm] = useState(() => ({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) - 1 }))
   const [orders, setOrders] = useState<PaidOrder[]>([])
-  const [messages, setMessages] = useState<Record<string, number>>({})
+  const [activity, setActivity] = useState<Record<string, Activity>>({})
   const [goalRows, setGoalRows] = useState<Goals[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -46,20 +47,20 @@ export function AnalyticsAdmin() {
     // 12 meses até ao fim do mês escolhido (com margem de 1 dia por causa do fuso).
     const from = new Date(Date.UTC(ym.y, ym.m - 11, 1) - 86400000).toISOString()
     const to = new Date(Date.UTC(ym.y, ym.m + 1, 1) + 86400000).toISOString()
-    const first = `${key}-01`
+    const first = `${monthKey(new Date(ym.y, ym.m - 11, 1).getFullYear(), new Date(ym.y, ym.m - 11, 1).getMonth())}-01`
     const last = `${key}-${pad(daysInMonth)}`
     const [o, a, g] = await Promise.all([
       supabase.from('orders').select('total,refunded_amount,paid_at,created_at')
         .eq('payment_status', 'paid')
         .or(`and(paid_at.gte.${from},paid_at.lt.${to}),and(paid_at.is.null,created_at.gte.${from},created_at.lt.${to})`)
         .limit(5000),
-      supabase.from('daily_activity').select('day,messages_sent').gte('day', first).lte('day', last),
+      supabase.from('daily_activity').select('day,messages_sent,other_revenue').gte('day', first).lte('day', last).limit(1000),
       supabase.from('analytics_goals').select('*').order('month'),
     ])
     const err = o.error ?? a.error ?? g.error
     if (err) setError(err.message)
     setOrders((o.data ?? []) as PaidOrder[])
-    setMessages(Object.fromEntries((a.data ?? []).map(r => [r.day, r.messages_sent])))
+    setActivity(Object.fromEntries((a.data ?? []).map(r => [r.day, { messages_sent: r.messages_sent, other_revenue: Number(r.other_revenue ?? 0) }])))
     setGoalRows((g.data ?? []).map(r => ({
       month: r.month, daily_revenue_goal: Number(r.daily_revenue_goal),
       daily_messages_goal: Number(r.daily_messages_goal), monthly_revenue_goal: Number(r.monthly_revenue_goal),
@@ -76,38 +77,47 @@ export function AnalyticsAdmin() {
   }, [goalRows])
   const goals = goalsFor(key)
 
-  // Faturamento por dia e por mês (dia do pagamento em Lisboa).
-  const { byDay, countByDay, byMonth, countByMonth } = useMemo(() => {
-    const byDay: Record<string, number> = {}, countByDay: Record<string, number> = {}
-    const byMonth: Record<string, number> = {}, countByMonth: Record<string, number> = {}
+  // Faturamento por dia e por mês: encomendas pagas (dia do pagamento em Lisboa) + vendas fora do site.
+  const { siteByDay, countByDay, byMonth, siteByMonth, countByMonth } = useMemo(() => {
+    const siteByDay: Record<string, number> = {}, countByDay: Record<string, number> = {}
+    const byMonth: Record<string, number> = {}, siteByMonth: Record<string, number> = {}, countByMonth: Record<string, number> = {}
     for (const o of orders) {
       const d = lisbonDay(new Date(o.paid_at ?? o.created_at))
       const m = d.slice(0, 7)
-      byDay[d] = (byDay[d] ?? 0) + net(o)
+      siteByDay[d] = (siteByDay[d] ?? 0) + net(o)
       countByDay[d] = (countByDay[d] ?? 0) + 1
+      siteByMonth[m] = (siteByMonth[m] ?? 0) + net(o)
       byMonth[m] = (byMonth[m] ?? 0) + net(o)
       countByMonth[m] = (countByMonth[m] ?? 0) + 1
     }
-    return { byDay, countByDay, byMonth, countByMonth }
-  }, [orders])
+    for (const [d, a] of Object.entries(activity)) {
+      const m = d.slice(0, 7)
+      byMonth[m] = (byMonth[m] ?? 0) + a.other_revenue
+    }
+    return { siteByDay, countByDay, byMonth, siteByMonth, countByMonth }
+  }, [orders, activity])
+  const dayTotal = (d: string) => (siteByDay[d] ?? 0) + (activity[d]?.other_revenue ?? 0)
 
   const days = Array.from({ length: daysInMonth }, (_, i) => `${key}-${pad(i + 1)}`)
   const elapsed = days.filter(d => d <= today).length
   const monthRevenue = byMonth[key] ?? 0
+  const monthSite = siteByMonth[key] ?? 0
   const monthOrders = countByMonth[key] ?? 0
-  const monthMessages = days.reduce((s, d) => s + (messages[d] ?? 0), 0)
-  const daysOnGoal = days.filter(d => (byDay[d] ?? 0) >= goals.daily_revenue_goal && goals.daily_revenue_goal > 0).length
+  const monthMessages = days.reduce((s, d) => s + (activity[d]?.messages_sent ?? 0), 0)
+  const daysOnGoal = days.filter(d => goals.daily_revenue_goal > 0 && dayTotal(d) >= goals.daily_revenue_goal).length
 
-  const saveMessages = async (day: string, value: number) => {
-    const prev = messages[day]
-    if (prev === value || (prev == null && value === 0)) return
-    setMessages(m => ({ ...m, [day]: value }))
+  // Grava só o campo mudado (o upsert não mexe nas outras colunas do dia).
+  const saveDay = async (day: string, field: keyof Activity, value: number) => {
+    const prev = activity[day]
+    if ((prev?.[field] ?? 0) === value && (prev || value === 0)) return
+    const base = prev ?? { messages_sent: 0, other_revenue: 0 }
+    setActivity(a => ({ ...a, [day]: { ...base, [field]: value } }))
     const { data: u } = await supabase.auth.getUser()
     const { error: err } = await supabase.from('daily_activity')
-      .upsert({ day, messages_sent: value, updated_by: u.user?.email ?? null, updated_at: new Date().toISOString() })
+      .upsert({ day, [field]: value, updated_by: u.user?.email ?? null, updated_at: new Date().toISOString() })
     if (err) {
-      setMessages(m => ({ ...m, [day]: prev ?? 0 }))
-      setError(`Não foi possível guardar as mensagens de ${day}: ${err.message}`)
+      setActivity(a => { const n = { ...a }; if (prev) n[day] = prev; else delete n[day]; return n })
+      setError(`Não foi possível guardar o dia ${day}: ${err.message}`)
     }
   }
 
@@ -140,7 +150,8 @@ export function AnalyticsAdmin() {
           sub={`meta ${euro(goals.monthly_revenue_goal, false)} · ${goals.monthly_revenue_goal > 0 ? Math.round(monthRevenue / goals.monthly_revenue_goal * 100) : 0}%`}
           progress={goals.monthly_revenue_goal > 0 ? monthRevenue / goals.monthly_revenue_goal : 0} />
         <Stat label="Dias com a meta €" value={`${daysOnGoal}`} sub={`de ${elapsed} dias · meta ${euro(goals.daily_revenue_goal, false)}/dia`} />
-        <Stat label="Pedidos pagos" value={`${monthOrders}`} sub={monthOrders ? `ticket médio ${euro(monthRevenue / monthOrders)}` : '—'} />
+        <Stat label="Vendas do site" value={euro(monthSite)}
+          sub={`${monthOrders} pedido${monthOrders === 1 ? '' : 's'} pago${monthOrders === 1 ? '' : 's'} · fora do site ${euro(monthRevenue - monthSite)}`} />
         <Stat label="Mensagens enviadas" value={monthMessages.toLocaleString('pt-PT')}
           sub={`meta ${(goals.daily_messages_goal * elapsed).toLocaleString('pt-PT')} até hoje (${goals.daily_messages_goal}/dia)`}
           progress={goals.daily_messages_goal * elapsed > 0 ? monthMessages / (goals.daily_messages_goal * elapsed) : 0} />
@@ -151,8 +162,9 @@ export function AnalyticsAdmin() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
           <div style={{ ...cardTitleStyle, marginBottom: 0 }}>Calendário</div>
           <div style={{ fontSize: 11, color: 'var(--ink-mute)', display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-            <span>Em cima: mensagens (clique para escrever)</span>
-            <span>Em baixo: € pagos no dia</span>
+            <span>Em cima: mensagens</span>
+            <span>Em baixo: € vendidos (pedidos pagos + vendas fora do site)</span>
+            <span>Clique num número para o editar</span>
             <span style={{ color: GOOD_INK }}><span style={{ display: 'inline-block', width: 10, height: 10, background: GOOD_BG, border: `1px solid ${GOOD_INK}`, borderRadius: 2, marginRight: 5, verticalAlign: -1 }} />✓ meta de {euro(goals.daily_revenue_goal, false)} alcançada</span>
           </div>
         </div>
@@ -166,14 +178,16 @@ export function AnalyticsAdmin() {
               key={d}
               day={d}
               mobile={mobile}
-              revenue={byDay[d] ?? 0}
+              site={siteByDay[d] ?? 0}
+              other={activity[d]?.other_revenue ?? 0}
               orders={countByDay[d] ?? 0}
-              messages={messages[d]}
+              messages={activity[d]?.messages_sent}
               goals={goals}
               isToday={d === today}
               isFuture={d > today}
               loading={loading}
-              onSave={v => saveMessages(d, v)}
+              onSaveMessages={v => saveDay(d, 'messages_sent', v)}
+              onSaveOther={v => saveDay(d, 'other_revenue', v)}
             />
           ))}
         </div>
@@ -212,21 +226,37 @@ function Stat({ label, value, sub, progress }: { label: string; value: string; s
   )
 }
 
-function DayCell({ day, mobile, revenue, orders, messages, goals, isToday, isFuture, loading, onSave }: {
-  day: string; mobile: boolean; revenue: number; orders: number; messages: number | undefined; goals: Goals
-  isToday: boolean; isFuture: boolean; loading: boolean; onSave: (v: number) => void
+function DayCell({ day, mobile, site, other, orders, messages, goals, isToday, isFuture, loading, onSaveMessages, onSaveOther }: {
+  day: string; mobile: boolean; site: number; other: number; orders: number; messages: number | undefined; goals: Goals
+  isToday: boolean; isFuture: boolean; loading: boolean; onSaveMessages: (v: number) => void; onSaveOther: (v: number) => void
 }) {
-  const [draft, setDraft] = useState<string | null>(null)
+  const [msgDraft, setMsgDraft] = useState<string | null>(null)
+  const [eurDraft, setEurDraft] = useState<string | null>(null)
+  const revenue = site + other
   const hit = goals.daily_revenue_goal > 0 && revenue >= goals.daily_revenue_goal
   const msgHit = goals.daily_messages_goal > 0 && (messages ?? 0) >= goals.daily_messages_goal
   const n = Number(day.slice(8))
-  const commit = () => {
-    if (draft == null) return
-    const v = Math.max(0, Math.min(100000, Math.round(Number(draft.replace(/\D/g, '')) || 0)))
-    setDraft(null)
-    onSave(v)
+  const commitMsg = () => {
+    if (msgDraft == null) return
+    const v = Math.max(0, Math.min(100000, Math.round(Number(msgDraft.replace(/\D/g, '')) || 0)))
+    setMsgDraft(null)
+    onSaveMessages(v)
   }
-  const title = `${n}: ${messages ?? 0} mensagens · ${euro(revenue)} em ${orders} pedido(s) pago(s)${hit ? ' · meta alcançada' : ''}`
+  const commitEur = () => {
+    if (eurDraft == null) return
+    const v = Math.max(0, Math.min(1000000, Math.round((Number(eurDraft.replace(/\s/g, '').replace(',', '.')) || 0) * 100) / 100))
+    setEurDraft(null)
+    onSaveOther(v)
+  }
+  const title = `${n}: ${messages ?? 0} mensagens · ${euro(revenue)}` +
+    (site > 0 ? ` (site ${euro(site)} em ${orders} pedido${orders > 1 ? 's' : ''}${other > 0 ? ` + fora do site ${euro(other)}` : ''})` : '') +
+    (hit ? ' · meta alcançada' : '')
+  const field: CSSProperties = {
+    width: '100%', boxSizing: 'border-box', border: '1px dashed transparent', borderRadius: 4, background: 'transparent',
+    fontFamily: 'inherit', outline: 'none',
+  }
+  const hoverOn = (e: { currentTarget: HTMLInputElement }) => { e.currentTarget.style.borderColor = 'var(--rule)' }
+  const hoverOff = (e: { currentTarget: HTMLInputElement }) => { if (document.activeElement !== e.currentTarget) e.currentTarget.style.borderColor = 'transparent' }
   return (
     <div
       title={title}
@@ -242,32 +272,44 @@ function DayCell({ day, mobile, revenue, orders, messages, goals, isToday, isFut
         <span style={{ fontSize: mobile ? 10 : 11, color: isToday ? 'var(--ink)' : 'var(--ink-mute)', fontWeight: isToday ? 600 : 400 }}>{n}</span>
         {hit && <span aria-label="meta alcançada" style={{ fontSize: mobile ? 10 : 12, color: GOOD_INK, fontWeight: 600 }}>✓</span>}
       </div>
-      <label style={{ display: 'block', textAlign: 'left' }}>
+      <div style={{ textAlign: 'left' }}>
         <input
           aria-label={`Mensagens enviadas no dia ${n}`}
-          value={draft ?? (messages != null ? String(messages) : '')}
+          value={msgDraft ?? (messages != null ? String(messages) : '')}
           placeholder={isFuture ? '' : '0'}
           disabled={loading}
           inputMode="numeric"
-          onFocus={e => { setDraft(messages != null ? String(messages) : ''); e.currentTarget.select() }}
-          onChange={e => setDraft(e.target.value.replace(/\D/g, '').slice(0, 6))}
-          onBlur={commit}
-          onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { setDraft(null); e.currentTarget.blur() } }}
-          style={{
-            width: '100%', boxSizing: 'border-box', border: '1px dashed transparent', borderRadius: 4, background: 'transparent',
-            padding: mobile ? '1px 2px' : '2px 4px', fontFamily: 'inherit', fontSize: mobile ? 12 : 15, color: msgHit ? GOOD_INK : 'var(--ink)',
-            fontWeight: msgHit ? 600 : 400, outline: 'none',
-          }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--rule)' }}
-          onMouseLeave={e => { e.currentTarget.style.borderColor = 'transparent' }}
+          onFocus={e => { setMsgDraft(messages != null ? String(messages) : ''); e.currentTarget.select(); hoverOn(e) }}
+          onChange={e => setMsgDraft(e.target.value.replace(/\D/g, '').slice(0, 6))}
+          onBlur={e => { commitMsg(); e.currentTarget.style.borderColor = 'transparent' }}
+          onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { setMsgDraft(null); e.currentTarget.blur() } }}
+          onMouseEnter={hoverOn} onMouseLeave={hoverOff}
+          style={{ ...field, padding: mobile ? '1px 2px' : '2px 4px', fontSize: mobile ? 12 : 15, color: msgHit ? GOOD_INK : 'var(--ink)', fontWeight: msgHit ? 600 : 400 }}
         />
         {!mobile && <span style={{ fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink-mute)', paddingLeft: 4 }}>msg</span>}
-      </label>
+      </div>
       <div style={{ borderTop: '1px solid var(--rule)', paddingTop: mobile ? 2 : 4, marginTop: 2, textAlign: 'right' }}>
-        <div className="serif" style={{ fontSize: mobile ? 12 : 17, color: revenue > 0 ? 'var(--ink)' : 'var(--ink-mute)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          {euro(revenue)}
-        </div>
-        {!mobile && orders > 0 && <div style={{ fontSize: 9, color: 'var(--ink-mute)' }}>{orders} pedido{orders > 1 ? 's' : ''}</div>}
+        {/* Mostra o total do dia; ao editar, escreve-se só o valor vendido FORA do site (os pedidos pagos somam-se sozinhos). */}
+        <input
+          aria-label={`Vendas fora do site no dia ${n}`}
+          value={eurDraft ?? euro(revenue)}
+          disabled={loading}
+          inputMode="decimal"
+          onFocus={e => { const el = e.currentTarget; setEurDraft(other ? String(other).replace('.', ',') : ''); requestAnimationFrame(() => { if (document.activeElement === el) el.select() }); hoverOn(e) }}
+          onChange={e => setEurDraft(e.target.value.replace(/[^\d.,]/g, '').slice(0, 10))}
+          onBlur={e => { commitEur(); e.currentTarget.style.borderColor = 'transparent' }}
+          onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { setEurDraft(null); e.currentTarget.blur() } }}
+          onMouseEnter={hoverOn} onMouseLeave={hoverOff}
+          placeholder="0"
+          className="serif"
+          style={{ ...field, textAlign: 'right', padding: mobile ? '0 2px' : '1px 4px', fontSize: mobile ? 12 : 17, color: revenue > 0 || eurDraft != null ? 'var(--ink)' : 'var(--ink-mute)' }}
+        />
+        {eurDraft != null && !mobile && (
+          <div style={{ fontSize: 9, color: 'var(--ink-mute)' }}>vendas fora do site{site > 0 ? ` (+ site ${euro(site)})` : ''}</div>
+        )}
+        {eurDraft == null && !mobile && site > 0 && (
+          <div style={{ fontSize: 9, color: 'var(--ink-mute)' }}>{orders} pedido{orders > 1 ? 's' : ''} do site{other > 0 ? ` + ${euro(other)}` : ''}</div>
+        )}
       </div>
     </div>
   )
@@ -299,7 +341,7 @@ function MonthlyChart({ endY, endM, byMonth, countByMonth, goalsFor, selected, o
     <div style={{ ...cardStyle, padding: 20 }}>
       <div style={{ ...cardTitleStyle }}>Faturamento por mês</div>
       <div style={{ fontSize: 11, color: 'var(--ink-mute)', marginTop: -6, marginBottom: 10 }}>
-        Encomendas pagas, sem reembolsos · <span style={{ borderTop: '1.5px dashed var(--ink-soft)', display: 'inline-block', width: 16, verticalAlign: 3 }} /> meta do mês · clique numa barra para ver esse mês
+        Pedidos pagos (sem reembolsos) + vendas fora do site · <span style={{ borderTop: '1.5px dashed var(--ink-soft)', display: 'inline-block', width: 16, verticalAlign: 3 }} /> meta do mês · clique numa barra para ver esse mês
       </div>
       <div style={{ position: 'relative' }}>
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`Faturamento dos últimos ${N} meses`} style={{ display: 'block' }}>
