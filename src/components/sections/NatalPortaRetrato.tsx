@@ -1,14 +1,12 @@
 import { formatPrice } from '../../lib/formatPrice'
+import { NATAL_PORTA_RETRATO_SIZES, natalPortaRetrato } from '../../data/natal'
 import { translate as t } from '../../i18n/translate'
 import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
 import { useIsMobile } from '../../hooks/useIsMobile'
 
 const PHOTOS = [1, 2].map(i => `/assets/products/natal/porta-retrato-arvore-${i}.png`)
-const SIZES = [
-  { cm: 15, label: 'Maior', price: 8 },
-  { cm: 9, label: 'Menor', price: 6 },
-]
+const SIZES = NATAL_PORTA_RETRATO_SIZES
 
 export function NatalPortaRetrato() {
   const mobile = useIsMobile()
@@ -18,7 +16,7 @@ export function NatalPortaRetrato() {
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
   const addTree = () => {
-    addItem({ name: `Porta-retrato Árvore de Natal — ${size.cm} cm`, price: size.price, productId: `natal-porta-retrato-arvore-${size.cm}`, img: PHOTOS[0], note: `Tamanho: ${size.label} · Altura: ${size.cm} cm · Fotografia incluída · Venda à unidade` }, qty)
+    addItem({ name: natalPortaRetrato(size).name, price: natalPortaRetrato(size).price, productId: natalPortaRetrato(size).id, img: natalPortaRetrato(size).img, note: `Tamanho: ${size.label} · Altura: ${size.cm} cm · Fotografia incluída · Venda à unidade` }, qty)
     setAdded(true)
   }
   return (

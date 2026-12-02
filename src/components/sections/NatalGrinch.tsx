@@ -1,4 +1,5 @@
 import { formatPrice } from '../../lib/formatPrice'
+import { NATAL_GRINCH } from '../../data/natal'
 import { translate as t } from '../../i18n/translate'
 import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
@@ -10,7 +11,7 @@ export function NatalGrinch() {
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
   const addGrinch = () => {
-    addItem({ name: 'Suporte de Parede Grinch', price: 26, productId: 'natal-suporte-parede-grinch', img: '/assets/products/natal/suporte-parede-grinch.png' }, qty)
+    addItem({ name: NATAL_GRINCH.name, price: NATAL_GRINCH.price, productId: NATAL_GRINCH.id, img: NATAL_GRINCH.img}, qty)
     setAdded(true)
   }
 
@@ -24,7 +25,7 @@ export function NatalGrinch() {
         <p style={{ color: 'var(--ink-soft)', lineHeight: 1.8 }}>{t("Para quem gosta de um Natal com uma pitada de humor. Com a inconfundível mão verde do Grinch, este suporte de parede dá um toque mais animado à decoração e transforma um cantinho da casa num detalhe cheio de personalidade. Uma forma divertida de surpreender a família e trazer ainda mais sorrisos a esta época.")}</p>
         <label style={{ display: 'block', fontSize: 13, margin: '24px 0 16px' }}>{t("Quantidade de suportes")}<input type="number" min={1} step={1} value={qty} onChange={e => { setQty(Math.max(1, Math.floor(Number(e.target.value) || 1))); setAdded(false) }} style={{ display: 'block', width: 90, marginTop: 8, padding: 10, border: '1px solid var(--rule)', borderRadius: 4, fontFamily: 'inherit', background: 'var(--paper)', color: 'var(--ink)' }} />
         </label>
-        <p style={{ fontSize: 14 }}>{t("Total: €")}{t(26 * qty)}</p>
+        <p style={{ fontSize: 14 }}>{t("Total: €")}{t(NATAL_GRINCH.price * qty)}</p>
         <button type="button" onClick={addGrinch} disabled={added} className="btn btn-solid" style={{ cursor: added ? 'default' : 'pointer' }}>{t(added ? 'Adicionado ao cesto ✓' : `Adicionar ao cesto — €${26 * qty}`)}</button>
       </div>
     </article>

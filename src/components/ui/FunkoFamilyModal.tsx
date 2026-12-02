@@ -16,7 +16,7 @@ export function FunkoFamilyModal({ product, onClose }: { product: ShopProduct; o
   const selected = FUNKO_OPTIONS.find(option => option.people === people)!
   const photos = product.imgs ?? [product.img]
   const add = () => {
-    addItem({ productId: product.id, name: product.name, img: product.img, price: selected.price, note: `${people} ${people === 1 ? 'pessoa' : 'pessoas'}` })
+    addItem({ productId: `${product.id}-${people}p`, name: product.name, img: product.img, price: selected.price, note: `${people} ${people === 1 ? 'pessoa' : 'pessoas'}` })
     setAdded(true)
   }
   return (

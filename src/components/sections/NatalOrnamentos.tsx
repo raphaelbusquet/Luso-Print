@@ -1,4 +1,5 @@
 import { formatPrice } from '../../lib/formatPrice'
+import { NATAL_ORNAMENTOS } from '../../data/natal'
 import { translate as t } from '../../i18n/translate'
 import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
@@ -20,7 +21,7 @@ export function NatalOrnamentos() {
   const [added, setAdded] = useState(false)
   const { addItem } = useCart()
   const addPack = () => {
-    addItem({ name: 'Ornamentos para Árvore de Natal — pack de 10 unidades', price: 10, productId: 'natal-ornamentos-arvore-pack-10', img: PHOTOS[0], note: `Cor: ${color} · Cada pack contém 10 ornamentos` }, packs)
+    addItem({ name: NATAL_ORNAMENTOS.name, price: NATAL_ORNAMENTOS.price, productId: NATAL_ORNAMENTOS.id, img: NATAL_ORNAMENTOS.img, note: `Cor: ${color} · Cada pack contém 10 ornamentos` }, packs)
     setAdded(true)
   }
   const contact = `https://wa.me/351928419522?text=${encodeURIComponent(`Olá! Gostaria de encomendar a Ornamentos para Árvore de Natal na cor ${color}, ${packs} pack(s) de 10 unidades, a €${(10).toFixed(2).replace('.', ',')} por pack. Podem dar-me mais informações?`)}`
@@ -56,7 +57,7 @@ export function NatalOrnamentos() {
         <p style={{ fontSize: 12, color: 'var(--ink-mute)', lineHeight: 1.6 }}>{t("As fotografias ilustram o modelo. A peça será produzida na cor escolhida.")}</p>
         <label style={{ display: 'block', fontSize: 13, margin: '24px 0 16px' }}>{t("Quantidade de packs (10 ornamentos por pack)")}<input type="number" min={1} step={1} value={packs} onChange={e => { setPacks(Math.max(1, Math.floor(Number(e.target.value) || 1))); setAdded(false) }} style={{ display: 'block', width: 90, marginTop: 8, padding: 10, border: '1px solid var(--rule)', borderRadius: 4, fontFamily: 'inherit', background: 'var(--paper)', color: 'var(--ink)' }} />
         </label>
-        <p style={{ fontSize: 14 }}>{t(packs * 10)}{t(" ornamentos · Total: €")}{t((packs * 10).toFixed(2).replace('.', ','))}</p>
+        <p style={{ fontSize: 14 }}>{t(packs * 10)}{t(" ornamentos · Total: €")}{t((packs * NATAL_ORNAMENTOS.price).toFixed(2).replace('.', ','))}</p>
         <button type="button" onClick={addPack} disabled={added} className="btn btn-solid" style={{ cursor: added ? 'default' : 'pointer' }}>{t(added ? 'Adicionado ao cesto ✓' : `Adicionar ao cesto — €${packs * 10}`)}</button>
         <a style={{ display: 'block', marginTop: 20, fontSize: 13, color: 'var(--ink-soft)' }} href={contact} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{t("Pedir informações →")}</a>
       </div>

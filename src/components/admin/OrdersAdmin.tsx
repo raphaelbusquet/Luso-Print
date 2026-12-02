@@ -13,7 +13,7 @@ import {
   type CustomerDraft,
 } from './ui'
 import { OrdersKanban } from './OrdersKanban'
-import { ADMIN_CATALOG, findCatalogEntry } from './productCatalog'
+import { CODE_CATALOG, type CatalogEntry } from './productCatalog'
 
 const stepIndex = (status: string) => ORDER_STEPS.findIndex(s => s.id === status)
 
@@ -133,6 +133,12 @@ export function AddOrderModal({
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [created, setCreated] = useState<Order | null>(null)
+  // Sugestões: tabela products do banco (inclui Natal, Funko…); enquanto carrega, a lista do código.
+  const [catalog, setCatalog] = useState<CatalogEntry[]>(CODE_CATALOG)
+  useEffect(() => {
+    supabase.from('products').select('id,name,price,img').eq('active', true).neq('category', 'Destaques (antigos)').order('category').order('name')
+      .then(({ data }) => { if (data?.length) setCatalog(data.map(p => ({ productId: p.id, name: p.name, price: Number(p.price), img: p.img ?? undefined }))) })
+  }, [])
 
   useEffect(() => {
     if (presetCustomer) return
@@ -162,7 +168,7 @@ export function AddOrderModal({
   const setItemName = (idx: number, name: string) =>
     setItems(prev => prev.map((it, i) => {
       if (i !== idx) return it
-      const hit = findCatalogEntry(name)
+      const hit = catalog.find(e => e.name === name.trim())
       if (hit) return { ...it, name: hit.name, price: hit.price, productId: hit.productId, img: hit.img }
       if (!it.productId) return { ...it, name }
       const { productId: _p, img: _i, ...rest } = it
@@ -335,7 +341,7 @@ export function AddOrderModal({
           </div>
         ))}
         <datalist id="lp-admin-products">
-          {ADMIN_CATALOG.map(e => <option key={e.productId} value={e.name}>{money(e.price)}</option>)}
+          {catalog.map(e => <option key={e.productId} value={e.name}>{money(e.price)}</option>)}
         </datalist>
         <button onClick={addItem} style={{ ...linkButton, padding: '4px 0' }}>+ Adicionar item</button>
       </div>

@@ -318,7 +318,7 @@ function ImageCard({ img, deleting, onDelete }: { img: GeneratedImage; deleting:
     addItem({
       name: `Letreiro ${img.name}`,
       price,
-      productId: 'letreiro-custom',
+      productId: `letreiro-custom-${img.size === 23 ? 23 : 15}`,
       img: img.image_url,
       previewUrl: img.image_url,
       letraColorName: img.letra_color,

@@ -61,6 +61,43 @@ async function getCatalog(): Promise<Catalog | null> {
   }
 }
 
+/* ── Espelho dos produtos (tabela products) e pesos corrigidos no admin ─── */
+let syncedGeneratedAt = ''
+async function syncProducts(db: SupabaseClient, catalog: Catalog | null, force = false) {
+  if (!catalog?.products?.length || !catalog.generatedAt) return { synced: false, reason: 'sem catálogo' }
+  if (!force && syncedGeneratedAt === catalog.generatedAt) return { synced: false, reason: 'em dia' }
+  const { data: state } = await db.from('products_sync').select('catalog_generated_at').maybeSingle()
+  if (!force && state?.catalog_generated_at === catalog.generatedAt) { syncedGeneratedAt = catalog.generatedAt; return { synced: false, reason: 'em dia' } }
+  const now = new Date().toISOString()
+  const rows = catalog.products.map(p => ({ ...p, active: true, synced_at: now }))
+  const { error } = await db.from('products').upsert(rows, { onConflict: 'id' })
+  if (error) { console.error('sync produtos', error); return { synced: false, reason: error.message } }
+  const ids = rows.map(r => r.id)
+  await db.from('products').update({ active: false, synced_at: now }).not('id', 'in', `(${ids.map(i => `"${i}"`).join(',')})`).eq('active', true)
+  await db.from('products_sync').upsert({ id: true, catalog_generated_at: catalog.generatedAt, synced_at: now })
+  syncedGeneratedAt = catalog.generatedAt
+  weightCache = { at: 0, data: {} }
+  return { synced: true, count: rows.length }
+}
+
+let weightCache: { at: number; data: Record<string, number> } = { at: 0, data: {} }
+async function weightOverrides(db: SupabaseClient): Promise<Record<string, number>> {
+  if (weightCache.at && Date.now() - weightCache.at < 5 * 60_000) return weightCache.data
+  const { data, error } = await db.from('products').select('id,weight_override_g').not('weight_override_g', 'is', null)
+  if (error) { console.error('pesos', error); return weightCache.data }
+  weightCache = { at: Date.now(), data: Object.fromEntries((data ?? []).map(r => [r.id, Number(r.weight_override_g)])) }
+  return weightCache.data
+}
+
+// Catálogo do site com os pesos corrigidos no admin por cima.
+async function catalogWithWeights(db: SupabaseClient): Promise<Catalog | null> {
+  const catalog = await getCatalog()
+  if (!catalog) return null
+  await syncProducts(db, catalog)
+  const overrides = await weightOverrides(db)
+  return Object.keys(overrides).length ? { ...catalog, weights: { ...(catalog.weights ?? {}), ...overrides } } : catalog
+}
+
 /* ── Tabela de portes (shipping_* no banco) ────────────────────────────── */
 let shippingCache: { at: number; data: ShippingTable | null } = { at: 0, data: null }
 async function getShipping(db: SupabaseClient): Promise<ShippingTable | null> {
@@ -326,7 +363,14 @@ Deno.serve(async (req) => {
     const shipping = await getShipping(db)
     const enabled = availableMethods().length > 0 && !!shipping
 
+    if (action === 'sync_products') {
+      // Botão "Atualizar do site" no admin: copia o catálogo publicado para a tabela products.
+      catalogCache = { at: 0, data: null }
+      return json(await syncProducts(db, await getCatalog(), true))
+    }
+
     if (action === 'config') {
+      await syncProducts(db, await getCatalog()).catch(e => console.error('sync produtos', e))
       return json({
         enabled,
         methods: availableMethods(),
@@ -345,7 +389,7 @@ Deno.serve(async (req) => {
       const country = destination.country
       const code = normCoupon(body.coupon)
       const pct = await couponPct(db, code)
-      const quote: Quote = quoteOrder({ lines, catalog: await getCatalog(), now: new Date(), couponPct: pct, destination, shipping })
+      const quote: Quote = quoteOrder({ lines, catalog: await catalogWithWeights(db), now: new Date(), couponPct: pct, destination, shipping })
 
       if (action === 'quote') {
         return json({ quote, coupon: code ? { code, valid: pct > 0 } : null, methods: methodsFor(country) })

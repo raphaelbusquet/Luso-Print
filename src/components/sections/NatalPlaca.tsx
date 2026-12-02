@@ -1,4 +1,5 @@
 import { formatPrice } from '../../lib/formatPrice'
+import { NATAL_PLACA } from '../../data/natal'
 import { translate as t } from '../../i18n/translate'
 import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
@@ -14,7 +15,7 @@ export function NatalPlaca() {
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
   const addPlaque = () => {
-    addItem({ name: 'Placa Feliz Natal', price: 8.49, productId: 'natal-placa-feliz-natal', img: PHOTOS[0], note: 'Placa decorativa · Venda à unidade' }, qty)
+    addItem({ name: NATAL_PLACA.name, price: NATAL_PLACA.price, productId: NATAL_PLACA.id, img: NATAL_PLACA.img, note: 'Placa decorativa · Venda à unidade' }, qty)
     setAdded(true)
   }
   return (
@@ -40,8 +41,8 @@ export function NatalPlaca() {
         </div>
         <label style={{ display: 'block', fontSize: 13, margin: '24px 0 16px' }}>{t("Quantidade de placas")}<input type="number" min={1} step={1} value={qty} onChange={e => { setQty(Math.max(1, Math.floor(Number(e.target.value) || 1))); setAdded(false) }} style={{ display: 'block', width: 90, marginTop: 8, padding: 10, border: '1px solid var(--rule)', borderRadius: 4, fontFamily: 'inherit', background: 'var(--paper)', color: 'var(--ink)' }} />
         </label>
-        <p style={{ fontSize: 14 }}>{t("Total: €")}{t((8.49 * qty).toFixed(2).replace('.', ','))}</p>
-        <button type="button" onClick={addPlaque} disabled={added} className="btn btn-solid" style={{ cursor: added ? 'default' : 'pointer' }}>{t(added ? 'Adicionado ao cesto ✓' : `Adicionar ao cesto — €${(8.49 * qty).toFixed(2).replace('.', ',')}`)}</button>
+        <p style={{ fontSize: 14 }}>{t("Total: €")}{t((NATAL_PLACA.price * qty).toFixed(2).replace('.', ','))}</p>
+        <button type="button" onClick={addPlaque} disabled={added} className="btn btn-solid" style={{ cursor: added ? 'default' : 'pointer' }}>{t(added ? 'Adicionado ao cesto ✓' : `Adicionar ao cesto — €${(NATAL_PLACA.price * qty).toFixed(2).replace('.', ',')}`)}</button>
       </div>
     </article>
   )

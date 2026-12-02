@@ -1,15 +1,12 @@
 import { formatPrice } from '../../lib/formatPrice'
+import { NATAL_MINI_ARVORE_SIZES, natalMiniArvore } from '../../data/natal'
 import { translate as t } from '../../i18n/translate'
 import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
 import { useIsMobile } from '../../hooks/useIsMobile'
 
 const PHOTOS = [1, 2].map(i => `/assets/products/natal/mini-arvore-atual-${i}.png`)
-const SIZES = [
-  { cm: 20, label: 'Maior', price: 15 },
-  { cm: 15, label: 'Média', price: 12 },
-  { cm: 10, label: 'Menor', price: 10 },
-]
+const SIZES = NATAL_MINI_ARVORE_SIZES
 
 export function NatalMiniArvore() {
   const mobile = useIsMobile()
@@ -19,7 +16,7 @@ export function NatalMiniArvore() {
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
   const addTree = () => {
-    addItem({ name: `Miniárvore de Natal — ${size.cm} cm`, price: size.price, productId: `natal-mini-arvore-${size.cm}`, img: PHOTOS[0], note: `Tamanho: ${size.label} · Altura: ${size.cm} cm · Venda à unidade` }, qty)
+    addItem({ name: natalMiniArvore(size).name, price: natalMiniArvore(size).price, productId: natalMiniArvore(size).id, img: natalMiniArvore(size).img, note: `Tamanho: ${size.label} · Altura: ${size.cm} cm · Venda à unidade` }, qty)
     setAdded(true)
   }
   return (

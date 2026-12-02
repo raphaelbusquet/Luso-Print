@@ -1,4 +1,5 @@
 import { formatPrice } from '../../lib/formatPrice'
+import { NATAL_ARVORE_VELA } from '../../data/natal'
 import { translate as t } from '../../i18n/translate'
 import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
@@ -14,7 +15,7 @@ export function NatalArvoreVela() {
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
   const addTree = () => {
-    addItem({ name: 'Árvore de Natal para Vela — 15 cm', price: 6.49, productId: 'natal-arvore-vela-15', img: PHOTOS[0], note: 'Altura: 15 cm · Vela incluída · Venda à unidade' }, qty)
+    addItem({ name: NATAL_ARVORE_VELA.name, price: NATAL_ARVORE_VELA.price, productId: NATAL_ARVORE_VELA.id, img: NATAL_ARVORE_VELA.img, note: 'Altura: 15 cm · Vela incluída · Venda à unidade' }, qty)
     setAdded(true)
   }
   return (
@@ -41,8 +42,8 @@ export function NatalArvoreVela() {
         </div>
         <label style={{ display: 'block', fontSize: 13, margin: '24px 0 16px' }}>{t("Quantidade de árvores")}<input type="number" min={1} step={1} value={qty} onChange={e => { setQty(Math.max(1, Math.floor(Number(e.target.value) || 1))); setAdded(false) }} style={{ display: 'block', width: 90, marginTop: 8, padding: 10, border: '1px solid var(--rule)', borderRadius: 4, fontFamily: 'inherit', background: 'var(--paper)', color: 'var(--ink)' }} />
         </label>
-        <p style={{ fontSize: 14 }}>{t("Total: €")}{t((6.49 * qty).toFixed(2).replace('.', ','))}</p>
-        <button type="button" onClick={addTree} disabled={added} className="btn btn-solid" style={{ cursor: added ? 'default' : 'pointer' }}>{t(added ? 'Adicionado ao cesto ✓' : `Adicionar ao cesto — €${(6.49 * qty).toFixed(2).replace('.', ',')}`)}</button>
+        <p style={{ fontSize: 14 }}>{t("Total: €")}{t((NATAL_ARVORE_VELA.price * qty).toFixed(2).replace('.', ','))}</p>
+        <button type="button" onClick={addTree} disabled={added} className="btn btn-solid" style={{ cursor: added ? 'default' : 'pointer' }}>{t(added ? 'Adicionado ao cesto ✓' : `Adicionar ao cesto — €${(NATAL_ARVORE_VELA.price * qty).toFixed(2).replace('.', ',')}`)}</button>
       </div>
     </article>
   )

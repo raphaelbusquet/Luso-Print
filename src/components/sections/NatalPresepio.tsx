@@ -1,4 +1,5 @@
 import { formatPrice } from '../../lib/formatPrice'
+import { NATAL_PRESEPIO } from '../../data/natal'
 import { translate as t } from '../../i18n/translate'
 import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
@@ -14,7 +15,7 @@ export function NatalPresepio() {
   const [added, setAdded] = useState(false)
   const { addItem } = useCart()
   const addPresepio = () => {
-    addItem({ name: 'Presépio de Natal', price: 16, productId: 'natal-presepio', img: PHOTOS[0] }, qty)
+    addItem({ name: NATAL_PRESEPIO.name, price: NATAL_PRESEPIO.price, productId: NATAL_PRESEPIO.id, img: NATAL_PRESEPIO.img}, qty)
     setAdded(true)
   }
   return (
@@ -36,7 +37,7 @@ export function NatalPresepio() {
         <p style={{ color: 'var(--ink-soft)', lineHeight: 1.8 }}>{t("No coração do Natal está o nascimento de Jesus. Este presépio celebra a Sagrada Família e recorda a humildade, o amor e a esperança que tornam esta época tão especial. Uma peça para dar um lugar de destaque ao verdadeiro sentido do Natal, reunir a família e cultivar momentos de fé e gratidão em casa.")}</p>
         <label style={{ display: 'block', fontSize: 13, margin: '24px 0 16px' }}>{t("Quantidade de presépios")}<input type="number" min={1} step={1} value={qty} onChange={e => { setQty(Math.max(1, Math.floor(Number(e.target.value) || 1))); setAdded(false) }} style={{ display: 'block', width: 90, marginTop: 8, padding: 10, border: '1px solid var(--rule)', borderRadius: 4, fontFamily: 'inherit', background: 'var(--paper)', color: 'var(--ink)' }} />
         </label>
-        <p style={{ fontSize: 14 }}>{t("Total: €")}{t(16 * qty)}</p>
+        <p style={{ fontSize: 14 }}>{t("Total: €")}{t(NATAL_PRESEPIO.price * qty)}</p>
         <button type="button" onClick={addPresepio} disabled={added} className="btn btn-solid" style={{ cursor: added ? 'default' : 'pointer' }}>{t(added ? 'Adicionado ao cesto ✓' : `Adicionar ao cesto — €${16 * qty}`)}</button>
       </div>
     </article>
