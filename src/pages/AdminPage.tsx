@@ -6,6 +6,7 @@ import { AddMaterialModal, AddColorModal } from '../components/admin/MaterialMod
 import { OrdersAdmin } from '../components/admin/OrdersAdmin'
 import { CustomersAdmin } from '../components/admin/CustomersAdmin'
 import { NewsletterAdmin } from '../components/admin/NewsletterAdmin'
+import { AnalyticsAdmin } from '../components/admin/AnalyticsAdmin'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 import { MfaGate } from '../components/admin/MfaGate'
 
@@ -25,7 +26,7 @@ const isLight = (hex: string) => {
 export function AdminPage() {
   const [user, setUser] = useState<User | null>(null)
   const [authChecked, setAuthChecked] = useState(false)
-  const [tab, setTab] = useState<'materials' | 'orders' | 'customers' | 'newsletter'>('orders')
+  const [tab, setTab] = useState<'materials' | 'orders' | 'customers' | 'newsletter' | 'analytics'>('orders')
   const [openOrderId, setOpenOrderId] = useState<string | null>(null)
   const [openCustomerId, setOpenCustomerId] = useState<string | null>(null)
   const { rows, setAvailable, loading, materials, colors, addMaterial, addColor } = useMaterials()
@@ -168,7 +169,7 @@ export function AdminPage() {
 
         {/* Tabs */}
         <div style={{ display: 'flex', gap: 0, marginBottom: 36, borderBottom: '1px solid var(--rule)', overflowX: 'auto' }}>
-          {(['orders', 'customers', 'newsletter', 'materials'] as const).map(t => (
+          {(['orders', 'customers', 'newsletter', 'materials', 'analytics'] as const).map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -181,7 +182,7 @@ export function AdminPage() {
                 marginBottom: -1, transition: 'color 150ms',
               }}
             >
-              {t === 'materials' ? 'Materiais' : t === 'customers' ? 'Clientes' : t === 'newsletter' ? 'Newsletter' : 'Pedidos'}
+              {t === 'materials' ? 'Materiais' : t === 'customers' ? 'Clientes' : t === 'newsletter' ? 'Newsletter' : t === 'analytics' ? 'Analytics' : 'Pedidos'}
             </button>
           ))}
         </div>
@@ -195,6 +196,7 @@ export function AdminPage() {
         )}
 
         {tab === 'newsletter' && <NewsletterAdmin />}
+        {tab === 'analytics' && <AnalyticsAdmin />}
 
         {tab === 'customers' && (
           <CustomersAdmin
