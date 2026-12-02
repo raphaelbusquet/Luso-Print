@@ -12,6 +12,7 @@ export type CartLine = {
   letraColorName?: string
   nomeColorName?: string
   previewUrl?: string
+  img?: string // caminho da foto no site (/assets/…), para o Stripe e a página da encomenda
 }
 
 export type Catalog = {
@@ -125,6 +126,7 @@ export function checkLines(lines: unknown): string | null {
     if (typeof l.price !== 'number' || !Number.isFinite(l.price) || l.price <= 0 || l.price > 10000) return 'Preço inválido.'
     if (!Number.isInteger(l.qty) || l.qty < 1 || l.qty > MAX_QTY) return 'Quantidade inválida.'
     if (l.note != null && (typeof l.note !== 'string' || l.note.length > 1000)) return 'Nota demasiado longa.'
+    if (l.img != null && (typeof l.img !== 'string' || l.img.length > 300)) return 'Artigo inválido.'
   }
   return null
 }

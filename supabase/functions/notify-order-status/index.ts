@@ -107,11 +107,24 @@ Deno.serve(async (req) => {
 
   const timelineHtml = `<tr>${circleRow}</tr><tr>${labelRow}</tr>`
 
+  // Pedido criado no admin ainda por pagar (cartão, MB WAY ou transferência): o e-mail leva o link para pagar.
+  const site = (Deno.env.get('SITE_URL') ?? 'https://www.lusoprint.com').replace(/\/$/, '')
+  const payable = !oldRecord && record.payment_status === 'pending' && record.public_token &&
+    ['stripe', 'mbway', 'transfer'].includes(record.payment_method)
+  const payUrl = payable ? `${site}/encomenda/${record.public_token}` : ''
+  const payText = record.payment_method === 'stripe'
+    ? 'Para pagar com cartão, abra a sua encomenda no botão abaixo: lá vê os produtos, os portes e o total.'
+    : 'Os dados para o pagamento estão na sua encomenda, no botão abaixo. Depois de pagar, carregue em «Já fiz o pagamento».'
+  const button = payable
+    ? { href: payUrl, label: record.payment_method === 'stripe' ? 'Ver e pagar encomenda' : 'Ver dados de pagamento' }
+    : { href: 'https://lusoprint.com', label: 'Ver loja' }
+
   const html = `
     <div style="font-family:Georgia,serif;max-width:520px;margin:0 auto;padding:48px 24px;color:#2b2722">
       <div style="font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:#a09488;margin-bottom:32px">Lusoprint</div>
       <h2 style="font-weight:400;font-size:24px;margin:0 0 8px">${step.label}</h2>
-      <p style="color:#6b6059;font-size:14px;line-height:1.7;margin:0 0 28px">${step.message}</p>
+      <p style="color:#6b6059;font-size:14px;line-height:1.7;margin:0 0 ${payable ? 12 : 28}px">${step.message}</p>
+      ${payable ? `<p style="color:#2b2722;font-size:14px;line-height:1.7;margin:0 0 28px">${payText}</p>` : ''}
 
       <div style="background:#f8f5f1;border-radius:8px;padding:20px 16px;margin-bottom:28px;overflow:hidden">
         <table style="width:100%;border-collapse:collapse;position:relative"><tr>${timelineHtml}</tr></table>
@@ -127,8 +140,8 @@ Deno.serve(async (req) => {
         </div>
       </div>
 
-      <a href="https://lusoprint.com" style="display:inline-block;padding:13px 28px;background:#2b2722;color:#fff;text-decoration:none;border-radius:999px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase">
-        Ver loja
+      <a href="${button.href}" style="display:inline-block;padding:13px 28px;background:#2b2722;color:#fff;text-decoration:none;border-radius:999px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase">
+        ${button.label}
       </a>
       <hr style="border:none;border-top:1px solid #e8e0d8;margin:40px 0 20px">
       <p style="font-size:11px;color:#c4b8ae;margin:0">Lusoprint · Portugal · <a href="https://lusoprint.com" style="color:#c4b8ae">lusoprint.com</a></p>
@@ -143,7 +156,7 @@ Deno.serve(async (req) => {
       reply_to: 'geral@lusoprint.com',
       to: [record.customer_email],
       subject: `${step.label} — Pedido #${record.order_number}`,
-      text: `${step.label}\n\n${step.message}\n\nNº Pedido: #${record.order_number}\nTotal: €${parseFloat(record.total).toFixed(2)}\n\n—\nLusoprint · https://lusoprint.com`,
+      text: `${step.label}\n\n${step.message}${payable ? `\n\n${payText}\n${payUrl}` : ''}\n\nNº Pedido: #${record.order_number}\nTotal: €${parseFloat(record.total).toFixed(2)}\n\n—\nLusoprint · https://lusoprint.com`,
       html,
       headers: { 'List-Unsubscribe': '<mailto:geral@lusoprint.com?subject=unsubscribe>' },
     }),

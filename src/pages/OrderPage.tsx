@@ -208,8 +208,11 @@ export function OrderPage() {
           </span>
         </div>
         {order.items.map((i, idx) => (
-          <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '9px 0', borderBottom: '1px solid var(--rule)', fontSize: 14 }}>
-            <span>{i.qty}× {t(i.name)}{i.note && <span style={{ display: 'block', fontSize: 12, color: 'var(--ink-mute)', marginTop: 2 }}>{i.note}</span>}</span>
+          <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '9px 0', borderBottom: '1px solid var(--rule)', fontSize: 14 }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+              {i.img && <img src={i.img} alt="" style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4, background: 'var(--linen)', flexShrink: 0 }} />}
+              <span>{i.qty}× {t(i.name)}{i.note && <span style={{ display: 'block', fontSize: 12, color: 'var(--ink-mute)', marginTop: 2 }}>{i.note}</span>}</span>
+            </span>
             <span style={{ color: 'var(--ink-soft)', flexShrink: 0 }}>{euro(i.unitPrice * i.qty)}</span>
           </div>
         ))}

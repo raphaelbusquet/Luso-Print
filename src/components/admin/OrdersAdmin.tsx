@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, type CSSProperties } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import {
@@ -13,6 +13,7 @@ import {
   type CustomerDraft,
 } from './ui'
 import { OrdersKanban } from './OrdersKanban'
+import { ADMIN_CATALOG, findCatalogEntry } from './productCatalog'
 
 const stepIndex = (status: string) => ORDER_STEPS.findIndex(s => s.id === status)
 
@@ -81,6 +82,35 @@ function Timeline({ status, onAdvance }: { status: string; onAdvance: (s: string
 /* ─── Novo pedido ─── */
 type CustomerLite = Pick<Customer, 'id' | 'name' | 'email' | 'phone' | 'nif' | 'address_line' | 'postal_code' | 'city' | 'country'>
 
+const PAYABLE: PaymentMethod[] = ['stripe', 'mbway', 'transfer']
+
+// Link público da encomenda para a cliente ver os produtos e pagar (cartão → Stripe; MB WAY/transferência → dados).
+export function PaymentLink({ order }: { order: Order }) {
+  const [copied, setCopied] = useState(false)
+  if (!order.public_token) return null
+  const url = `${window.location.origin}/encomenda/${order.public_token}`
+  const first = order.customer_name.split(' ')[0]
+  const how = order.payment_method === 'stripe' ? 'pode ver os produtos e pagar com cartão' : 'tem os produtos e os dados para o pagamento'
+  const text = `Olá ${first}! Aqui está a sua encomenda Lusoprint #${order.order_number} (${money(order.total)}). Neste link ${how}: ${url}`
+  let phone = (order.customer_phone ?? '').replace(/\D/g, '')
+  if (phone.length === 9 && phone.startsWith('9')) phone = `351${phone}`
+  const btn: CSSProperties = { ...ghostButton, padding: '8px 14px', fontSize: 10, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }
+  return (
+    <div style={{ border: '1px solid var(--rule)', borderRadius: 6, padding: 14, background: 'var(--linen)' }}>
+      <div style={{ ...labelStyle, marginBottom: 6 }}>{order.payment_method === 'stripe' ? 'Link de pagamento (cartão)' : 'Link da encomenda (dados de pagamento)'}</div>
+      <div style={{ fontSize: 12, color: 'var(--ink)', wordBreak: 'break-all', marginBottom: 10 }}>{url}</div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button style={btn} onClick={() => { navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800) }).catch(() => {}) }}>
+          {copied ? '✓ Copiado' : 'Copiar mensagem com link'}
+        </button>
+        {phone && <a style={btn} href={`https://wa.me/${phone}?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">Enviar por WhatsApp</a>}
+        <a style={btn} href={`mailto:${order.customer_email}?subject=${encodeURIComponent(`Encomenda Lusoprint #${order.order_number}`)}&body=${encodeURIComponent(text)}`}>E-mail</a>
+        <a style={btn} href={url} target="_blank" rel="noreferrer">Abrir</a>
+      </div>
+    </div>
+  )
+}
+
 export function AddOrderModal({
   onClose, onCreated, presetCustomer,
 }: {
@@ -102,6 +132,7 @@ export function AddOrderModal({
   const [alreadyPaid, setAlreadyPaid] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [created, setCreated] = useState<Order | null>(null)
 
   useEffect(() => {
     if (presetCustomer) return
@@ -127,6 +158,16 @@ export function AddOrderModal({
 
   const setItem = (idx: number, field: keyof OrderItem, val: string | number) =>
     setItems(prev => prev.map((it, i) => i === idx ? { ...it, [field]: val } : it))
+  // Escrever/escolher o nome de um produto da loja preenche o preço e guarda a foto; texto livre limpa-os.
+  const setItemName = (idx: number, name: string) =>
+    setItems(prev => prev.map((it, i) => {
+      if (i !== idx) return it
+      const hit = findCatalogEntry(name)
+      if (hit) return { ...it, name: hit.name, price: hit.price, productId: hit.productId, img: hit.img }
+      if (!it.productId) return { ...it, name }
+      const { productId: _p, img: _i, ...rest } = it
+      return { ...rest, name }
+    }))
   const addItem = () => setItems(prev => [...prev, { name: '', qty: 1, price: 0 }])
   const removeItem = (idx: number) => setItems(prev => prev.filter((_, i) => i !== idx))
 
@@ -186,7 +227,24 @@ export function AddOrderModal({
 
     if (err) { setError(err.message); setSaving(false); return }
     onCreated(data)
+    // Por pagar por cartão, MB WAY ou transferência: mostra o link para enviar à cliente.
+    if (!alreadyPaid && PAYABLE.includes(paymentMethod)) { setCreated(data); setSaving(false); return }
     onClose()
+  }
+
+  if (created) {
+    return (
+      <Modal title="Pedido criado" onClose={onClose} width={560}>
+        <p style={{ fontSize: 13, color: 'var(--ink-soft)', lineHeight: 1.6, margin: '0 0 16px' }}>
+          #{created.order_number} · {money(created.total)} · {created.customer_name}. A cliente já recebeu por e-mail o link para pagar;
+          pode também enviá-lo por WhatsApp ou mensagem do Instagram.
+        </p>
+        <PaymentLink order={created} />
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 20 }}>
+          <button onClick={onClose} style={primaryButton(true)}>Concluído</button>
+        </div>
+      </Modal>
+    )
   }
 
   return (
@@ -266,13 +324,19 @@ export function AddOrderModal({
       <div style={{ marginBottom: 12 }}>
         <label style={{ ...labelStyle, marginBottom: 8 }}>Itens</label>
         {items.map((item, idx) => (
-          <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1fr 56px 84px 32px', gap: 8, marginBottom: 8, alignItems: 'center' }}>
-            <input style={inputStyle} value={item.name} onChange={e => setItem(idx, 'name', e.target.value)} placeholder="Produto e personalização" />
+          <div key={idx} style={{ display: 'grid', gridTemplateColumns: '36px 1fr 56px 84px 32px', gap: 8, marginBottom: 8, alignItems: 'center' }}>
+            {item.img
+              ? <img src={item.img} alt="" style={{ width: 36, height: 36, objectFit: 'cover', borderRadius: 4, background: 'var(--linen)' }} />
+              : <span aria-hidden style={{ width: 36, height: 36, boxSizing: 'border-box', borderRadius: 4, border: '1px dashed var(--rule)' }} />}
+            <input style={inputStyle} list="lp-admin-products" value={item.name} onChange={e => setItemName(idx, e.target.value)} placeholder="Produto da loja (sugere ao escrever) ou texto livre" />
             <input style={{ ...inputStyle, textAlign: 'center', padding: '10px 6px' }} type="number" min={1} value={item.qty} onChange={e => setItem(idx, 'qty', parseInt(e.target.value) || 1)} />
             <input style={{ ...inputStyle, textAlign: 'right' }} type="number" min={0} step={0.01} value={item.price || ''} onChange={e => setItem(idx, 'price', parseFloat(e.target.value) || 0)} placeholder="€" />
             <button onClick={() => removeItem(idx)} aria-label="Remover item" style={{ width: 32, height: 32, border: '1px solid var(--rule)', borderRadius: 4, background: 'transparent', cursor: 'pointer', color: 'var(--ink-mute)', fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>×</button>
           </div>
         ))}
+        <datalist id="lp-admin-products">
+          {ADMIN_CATALOG.map(e => <option key={e.productId} value={e.name}>{money(e.price)}</option>)}
+        </datalist>
         <button onClick={addItem} style={{ ...linkButton, padding: '4px 0' }}>+ Adicionar item</button>
       </div>
 
@@ -282,8 +346,8 @@ export function AddOrderModal({
         </Field>
         <Field label="Pagamento">
           <select style={inputStyle} value={paymentMethod} onChange={e => setPaymentMethod(e.target.value as PaymentMethod)}>
-            {(Object.keys(PAYMENT_METHOD_LABEL) as PaymentMethod[]).filter(m => m !== 'stripe').map(m => (
-              <option key={m} value={m}>{PAYMENT_METHOD_LABEL[m]}</option>
+            {(['stripe', 'mbway', 'transfer', 'whatsapp', 'cash', 'manual'] as PaymentMethod[]).map(m => (
+              <option key={m} value={m}>{m === 'stripe' ? 'Cartão (link de pagamento)' : PAYMENT_METHOD_LABEL[m]}</option>
             ))}
           </select>
         </Field>
@@ -305,8 +369,13 @@ export function AddOrderModal({
         </Field>
       </div>
 
-      <div style={{ fontSize: 11, color: 'var(--ink-mute)', marginBottom: 16 }}>
-        O cliente recebe um e-mail "Pedido Recebido" ao criar o pedido.
+      <div style={{ fontSize: 11, color: 'var(--ink-mute)', marginBottom: 16, lineHeight: 1.6 }}>
+        O cliente recebe um e-mail "Pedido Recebido" ao criar o pedido
+        {!alreadyPaid && PAYABLE.includes(paymentMethod)
+          ? paymentMethod === 'stripe'
+            ? ', com o link para ver os produtos e pagar com cartão. Fica "Pago" sozinho quando pagar.'
+            : ', com o link onde estão os dados de pagamento e o botão "Já fiz o pagamento".'
+          : '.'}
       </div>
 
       {error && <div style={{ fontSize: 12, color: 'var(--terracotta)', marginBottom: 12 }}>{error}</div>}
@@ -464,6 +533,9 @@ function OrderDetail({
               <span style={{ fontSize: 11, color: 'var(--ink-mute)', alignSelf: 'center' }}>Reembolsos fazem-se no painel do Stripe.</span>
             )}
           </div>
+          {order.payment_status === 'pending' && PAYABLE.includes(order.payment_method) && (
+            <div style={{ marginTop: 14 }}><PaymentLink order={order} /></div>
+          )}
         </div>
       </div>
 

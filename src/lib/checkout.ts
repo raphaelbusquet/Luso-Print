@@ -32,7 +32,7 @@ export type PublicOrder = {
   payment_status: 'pending' | 'paid' | 'refunded' | 'cancelled'
   paid_at: string | null
   payment_claimed_at: string | null
-  items: { name: string; qty: number; unitPrice: number; note?: string }[]
+  items: { name: string; qty: number; unitPrice: number; note?: string; img?: string }[]
   subtotal: number
   discount: number
   shipping: number
@@ -64,7 +64,7 @@ async function call<T>(body: Record<string, unknown>): Promise<T> {
 const toLines = (items: CartItem[]) => items.map(i => ({
   productId: i.productId, name: i.name, price: i.price, qty: i.qty, note: i.note,
   size: i.size, mono: i.mono, letraColorName: i.letraColorName, nomeColorName: i.nomeColorName,
-  previewUrl: i.previewUrl,
+  previewUrl: i.previewUrl, img: i.img,
 }))
 
 export const getCheckoutConfig = () => call<CheckoutConfig>({ action: 'config' })

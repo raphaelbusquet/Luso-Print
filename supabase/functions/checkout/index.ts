@@ -162,7 +162,7 @@ async function upsertCustomer(db: SupabaseClient, c: CustomerInput, userId: stri
 /* ── Instruções de pagamento ────────────────────────────────────────────── */
 type OrderRow = {
   id: string; order_number: string; public_token: string; customer_name: string; customer_email: string
-  items: Array<{ name: string; qty: number; unitPrice?: number; price: number; note?: string }>
+  items: Array<{ name: string; qty: number; unitPrice?: number; price: number; note?: string; img?: string; previewUrl?: string }>
   subtotal: number; discount: number; shipping: number; total: number; coupon_code: string | null
   status: string; payment_method: string; payment_status: string; created_at: string; paid_at: string | null
   shipping_address: Record<string, string | null> | null; stripe_session_id: string | null
@@ -191,7 +191,7 @@ function publicSummary(o: OrderRow) {
     payment_status: o.payment_status,
     paid_at: o.paid_at,
     payment_claimed_at: o.payment_claimed_at,
-    items: (o.items ?? []).map(i => ({ name: i.name, qty: i.qty, unitPrice: i.unitPrice ?? i.price, note: i.note })),
+    items: (o.items ?? []).map(i => ({ name: i.name, qty: i.qty, unitPrice: i.unitPrice ?? i.price, note: i.note, img: photoUrl(i) })),
     subtotal: Number(o.subtotal ?? o.total),
     discount: Number(o.discount ?? 0),
     shipping: Number(o.shipping ?? 0),
@@ -202,8 +202,46 @@ function publicSummary(o: OrderRow) {
 }
 
 /* ── Stripe (API REST, sem SDK) ─────────────────────────────────────────── */
-async function createStripeSession(o: OrderRow): Promise<{ id: string; url: string }> {
+// Foto pública do artigo: pré-visualização personalizada (https) ou foto da loja (/assets/…).
+function photoUrl(i: { img?: string; previewUrl?: string }): string | undefined {
+  if (typeof i.previewUrl === 'string' && i.previewUrl.startsWith('https://')) return i.previewUrl
+  if (typeof i.img === 'string' && /^\/assets\/[\w./-]+$/.test(i.img)) return `${SITE_URL}${encodeURI(i.img)}`
+  return undefined
+}
+
+// Cada produto e os portes como linhas do Stripe (a cliente vê o "carrinho" na página de pagamento).
+// Se as linhas não somarem o total (descontos/cupão), usa uma linha única com o total.
+function stripeLineItems(o: OrderRow): Record<string, string> {
+  const cents = (n: number) => Math.round(Number(n) * 100)
+  const lines = (o.items ?? [])
+    .filter(i => i.qty > 0)
+    .map(i => ({ name: i.name, qty: i.qty, unit: cents(i.unitPrice ?? i.price), note: i.note, img: photoUrl(i) }))
+  if (Number(o.shipping) > 0) lines.push({ name: 'Portes de envio', qty: 1, unit: cents(o.shipping), note: undefined, img: undefined })
+  const sum = lines.reduce((s, l) => s + l.unit * l.qty, 0)
+  const ok = lines.length > 0 && lines.length <= 100 && lines.every(l => l.unit > 0) && sum === cents(o.total)
+  const out: Record<string, string> = {}
+  if (ok) {
+    lines.forEach((l, n) => {
+      out[`line_items[${n}][quantity]`] = String(l.qty)
+      out[`line_items[${n}][price_data][currency]`] = 'eur'
+      out[`line_items[${n}][price_data][unit_amount]`] = String(l.unit)
+      out[`line_items[${n}][price_data][product_data][name]`] = l.name.slice(0, 250)
+      if (l.note) out[`line_items[${n}][price_data][product_data][description]`] = String(l.note).slice(0, 480)
+      if (l.img) out[`line_items[${n}][price_data][product_data][images][0]`] = l.img
+    })
+    return out
+  }
   const itemsText = (o.items ?? []).map(i => `${i.qty}× ${i.name}`).join(', ').slice(0, 480)
+  return {
+    'line_items[0][quantity]': '1',
+    'line_items[0][price_data][currency]': 'eur',
+    'line_items[0][price_data][unit_amount]': String(cents(o.total)),
+    'line_items[0][price_data][product_data][name]': `Encomenda ${o.order_number}`,
+    'line_items[0][price_data][product_data][description]': itemsText || 'Lusoprint',
+  }
+}
+
+async function createStripeSession(o: OrderRow): Promise<{ id: string; url: string }> {
   const form = new URLSearchParams({
     mode: 'payment',
     'payment_method_types[0]': 'card',
@@ -214,11 +252,7 @@ async function createStripeSession(o: OrderRow): Promise<{ id: string; url: stri
     'metadata[order_number]': o.order_number,
     'payment_intent_data[metadata][order_id]': o.id,
     'payment_intent_data[description]': `Lusoprint ${o.order_number}`,
-    'line_items[0][quantity]': '1',
-    'line_items[0][price_data][currency]': 'eur',
-    'line_items[0][price_data][unit_amount]': String(Math.round(Number(o.total) * 100)),
-    'line_items[0][price_data][product_data][name]': `Encomenda ${o.order_number}`,
-    'line_items[0][price_data][product_data][description]': itemsText || 'Lusoprint',
+    ...stripeLineItems(o),
     success_url: `${orderUrl(o)}?pagamento=ok`,
     cancel_url: `${orderUrl(o)}?pagamento=cancelado`,
   })
@@ -356,6 +390,7 @@ Deno.serve(async (req) => {
           ...(l.letraColorName ? { letraColorName: l.letraColorName } : {}),
           ...(l.nomeColorName ? { nomeColorName: l.nomeColorName } : {}),
           ...(typeof l.previewUrl === 'string' && l.previewUrl.startsWith('https://') ? { previewUrl: l.previewUrl } : {}),
+          ...(typeof l.img === 'string' && /^\/assets\/[\w./-]+$/.test(l.img) ? { img: l.img } : {}),
           ...(l.verified ? {} : { priceCheck: true }),
         }))
         const { data, error } = await db.from('orders').insert({

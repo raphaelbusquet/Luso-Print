@@ -10,6 +10,7 @@ export type OrderItem = {
   letraColorName?: string
   nomeColorName?: string
   previewUrl?: string
+  img?: string         // foto da loja (/assets/…)
 }
 
 export type ShippingAddress = {
@@ -61,6 +62,7 @@ export type Order = {
   source: 'site' | 'manual'
   price_check?: string | null
   kanban_rank?: number | null  // posição no Kanban (menor = mais acima)
+  public_token?: string        // link público da encomenda (/encomenda/<token>)
   created_at: string
 }
 
