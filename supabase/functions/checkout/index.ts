@@ -16,6 +16,7 @@ import {
 } from '../_shared/validation.ts'
 import { sendEmail, layout, box, esc, euro } from '../_shared/email.ts'
 import { notifyShop, itemsBox } from '../_shared/shop-notify.ts'
+import { withinLimit } from '../_shared/ratelimit.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -26,6 +27,9 @@ const MBWAY_PHONE = Deno.env.get('MBWAY_PHONE') ?? ''
 const BANK_IBAN = Deno.env.get('BANK_IBAN') ?? ''
 const BANK_HOLDER = Deno.env.get('BANK_HOLDER') ?? ''
 const COUPON_PCT = 0.1
+// Pré-visualizações de letreiros só da pasta pública do próprio Supabase.
+const PREVIEW_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/generated-images/`
+const isOwnPreview = (u: unknown): u is string => typeof u === 'string' && u.startsWith(PREVIEW_PREFIX) && !u.includes('..')
 
 type Method = 'stripe' | 'mbway' | 'transfer'
 const availableMethods = (): Method[] => [
@@ -241,7 +245,7 @@ function publicSummary(o: OrderRow) {
 /* ── Stripe (API REST, sem SDK) ─────────────────────────────────────────── */
 // Foto pública do artigo: pré-visualização personalizada (https) ou foto da loja (/assets/…).
 function photoUrl(i: { img?: string; previewUrl?: string }): string | undefined {
-  if (typeof i.previewUrl === 'string' && i.previewUrl.startsWith('https://')) return i.previewUrl
+  if (isOwnPreview(i.previewUrl)) return i.previewUrl
   if (typeof i.img === 'string' && /^\/assets\/[\w./-]+$/.test(i.img)) return `${SITE_URL}${encodeURI(i.img)}`
   return undefined
 }
@@ -364,7 +368,11 @@ Deno.serve(async (req) => {
     const enabled = availableMethods().length > 0 && !!shipping
 
     if (action === 'sync_products') {
-      // Botão "Atualizar do site" no admin: copia o catálogo publicado para a tabela products.
+      // Botão "Atualizar do site" no admin: copia o catálogo publicado para a tabela products. Só para admins.
+      const { data: isAdmin } = await createClient(SUPABASE_URL, ANON_KEY, {
+        global: { headers: { Authorization: req.headers.get('authorization') ?? '' } },
+      }).rpc('is_admin')
+      if (isAdmin !== true) return fail('Sem permissão.', 403, 'forbidden')
       catalogCache = { at: 0, data: null }
       return json(await syncProducts(db, await getCatalog(), true))
     }
@@ -396,6 +404,10 @@ Deno.serve(async (req) => {
       }
 
       // ── create ──
+      // Contra robôs: no máximo 5 encomendas por hora vindas da mesma ligação.
+      if (!(await withinLimit(db, req, 'checkout-create', 5, '1 hour'))) {
+        return fail('Muitas encomendas seguidas a partir desta ligação. Tente novamente daqui a pouco ou fale connosco pelo WhatsApp.', 429, 'rate_limited')
+      }
       const custErr = validateCustomer(customer)
       if (custErr) return fail(custErr)
       if (!isPortugal(country) && !shipping!.countries[country]) return fail('Ainda não enviamos para este país. Fale connosco pelo WhatsApp.', 400, 'country')
@@ -433,7 +445,7 @@ Deno.serve(async (req) => {
           ...(l.mono != null ? { mono: l.mono } : {}),
           ...(l.letraColorName ? { letraColorName: l.letraColorName } : {}),
           ...(l.nomeColorName ? { nomeColorName: l.nomeColorName } : {}),
-          ...(typeof l.previewUrl === 'string' && l.previewUrl.startsWith('https://') ? { previewUrl: l.previewUrl } : {}),
+          ...(isOwnPreview(l.previewUrl) ? { previewUrl: l.previewUrl } : {}),
           ...(typeof l.img === 'string' && /^\/assets\/[\w./-]+$/.test(l.img) ? { img: l.img } : {}),
           ...(l.verified ? {} : { priceCheck: true }),
         }))
@@ -504,6 +516,9 @@ Deno.serve(async (req) => {
         // "Já fiz o pagamento": regista uma vez e avisa a loja; o admin confirma depois.
         if (order.payment_method !== 'mbway' && order.payment_method !== 'transfer') return fail('Esta encomenda não é paga por MB WAY ou transferência.', 409, 'not_manual')
         if (order.payment_status !== 'pending') return json({ order: publicSummary(order) })
+        if (!order.payment_claimed_at && !(await withinLimit(db, req, 'checkout-claim', 10, '1 hour'))) {
+          return fail('Muitos pedidos seguidos. Tente novamente daqui a pouco.', 429, 'rate_limited')
+        }
         if (!order.payment_claimed_at) {
           const { data: claimed } = await db.from('orders')
             .update({ payment_claimed_at: new Date().toISOString() })

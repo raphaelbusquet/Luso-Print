@@ -1,3 +1,4 @@
+import { withinLimit } from '../_shared/ratelimit.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')!
@@ -49,6 +50,10 @@ Deno.serve(async (req) => {
 
   // ── SEND: gera e envia código de verificação ──────────────────────────────
   if (action === 'send') {
+    // Contra robôs: no máximo 5 códigos por hora vindos da mesma ligação (vários e-mails diferentes).
+    if (!(await withinLimit(supabase, req, 'newsletter-send', 5, '1 hour'))) {
+      return json({ status: 'rate_limited' })
+    }
     // Only block if already has a coupon (newsletter + coupon = fully subscribed)
     const { data: existingCoupon } = await supabase
       .from('coupons')

@@ -4355,6 +4355,18 @@
     "Se si tratta del logo, inviaci l'immagine via e-mail o WhatsApp dopo l'ordine. Il supplemento è di 10 € per kit.",
     "If it's your logo, send us the image by email or WhatsApp after ordering. The extra cost is €10 per kit."
   ],
+  "Muitos pedidos seguidos. Tente novamente daqui a pouco.": [
+    "Demasiadas solicitudes seguidas. Inténtalo de nuevo en un rato.",
+    "Trop de demandes à la suite. Réessayez dans un moment.",
+    "Troppe richieste di seguito. Riprova tra poco.",
+    "Too many requests in a row. Please try again shortly."
+  ],
+  "Muitas encomendas seguidas a partir desta ligação. Tente novamente daqui a pouco ou fale connosco pelo WhatsApp.": [
+    "Demasiados pedidos seguidos desde esta conexión. Inténtalo de nuevo en un rato o escríbenos por WhatsApp.",
+    "Trop de commandes à la suite depuis cette connexion. Réessayez dans un moment ou contactez-nous sur WhatsApp.",
+    "Troppi ordini di seguito da questa connessione. Riprova tra poco o scrivici su WhatsApp.",
+    "Too many orders in a row from this connection. Please try again shortly or contact us on WhatsApp."
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -12568,6 +12580,30 @@
     "s'il s'agit du logo, envoyez-nous l'image par e-mail ou whatsapp après la commande. le supplément est de 10 € par kit.",
     "se si tratta del logo, inviaci l'immagine via e-mail o whatsapp dopo l'ordine. il supplemento è di 10 € per kit.",
     "if it's your logo, send us the image by email or whatsapp after ordering. the extra cost is €10 per kit."
+  ],
+  "MUITOS PEDIDOS SEGUIDOS. TENTE NOVAMENTE DAQUI A POUCO.": [
+    "DEMASIADAS SOLICITUDES SEGUIDAS. INTÉNTALO DE NUEVO EN UN RATO.",
+    "TROP DE DEMANDES À LA SUITE. RÉESSAYEZ DANS UN MOMENT.",
+    "TROPPE RICHIESTE DI SEGUITO. RIPROVA TRA POCO.",
+    "TOO MANY REQUESTS IN A ROW. PLEASE TRY AGAIN SHORTLY."
+  ],
+  "muitos pedidos seguidos. tente novamente daqui a pouco.": [
+    "demasiadas solicitudes seguidas. inténtalo de nuevo en un rato.",
+    "trop de demandes à la suite. réessayez dans un moment.",
+    "troppe richieste di seguito. riprova tra poco.",
+    "too many requests in a row. please try again shortly."
+  ],
+  "MUITAS ENCOMENDAS SEGUIDAS A PARTIR DESTA LIGAÇÃO. TENTE NOVAMENTE DAQUI A POUCO OU FALE CONNOSCO PELO WHATSAPP.": [
+    "DEMASIADOS PEDIDOS SEGUIDOS DESDE ESTA CONEXIÓN. INTÉNTALO DE NUEVO EN UN RATO O ESCRÍBENOS POR WHATSAPP.",
+    "TROP DE COMMANDES À LA SUITE DEPUIS CETTE CONNEXION. RÉESSAYEZ DANS UN MOMENT OU CONTACTEZ-NOUS SUR WHATSAPP.",
+    "TROPPI ORDINI DI SEGUITO DA QUESTA CONNESSIONE. RIPROVA TRA POCO O SCRIVICI SU WHATSAPP.",
+    "TOO MANY ORDERS IN A ROW FROM THIS CONNECTION. PLEASE TRY AGAIN SHORTLY OR CONTACT US ON WHATSAPP."
+  ],
+  "muitas encomendas seguidas a partir desta ligação. tente novamente daqui a pouco ou fale connosco pelo whatsapp.": [
+    "demasiados pedidos seguidos desde esta conexión. inténtalo de nuevo en un rato o escríbenos por whatsapp.",
+    "trop de commandes à la suite depuis cette connexion. réessayez dans un moment ou contactez-nous sur whatsapp.",
+    "troppi ordini di seguito da questa connessione. riprova tra poco o scrivici su whatsapp.",
+    "too many orders in a row from this connection. please try again shortly or contact us on whatsapp."
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

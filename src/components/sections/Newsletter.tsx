@@ -27,6 +27,10 @@ export function Newsletter() {
         body: { action: 'send', email },
       })
       if (error) throw error
+      if (data.status === 'rate_limited') {
+        setErrorMsg(t('Muitos pedidos seguidos. Tente novamente daqui a pouco.'))
+        return
+      }
       if (data.status === 'already_subscribed') {
         setStep('already')
       } else {
