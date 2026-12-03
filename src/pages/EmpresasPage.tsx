@@ -14,7 +14,7 @@ import { useCart } from '../context/CartContext'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { BUSINESS_SOLUTIONS } from '../data/empresas'
 
-const BEAUTY_IDS = new Set(['kit-nail-instrutor', 'kit-3d-standard', 'kit-pedi-instrutor', 'kit-podologia', 'organizador-atendimento-f1'])
+const BEAUTY_IDS = new Set(['kit-nail-instrutor', 'kit-3d-standard', 'kit-concova-convexa', 'kit-pedi-instrutor', 'kit-podologia', 'organizador-atendimento-f1'])
 const COLLECTIONS = {
   beauty: { id: 'beauty', title: 'Beauty & Formação', description: 'Peças para profissionais de unhas, pedicures e podólogas. Apoio visual nas formações e organização no atendimento.', products: BUSINESS_SOLUTIONS.filter(product => BEAUTY_IDS.has(product.id)) },
   marca: { id: 'marca', title: 'A sua marca em destaque', description: 'Brindes, acessórios personalizados e soluções NFC para dar visibilidade à sua empresa.', products: BUSINESS_SOLUTIONS.filter(product => !BEAUTY_IDS.has(product.id)) },

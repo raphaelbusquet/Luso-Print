@@ -17,4 +17,4 @@ export const NAIL_KIT_EXTRA_BIT_ID = 'kit-nail-broca-extra'
 export const NAIL_KIT_PERSONALIZATION_ID = 'kit-nail-personalizacao'
 
 // Produtos Beauty com preço fixo que se compram pelo cesto.
-export const BEAUTY_CART_IDS = ['kit-3d-standard', 'kit-pedi-instrutor', 'kit-podologia', 'organizador-atendimento-f1'] as const
+export const BEAUTY_CART_IDS = ['kit-3d-standard', 'kit-concova-convexa', 'kit-pedi-instrutor', 'kit-podologia', 'organizador-atendimento-f1'] as const

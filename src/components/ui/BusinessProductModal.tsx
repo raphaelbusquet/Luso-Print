@@ -70,7 +70,7 @@ export function BusinessProductModal({ solution, onClose }: { solution: Solution
               ))}
         </div>
         <div>
-              <p className="kicker" style={{ color: 'var(--ink-mute)', marginTop: 20 }}>{t(['kit-nail-instrutor', 'kit-pedi-instrutor', 'kit-3d-standard', 'kit-podologia'].includes(solution.id) ? 'FORMAÇÃO & DEMONSTRAÇÃO' : 'À MEDIDA DA SUA MARCA')}</p>
+              <p className="kicker" style={{ color: 'var(--ink-mute)', marginTop: 20 }}>{t(['kit-nail-instrutor', 'kit-pedi-instrutor', 'kit-3d-standard', 'kit-concova-convexa', 'kit-podologia'].includes(solution.id) ? 'FORMAÇÃO & DEMONSTRAÇÃO' : 'À MEDIDA DA SUA MARCA')}</p>
               <h2 className="serif" style={{ fontWeight: 400, fontSize: 34, margin: '12px 0' }}>{t(solution.title)}</h2>
               {t('price' in solution && solution.price !== undefined && (
                 <p style={{ fontFamily: 'var(--serif)', fontSize: 28, margin: '0 0 12px' }}>

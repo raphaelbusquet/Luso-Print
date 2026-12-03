@@ -9,6 +9,14 @@ export const BUSINESS_SOLUTIONS = [
     images: ['conjunto', 'frente', 'perfil', 'perspetiva'].map(photo => `/assets/empresas/kit-3d-standard/${photo}.webp`),
     description: 'Kit didático com três modelos de unha em 3D: standard, côncavo e convexo. As peças ampliadas ajudam a comparar os perfis durante demonstrações e formações.',
   },
+  {
+    id: 'kit-concova-convexa',
+    title: 'Kit Côncova e Convexa',
+    price: 69,
+    image: '/assets/empresas/kit-concova-convexa/conjunto.webp',
+    images: ['conjunto', 'concava', 'convexa'].map(photo => `/assets/empresas/kit-concova-convexa/${photo}.webp`),
+    description: 'Kit didático com dois modelos de unha em 3D, um côncavo e um convexo, para comparar os perfis em aulas e demonstrações. O dedo tem 15 cm de altura.',
+  },
   { id: 'kit-pedi-instrutor', title: 'Kit Pedi Instrutor', price: 70, image: '/assets/empresas/kit-pedi-capa.png', images: ['/assets/empresas/kit-pedi-capa.png', '/assets/empresas/kit-pedi-conjunto.png', '/assets/empresas/kit-pedi-conjunto-perspetiva.png', '/assets/empresas/kit-pedi-dedo-pedi.png', '/assets/empresas/kit-pedi-dedo-detalhe.png', '/assets/empresas/kit-pedi-brocas.png', '/assets/empresas/kit-pedi-lixas.png', '/assets/empresas/kit-pedi-comparacao.png'], description: 'Desenvolvido para pedicures e podólogas, o Kit Pedi Instrutor torna as demonstrações nas formações mais claras para as alunas e facilita a explicação dos procedimentos aos clientes durante o atendimento.\n\nO kit inclui um dedo 3D com um modelo de unha, cinco modelos de brocas demonstrativas com suporte e dois tipos de lixa. Atualmente, acompanha um tipo de unha; estão previstos mais dois modelos para lançamento futuro.\n\nMaterial didático demonstrativo. As brocas e lixas não substituem ferramentas de uso profissional.' },
   {
     id: 'kit-podologia',
