@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import { UNIVERSOS } from '../data'
 import { ALL_SHOP_PRODUCTS, VISUAL_COLORS } from '../data/shop'
-import { useFavorites } from '../context/FavoritesContext'
+import { CatalogFavoriteButton } from '../components/ui/CatalogFavoriteButton'
 import { useCart } from '../context/CartContext'
 import { Announce } from '../components/layout/Announce'
 import { Nav } from '../components/layout/Nav'
@@ -20,21 +20,8 @@ const TAG_COLOR: Record<string, string> = {
   'EDIÇÃO LIMITADA': 'var(--olive)',
 }
 
-function HeartIcon({ filled }: { filled: boolean }) {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24"
-      fill={filled ? 'currentColor' : 'none'}
-      stroke="currentColor" strokeWidth="1.6"
-    >
-      <path d="M12 21s-7-4.5-9-9.5C1.5 7 5 4 8 4c2 0 3 1 4 2 1-1 2-2 4-2 3 0 6.5 3 5 7.5-2 5-9 9.5-9 9.5z" />
-    </svg>
-  )
-}
-
 function ShopCard({ product: p, onOpen }: { product: ShopProduct; onOpen: () => void }) {
-  const { isFav, toggle } = useFavorites()
   const [hover, setHover] = useState(false)
-  const fav = isFav(p.id)
 
 
   return (
@@ -71,22 +58,7 @@ function ShopCard({ product: p, onOpen }: { product: ShopProduct; onOpen: () => 
           </div>
         ))}
 
-        <button
-          onClick={e => { e.stopPropagation(); toggle(p.id) }}
-          style={{
-            position: 'absolute', top: 12, right: 12,
-            width: 34, height: 34, borderRadius: '50%',
-            background: fav ? 'var(--ink)' : 'rgba(255,255,255,0.92)',
-            border: 'none', cursor: 'pointer',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: fav ? '#fff' : 'var(--ink)',
-            transition: 'all 180ms ease',
-            boxShadow: '0 2px 8px rgba(43,39,34,0.10)',
-          }}
-          aria-label={t(fav ? 'Remover dos favoritos' : 'Adicionar aos favoritos')}
-        >
-          <HeartIcon filled={fav} />
-        </button>
+        <CatalogFavoriteButton id={p.id} />
 
         <button type="button" className="catalog-details" onClick={event => { event.stopPropagation(); onOpen() }} aria-label={t(`Ver detalhes de ${p.name}`)}>{t(p.quoteOnly ? 'Pedir orçamento' : (p.priceFrom || ['bebes-bubble-layers', 'familia-funko'].includes(p.id)) ? 'Escolher opções' : 'Ver detalhes')}</button>
       </div>

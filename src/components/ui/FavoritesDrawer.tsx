@@ -2,6 +2,9 @@ import { translate as t } from '../../i18n/translate'
 import { useEffect, useState } from 'react'
 import { useFavorites } from '../../context/FavoritesContext'
 import { ALL_SHOP_PRODUCTS } from '../../data/shop'
+import { BusinessProductModal } from './BusinessProductModal'
+import { BUSINESS_SOLUTIONS } from '../../data/empresas'
+import { formatPrice } from '../../lib/formatPrice'
 import { ProductModal } from './ProductModal'
 import type { ShopProduct } from '../../data/shop'
 
@@ -23,13 +26,30 @@ export function FavoritesDrawer({ open, onClose }: Props) {
   const [removed, setRemoved] = useState<string | null>(null)
   const [selectedProduct, setSelectedProduct] = useState<ShopProduct | null>(null)
 
-  const items = ALL_SHOP_PRODUCTS.filter(p => favIds.includes(p.id))
+  const [selectedSolution, setSelectedSolution] = useState<(typeof BUSINESS_SOLUTIONS)[number] | null>(null)
+  const items = [
+    ...ALL_SHOP_PRODUCTS.filter(product => favIds.includes(product.id)).map(product => ({
+      id: product.id,
+      name: product.name,
+      img: product.img,
+      price: product.quoteOnly ? 'Sob consulta' : product.comingSoon ? 'Em breve' : `€${product.price}`,
+      openDetails: () => setSelectedProduct(product),
+    })),
+    ...BUSINESS_SOLUTIONS.filter(solution => favIds.includes(solution.id)).map(solution => ({
+      id: solution.id,
+      name: solution.title,
+      img: solution.image,
+      price: solution.id === 'kit-nail-instrutor' ? `${t('Desde')} ${formatPrice(59)}`
+        : solution.price === undefined ? 'Sob consulta' : formatPrice(solution.promotionalPrice ?? solution.price),
+      openDetails: () => setSelectedSolution(solution),
+    })),
+  ]
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !selectedProduct) onClose() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !selectedProduct && !selectedSolution) onClose() }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose, selectedProduct])
+  }, [onClose, selectedProduct, selectedSolution])
 
   const handleRemove = (id: string) => {
     setRemoved(id)
@@ -104,7 +124,7 @@ export function FavoritesDrawer({ open, onClose }: Props) {
                 >
                   {/* Thumb */}
                   <div
-                    onClick={() => setSelectedProduct(item)}
+                    onClick={item.openDetails}
                     style={{
                       flexShrink: 0, width: 62, height: 72, borderRadius: 2,
                       background: item.img
@@ -130,7 +150,7 @@ export function FavoritesDrawer({ open, onClose }: Props) {
                       {t(item.name)}
                     </div>
                     <div style={{ fontSize: 11, color: 'var(--ink-mute)', letterSpacing: '0.06em' }}>
-                      {t(item.quoteOnly ? 'Sob consulta' : item.comingSoon ? 'Em breve' : `€${item.price}`)}
+                      {t(item.price)}
                     </div>
                   </div>
 
@@ -169,6 +189,7 @@ export function FavoritesDrawer({ open, onClose }: Props) {
         ))}
       </div>
 
+      {selectedSolution && <BusinessProductModal solution={selectedSolution} onClose={() => setSelectedSolution(null)} />}
       <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
     </>
   )

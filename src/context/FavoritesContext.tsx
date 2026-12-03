@@ -1,8 +1,9 @@
 import { translate as t } from '../i18n/translate'
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
 import { ALL_SHOP_PRODUCTS } from '../data/shop'
+import { BUSINESS_SOLUTIONS } from '../data/empresas'
 
-const VALID_IDS = new Set(ALL_SHOP_PRODUCTS.map(p => p.id))
+const VALID_IDS = new Set([...ALL_SHOP_PRODUCTS, ...BUSINESS_SOLUTIONS].map(p => p.id))
 
 type FavCtx = {
   isFav: (id: string) => boolean

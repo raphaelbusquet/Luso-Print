@@ -9,6 +9,7 @@ import { Nav } from '../components/layout/Nav'
 import { Footer } from '../components/layout/Footer'
 import { AuthModal } from '../components/ui/AuthModal'
 import { CartDrawer } from '../components/ui/CartDrawer'
+import { CatalogFavoriteButton } from '../components/ui/CatalogFavoriteButton'
 import { FavoritesDrawer } from '../components/ui/FavoritesDrawer'
 import { useCart } from '../context/CartContext'
 import { useIsMobile } from '../hooks/useIsMobile'
@@ -69,19 +70,20 @@ function BusinessCollectionPage({ area }: { area: keyof typeof COLLECTIONS }) {
           )}
         </header>
         <section id={collection.id} aria-label={t(collection.title)} style={{ paddingTop: 24, marginBottom: mobile ? 48 : 80, borderTop: '1px solid var(--rule)', scrollMarginTop: 120 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: mobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))', gap: mobile ? 20 : 28 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: mobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))', gap: isBeauty ? (mobile ? '24px 14px' : '36px 24px') : mobile ? 20 : 28 }}>
           {t(collection.products.map(solution => (
-            <article className="catalog-card" key={solution.id} id={solution.id}>
+            <article className="catalog-card" style={{ position: 'relative' }} key={solution.id} id={solution.id}>
               <button type="button" onClick={() => setSelectedSolution(solution)} aria-haspopup="dialog" style={{ display: 'block', width: '100%', padding: 0, border: 0, background: 'transparent', color: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
-                <span style={{ display: 'block', position: 'relative' }}>
+                <span className={isBeauty ? "beauty-card-media" : undefined} style={{ display: 'block', position: 'relative' }}>
                 <img src={solution.image} alt={t(solution.title)} style={{ width: '100%', aspectRatio: '4/5', objectFit: BEAUTY_IDS.has(solution.id) ? 'cover' : 'contain', objectPosition: 'center', display: 'block', borderRadius: 4, background: 'var(--linen)' }} />
-                  <span className="catalog-details">{t(solution.id === 'kit-nail-instrutor' ? 'Escolher opções' : 'price' in solution ? 'Ver detalhes' : 'Pedir orçamento')}</span>
+                  <span className="catalog-details">{t((isBeauty || 'price' in solution) ? 'Ver detalhes' : 'Pedir orçamento')}</span>
                 </span>
                 <span className="catalog-card-info">
                   <span className="serif" role="heading" aria-level={2} style={{ fontSize: 17, lineHeight: 1.2 }}>{t(solution.title)}</span>
                   <span className="serif" style={{ fontSize: 17, flexShrink: 0, textAlign: 'right' }}>{solution.id === 'kit-nail-instrutor' ? <>Desde {formatPrice(59)}</> : solution.price === undefined ? t('Sob consulta') : solution.promotionalPrice === undefined ? formatPrice(solution.price) : <><s style={{ color: 'var(--ink-soft)', marginRight: 6 }}>{formatPrice(solution.price)}</s><strong>{formatPrice(solution.promotionalPrice)}</strong></>}</span>
                 </span>
               </button>
+              {isBeauty && <CatalogFavoriteButton id={solution.id} />}
             </article>
           )))}
         </div>

@@ -321,6 +321,14 @@ section { padding: 100px 0; }
   line-height: 1.08;
   margin: 0;
 }
+.beauty-card-media { overflow: hidden; border-radius: 3px; }
+.beauty-card-media img {
+  filter: saturate(.93);
+  transition: transform 900ms cubic-bezier(.2,.7,.2,1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .catalog-card:hover .beauty-card-media img { transform: scale(1.04); }
+}
 .catalog-card-info {
   display: flex;
   flex-wrap: wrap;
