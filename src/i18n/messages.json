@@ -4367,6 +4367,18 @@
     "Troppi ordini di seguito da questa connessione. Riprova tra poco o scrivici su WhatsApp.",
     "Too many orders in a row from this connection. Please try again shortly or contact us on WhatsApp."
   ],
+  "LANÇAMENTO": [
+    "LANZAMIENTO",
+    "LANCEMENT",
+    "LANCIO",
+    "NEW RELEASE"
+  ],
+  "Lançamentos": [
+    "Lanzamientos",
+    "Nouveautés",
+    "Novità",
+    "New releases"
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -12604,6 +12616,24 @@
     "trop de commandes à la suite depuis cette connexion. réessayez dans un moment ou contactez-nous sur whatsapp.",
     "troppi ordini di seguito da questa connessione. riprova tra poco o scrivici su whatsapp.",
     "too many orders in a row from this connection. please try again shortly or contact us on whatsapp."
+  ],
+  "lançamento": [
+    "lanzamiento",
+    "lancement",
+    "lancio",
+    "new release"
+  ],
+  "LANÇAMENTOS": [
+    "LANZAMIENTOS",
+    "NOUVEAUTÉS",
+    "NOVITÀ",
+    "NEW RELEASES"
+  ],
+  "lançamentos": [
+    "lanzamientos",
+    "nouveautés",
+    "novità",
+    "new releases"
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

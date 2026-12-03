@@ -16,6 +16,11 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import { BUSINESS_SOLUTIONS } from '../data/empresas'
 
 const BEAUTY_IDS = new Set(['kit-nail-instrutor', 'kit-3d-standard', 'kit-concova-convexa', 'kit-pedi-instrutor', 'kit-podologia', 'organizador-atendimento-f1'])
+const BEAUTY_FILTERS = [
+  { tag: 'LANÇAMENTO', label: 'Lançamentos' },
+  { tag: 'EDIÇÃO LIMITADA', label: 'Edição Limitada' },
+  { tag: 'PERSONALIZÁVEL', label: 'Personalizáveis' },
+] as const
 const COLLECTIONS = {
   beauty: { id: 'beauty', title: 'Beauty & Formação', description: 'Peças para profissionais de unhas, pedicures e podólogas. Apoio visual nas formações e organização no atendimento.', products: BUSINESS_SOLUTIONS.filter(product => BEAUTY_IDS.has(product.id)) },
   marca: { id: 'marca', title: 'A sua marca em destaque', description: 'Brindes, acessórios personalizados e soluções NFC para dar visibilidade à sua empresa.', products: BUSINESS_SOLUTIONS.filter(product => !BEAUTY_IDS.has(product.id)) },
@@ -37,6 +42,10 @@ function BusinessCollectionPage({ area }: { area: keyof typeof COLLECTIONS }) {
   const collection = COLLECTIONS[area]
   const isBeauty = area === 'beauty'
   const mobile = useIsMobile()
+  const [selectedTag, setSelectedTag] = useState<(typeof BEAUTY_FILTERS)[number]['tag'] | null>(null)
+  const products = isBeauty && selectedTag
+    ? collection.products.filter(product => product.tag === selectedTag)
+    : collection.products
   const [selectedSolution, setSelectedSolution] = useState<(typeof BUSINESS_SOLUTIONS)[number] | null>(null)
   const { hash } = useLocation()
   useEffect(() => {
@@ -51,7 +60,7 @@ function BusinessCollectionPage({ area }: { area: keyof typeof COLLECTIONS }) {
     <>
       <Announce />
       <Nav onOpenAuth={() => setAuthOpen(true)} onOpenCart={() => setCartOpen(true)} onOpenFavorites={() => setFavsOpen(true)} cartCount={count} />
-      <main className="shell" style={{ paddingTop: mobile ? 40 : 72, paddingBottom: 90 }}>
+      <main className={isBeauty ? "shell-wide" : "shell"} style={{ paddingTop: mobile ? 40 : 72, paddingBottom: 90 }}>
         <Link to="/" className="kicker">{t("← Voltar ao início")}</Link>
         <header style={{ padding: '32px 0 36px', maxWidth: 900 }}>
           {isBeauty ? (
@@ -69,13 +78,33 @@ function BusinessCollectionPage({ area }: { area: keyof typeof COLLECTIONS }) {
             </>
           )}
         </header>
-        <section id={collection.id} aria-label={t(collection.title)} style={{ paddingTop: 24, marginBottom: mobile ? 48 : 80, borderTop: '1px solid var(--rule)', scrollMarginTop: 120 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: mobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))', gap: isBeauty ? (mobile ? '24px 14px' : '36px 24px') : mobile ? 20 : 28 }}>
-          {t(collection.products.map(solution => (
+        <section id={collection.id} className={isBeauty ? "beauty-catalog" : undefined} aria-label={t(collection.title)} style={{ paddingTop: 24, marginBottom: mobile ? 48 : 80, borderTop: '1px solid var(--rule)', scrollMarginTop: 120 }}>
+        {isBeauty && (
+          <aside className="beauty-filters" aria-label={t('Filtros')}>
+            <h2 className="kicker">{t('Novidades')}</h2>
+            {BEAUTY_FILTERS.map(({ tag, label }) => {
+              const total = collection.products.filter(product => product.tag === tag).length
+              const active = selectedTag === tag
+              return (
+                <button key={tag} type="button" className="beauty-filter" aria-pressed={active} disabled={!total}
+                  onClick={() => setSelectedTag(active ? null : tag)}>
+                  <span className="beauty-filter-box" aria-hidden="true">{active && '✓'}</span>
+                  <span>{t(label)}</span>
+                  <span className="beauty-filter-count">{total}</span>
+                </button>
+              )
+            })}
+          </aside>
+        )}
+        <div style={{ display: 'grid', alignItems: 'start', gridTemplateColumns: mobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))', gap: isBeauty ? (mobile ? '24px 14px' : '36px 24px') : mobile ? 20 : 28 }}>
+          {t(products.map(solution => (
             <article className="catalog-card" style={{ position: 'relative' }} key={solution.id} id={solution.id}>
               <button type="button" onClick={() => setSelectedSolution(solution)} aria-haspopup="dialog" style={{ display: 'block', width: '100%', padding: 0, border: 0, background: 'transparent', color: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
                 <span className={isBeauty ? "beauty-card-media" : undefined} style={{ display: 'block', position: 'relative' }}>
                 <img src={solution.image} alt={t(solution.title)} style={{ width: '100%', aspectRatio: '4/5', objectFit: BEAUTY_IDS.has(solution.id) ? 'cover' : 'contain', objectPosition: 'center', display: 'block', borderRadius: 4, background: 'var(--linen)' }} />
+                  {isBeauty && solution.tag && (
+                    <span className={`beauty-badge ${solution.tag === 'PERSONALIZÁVEL' ? 'beauty-badge-personal' : ''}`}>{t(solution.tag)}</span>
+                  )}
                   <span className="catalog-details">{t((isBeauty || 'price' in solution) ? 'Ver detalhes' : 'Pedir orçamento')}</span>
                 </span>
                 <span className="catalog-card-info">
