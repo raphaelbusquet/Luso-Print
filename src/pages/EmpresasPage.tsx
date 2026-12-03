@@ -22,8 +22,8 @@ const BEAUTY_FILTERS = [
   { tag: 'PERSONALIZÁVEL', label: 'Personalizáveis' },
 ] as const
 const COLLECTIONS = {
-  beauty: { id: 'beauty', title: 'Beauty & Formação', description: 'Peças para profissionais de unhas, pedicures e podólogas. Apoio visual nas formações e organização no atendimento.', products: BUSINESS_SOLUTIONS.filter(product => BEAUTY_IDS.has(product.id)) },
-  marca: { id: 'marca', title: 'A sua marca em destaque', description: 'Brindes, acessórios personalizados e soluções NFC para dar visibilidade à sua empresa.', products: BUSINESS_SOLUTIONS.filter(product => !BEAUTY_IDS.has(product.id)) },
+  beauty: { id: 'beauty', title: 'Beauty & Formação', products: BUSINESS_SOLUTIONS.filter(product => BEAUTY_IDS.has(product.id)) },
+  marca: { id: 'marca', title: 'A sua marca em destaque', products: BUSINESS_SOLUTIONS.filter(product => !BEAUTY_IDS.has(product.id)) },
 }
 
 export function EmpresasPage() {
@@ -60,25 +60,28 @@ function BusinessCollectionPage({ area }: { area: keyof typeof COLLECTIONS }) {
     <>
       <Announce />
       <Nav onOpenAuth={() => setAuthOpen(true)} onOpenCart={() => setCartOpen(true)} onOpenFavorites={() => setFavsOpen(true)} cartCount={count} />
-      <main className={isBeauty ? "shell-wide" : "shell"} style={{ paddingTop: mobile ? 40 : 72, paddingBottom: 90 }}>
-        <Link to="/" className="kicker">{t("← Voltar ao início")}</Link>
-        <header style={{ padding: '32px 0 36px', maxWidth: 900 }}>
-          {isBeauty ? (
-            <>
-              <h1 className="serif" style={{ fontSize: mobile ? 46 : 'clamp(56px, 6vw, 82px)', lineHeight: 1.05, fontWeight: 400, margin: '0 0 16px' }}>{t(collection.title)}</h1>
-              <p style={{ maxWidth: 650, lineHeight: 1.7, color: 'var(--ink-soft)', margin: 0 }}>{t(collection.description)}</p>
-            </>
-          ) : (
-            <>
+      {isBeauty && (
+        <header style={{ borderBottom: '1px solid var(--rule)', textAlign: 'center', padding: mobile ? '16px 0' : '28px 0' }}>
+          <div className="shell-wide">
+            <div className="kicker" style={{ marginBottom: 4 }}>{t('Lusoprint')}</div>
+            <h1 className="serif" style={{ fontSize: 32, fontWeight: 400, lineHeight: 1, margin: 0 }}>{t(collection.title)}</h1>
+          </div>
+        </header>
+      )}
+      <main className={isBeauty ? "shell-wide" : "shell"} style={{ paddingTop: isBeauty ? 0 : mobile ? 40 : 72, paddingBottom: 90 }}>
+        {!isBeauty && (
+          <>
+            <Link to="/" className="kicker">{t("← Voltar ao início")}</Link>
+            <header style={{ padding: '32px 0 36px', maxWidth: 900 }}>
               <span className="kicker">{t("IDENTIDADE · UTILIDADE · LIGAÇÃO")}</span>
               <h1 className="serif" style={{ fontSize: mobile ? 50 : 'clamp(56px, 6vw, 92px)', lineHeight: 1, fontWeight: 400, margin: '24px 0' }}>{t("Da Luso ")}<em style={{ color: 'var(--terracotta)' }}>{t("para sua empresa.")}</em></h1>
               <p style={{ maxWidth: 650, fontSize: 18, color: 'var(--ink-soft)', lineHeight: 1.7 }}>{t("Da primeira ideia à peça que entrega aos seus clientes. Explore as possibilidades e conte-nos o que imagina para a sua marca.")}</p>
               <p style={{ fontSize: 12, color: 'var(--ink-mute)' }}>{t("Imagens ilustrativas. Cada projeto é desenvolvido à medida, com orçamento sob consulta.")}</p>
               <a href="#projeto-exclusivo" className="btn-ghost" style={{ display: 'inline-block', marginTop: 12 }}>{t("Quero algo exclusivo →")}</a>
-            </>
-          )}
-        </header>
-        <section id={collection.id} className={isBeauty ? "beauty-catalog" : undefined} aria-label={t(collection.title)} style={{ paddingTop: 24, marginBottom: mobile ? 48 : 80, borderTop: '1px solid var(--rule)', scrollMarginTop: 120 }}>
+            </header>
+          </>
+        )}
+        <section id={collection.id} className={isBeauty ? "beauty-catalog" : undefined} aria-label={t(collection.title)} style={{ paddingTop: isBeauty && !mobile ? 48 : 24, marginBottom: mobile ? 48 : 80, borderTop: isBeauty ? undefined : '1px solid var(--rule)', scrollMarginTop: 120 }}>
         {isBeauty && (
           <aside className="beauty-filters" aria-label={t('Filtros')}>
             <h2 className="kicker">{t('Novidades')}</h2>
