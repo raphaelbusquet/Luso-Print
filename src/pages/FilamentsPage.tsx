@@ -61,7 +61,7 @@ export function FilamentsPage() {
             {user ? `A conta ${user.email} não é de administrador da Lusoprint.` : 'Entre com a conta de administrador da Lusoprint.'}
           </p>
           {user
-            ? <button onClick={() => supabase.auth.signOut().then(() => location.reload())} style={bigButton(false)}>Sair e entrar com outra conta</button>
+            ? <button onClick={() => supabase.auth.signOut({ scope: 'local' }).then(() => location.reload())} style={bigButton(false)}>Sair e entrar com outra conta</button>
             : <button onClick={() => { rememberAuthReturn(location.pathname); supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}${location.pathname}` } }) }} style={bigButton(true)}>Entrar com Google</button>}
         </div>
       </div>

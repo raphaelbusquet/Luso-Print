@@ -60,7 +60,7 @@ export function Nav({ onOpenAuth, onOpenCart, onOpenFavorites, cartCount = 0 }: 
 
   const handleSignOut = async () => {
     setDropdownOpen(false)
-    await supabase.auth.signOut()
+    await supabase.auth.signOut({ scope: 'local' })
   }
 
   const linkStyle: CSSProperties = {
