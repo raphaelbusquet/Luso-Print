@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 import { MfaGate } from '../components/admin/MfaGate'
-import { loadAll, kg, isLight, type Spool, type ColorDef } from '../components/filaments/api'
+import { loadAll, kg, isLight, spoolSwatch, type Spool, type ColorDef } from '../components/filaments/api'
 import { Scanner } from '../components/filaments/Scanner'
 import { ReceiveForm } from '../components/filaments/ReceiveForm'
 import { SpoolView } from '../components/filaments/SpoolView'
@@ -174,7 +174,7 @@ function FilamentsApp() {
                       <span style={{ color: c.total < minG ? 'var(--terracotta)' : 'var(--ink)' }}>{kg(c.total)}</span>
                       <span style={{ fontSize: 13, color: 'var(--ink-mute)', minWidth: 54, textAlign: 'right' }}>{c.list.length} {c.list.length === 1 ? 'bobina' : 'bobinas'}</span>
                     </button>
-                    {isOpen && c.list.map(s => <SpoolRow key={s.id} s={s} onOpen={() => openCode(s.code)} />)}
+                    {isOpen && c.list.map(s => <SpoolRow key={s.id} s={s} bg={spoolSwatch(s, colors)} onOpen={() => openCode(s.code)} />)}
                   </div>
                 )
               })}
@@ -189,7 +189,7 @@ function FilamentsApp() {
             </button>
             {showFinished && (
               <div style={{ background: 'var(--paper)', borderRadius: 14, overflow: 'hidden', marginTop: 10 }}>
-                {spools.filter(s => s.finished_at).map(s => <SpoolRow key={s.id} s={s} onOpen={() => openCode(s.code)} />)}
+                {spools.filter(s => s.finished_at).map(s => <SpoolRow key={s.id} s={s} bg={spoolSwatch(s, colors)} onOpen={() => openCode(s.code)} />)}
               </div>
             )}
           </div>
@@ -230,11 +230,13 @@ function Dot({ hex, size = 14 }: { hex: string; size?: number }) {
   return <span aria-hidden style={{ width: size, height: size, borderRadius: '50%', background: hex, flexShrink: 0, border: isLight(hex) ? '1px solid rgba(43,39,34,0.2)' : 'none', display: 'inline-block' }} />
 }
 
-function SpoolRow({ s, onOpen }: { s: Spool; onOpen: () => void }) {
+function SpoolRow({ s, bg, onOpen }: { s: Spool; bg: string; onOpen: () => void }) {
   const pct = Math.max(0, Math.min(100, (s.remaining_g / Math.max(1, s.initial_g)) * 100))
   return (
     <button onClick={onOpen} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px 10px 48px', border: 'none', borderTop: '1px solid var(--rule)', background: 'rgba(43,39,34,0.02)', fontFamily: 'inherit', fontSize: 15, color: 'var(--ink)', textAlign: 'left', cursor: 'pointer' }}>
-      {s.photo_url ? <img src={s.photo_url} alt="" style={{ width: 38, height: 38, borderRadius: 8, objectFit: 'cover' }} /> : null}
+      {s.photo_url
+        ? <img src={s.photo_url} alt="" style={{ width: 38, height: 38, borderRadius: 8, objectFit: 'cover' }} />
+        : <span aria-hidden style={{ width: 38, height: 38, borderRadius: 8, background: bg, flexShrink: 0, border: '1px solid rgba(43,39,34,0.12)' }} />}
       <span style={{ fontWeight: 500 }}>{s.code}</span>
       <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: 'var(--ink-mute)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.color_label || s.brand}</span>
       <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
