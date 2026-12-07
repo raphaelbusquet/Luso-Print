@@ -104,7 +104,8 @@ export const spoolSwatch = (s: Pick<Spool, 'color' | 'color_hex'>, families: Col
   return hex.length > 1 ? `linear-gradient(135deg, ${hex.join(', ')})` : hex[0]
 }
 
-export const kg = (g: number) => (g >= 1000 ? `${(g / 1000).toFixed(g % 1000 === 0 ? 0 : 2).replace('.', ',')} kg` : `${g} g`)
+// Gramas em texto, igual na app e no admin: 750 g, 1 kg, 1,75 kg, 1,234 kg (sem arredondar).
+export const kg = (g: number) => (g >= 1000 ? `${String(Math.round(g) / 1000).replace('.', ',')} kg` : `${Math.round(g)} g`)
 export const isLight = (hex: string) => {
   const n = parseInt(hex.slice(1), 16)
   return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 200

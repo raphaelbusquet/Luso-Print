@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { Modal, inputStyle, ghostButton, primaryButton } from './ui'
+import { kg } from '../filaments/api'
 
 // Aba Materiais → clicar nos gramas de um material × cor: as bobinas registadas (app Filamentos) e quanto
 // resta em cada uma, para corrigir daqui. Usa a mesma função da app (filament_move), por isso fica no histórico
@@ -85,7 +86,7 @@ export function FilamentPairModal({ material, color, onClose, onChanged }: { mat
       </div>
       {error && <div role="alert" style={{ fontSize: 12, color: 'var(--terracotta)', marginTop: 12 }}>{error}</div>}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 18, gap: 12 }}>
-        <span style={{ fontSize: 12, color: saved ? 'rgb(40,120,60)' : 'var(--ink-soft)' }}>{saved || `Total: ${total >= 1000 ? `${(total / 1000).toFixed(2).replace('.', ',')} kg` : `${total} g`}`}</span>
+        <span style={{ fontSize: 12, color: saved ? 'rgb(40,120,60)' : 'var(--ink-soft)' }}>{saved || `Total: ${kg(total)}`}</span>
         <button onClick={onClose} style={ghostButton}>Fechar</button>
       </div>
     </Modal>

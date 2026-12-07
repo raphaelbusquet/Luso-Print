@@ -9,6 +9,7 @@ import { NewsletterAdmin } from '../components/admin/NewsletterAdmin'
 import { AnalyticsAdmin } from '../components/admin/AnalyticsAdmin'
 import { ProductsAdmin } from '../components/admin/ProductsAdmin'
 import { FilamentPairModal } from '../components/admin/FilamentPairModal'
+import { kg } from '../components/filaments/api'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 import { MfaGate } from '../components/admin/MfaGate'
 
@@ -368,7 +369,7 @@ export function AdminPage() {
                               fontSize: 8.5, lineHeight: '12px', padding: '0 4px', borderRadius: 6, whiteSpace: 'nowrap',
                               color: 'var(--ink-soft)', background: 'var(--paper)', border: '1px solid var(--rule)',
                             }}>
-                              {(() => { const g = filamentStock[`${mat}:${c.name}`]; return g >= 1000 ? `${(g / 1000).toFixed(1).replace(/\.0$/, '').replace('.', ',')} kg` : `${g} g` })()}
+                              {kg(filamentStock[`${mat}:${c.name}`])}
                             </button>
                           )}
                         </td>
