@@ -79,7 +79,10 @@ Sempre nesta ordem:
     `images_override` (fotos no bucket público `product-images`). A loja (`src/lib/liveProducts.ts`,
     `useShopProducts()`) aplica-as ao abrir e o checkout confere o preço por elas. O código continua a ser a base:
     mudar o preço em `shop.ts` não aparece no site enquanto houver `price_override` (o ↺ no admin volta ao do site).
-  - Produtos com preço por opções/tamanhos (`priceFrom`, Funko) e variantes (Kit Nail, Natal, letreiros) só têm
+  - Beauty & Formação (`/beauty`, `src/lib/liveBeauty.ts`): os 4 produtos com preço fixo têm preço, descrição e fotos
+    editáveis (`universo_id = 'beauty'`, que NÃO é secção da loja); Kit Nail por kit/tamanho, broca extra e
+    personalização só o preço (a página do Kit Nail lê-os por `useNailKitPrices()`).
+  - Produtos com preço por opções/tamanhos (`priceFrom`, Funko) e variantes (Natal, letreiros) só têm
     descrição/fotos ou peso editáveis; o preço deles muda-se no código.
   - **+ Novo produto** cria uma linha `source = 'admin'` (só no banco) numa secção (`universo_id`). Aparece primeiro
     nessa secção da loja, sem opções de cor. "Visível na loja" desligado tira-a do site e do checkout.

@@ -14,7 +14,7 @@ type Product = ProductRow
 const effectivePrice = (p: Product) => (p.edit_price && p.price_override != null ? Number(p.price_override) : p.price)
 const coverOf = (p: Product) => p.images_override?.[0] ?? p.img
 const isEdited = (p: Product) => p.source === 'site' && (p.price_override != null || p.description_override != null || p.images_override != null)
-const canOpen = (p: Product) => p.source === 'admin' || !!p.universo_id
+const canOpen = (p: Product) => p.source === 'admin' || !!p.universo_id || p.edit_price
 
 export function ProductsAdmin() {
   const mobile = useIsMobile()

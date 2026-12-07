@@ -13,6 +13,7 @@ import { FavoritesDrawer } from '../components/ui/FavoritesDrawer'
 import { useCart } from '../context/CartContext'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { BUSINESS_SOLUTIONS } from '../data/empresas'
+import { useBusinessSolutions, useNailKitPrices } from '../lib/liveBeauty'
 
 const BEAUTY_IDS = new Set(['kit-nail-instrutor', 'kit-3d-standard', 'kit-pedi-instrutor', 'kit-podologia', 'organizador-atendimento-f1'])
 const COLLECTIONS = {
@@ -33,7 +34,11 @@ export function BeautyPage() {
 }
 
 function BusinessCollectionPage({ area }: { area: keyof typeof COLLECTIONS }) {
-  const collection = COLLECTIONS[area]
+  // Preço, descrição e fotos com as alterações da aba Produtos do admin.
+  const live = useBusinessSolutions()
+  const nailKit = useNailKitPrices()
+  const base = COLLECTIONS[area]
+  const collection = { ...base, products: base.products.map(p => live.find(x => x.id === p.id) ?? p) }
   const isBeauty = area === 'beauty'
   const mobile = useIsMobile()
   const [selectedSolution, setSelectedSolution] = useState<(typeof BUSINESS_SOLUTIONS)[number] | null>(null)
@@ -41,7 +46,9 @@ function BusinessCollectionPage({ area }: { area: keyof typeof COLLECTIONS }) {
   useEffect(() => {
     const solution = collection.products.find(item => `#${item.id}` === hash)
     setSelectedSolution(solution ?? null)
-  }, [collection, hash])
+  }, [area, hash]) // eslint-disable-line react-hooks/exhaustive-deps
+  // A janela aberta mostra sempre a versão mais recente (preço/fotos do admin chegam depois de abrir a página).
+  const openSolution = selectedSolution && (collection.products.find(p => p.id === selectedSolution.id) ?? selectedSolution)
   const { count } = useCart()
   const [authOpen, setAuthOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
@@ -79,7 +86,7 @@ function BusinessCollectionPage({ area }: { area: keyof typeof COLLECTIONS }) {
                 </span>
                 <span className="catalog-card-info">
                   <span className="serif" role="heading" aria-level={2} style={{ fontSize: 17, lineHeight: 1.2 }}>{t(solution.title)}</span>
-                  <span className="serif" style={{ fontSize: 17, flexShrink: 0, textAlign: 'right' }}>{solution.id === 'kit-nail-instrutor' ? <>Desde {formatPrice(59)}</> : solution.price === undefined ? t('Sob consulta') : solution.promotionalPrice === undefined ? formatPrice(solution.price) : <><s style={{ color: 'var(--ink-soft)', marginRight: 6 }}>{formatPrice(solution.price)}</s><strong>{formatPrice(solution.promotionalPrice)}</strong></>}</span>
+                  <span className="serif" style={{ fontSize: 17, flexShrink: 0, textAlign: 'right' }}>{solution.id === 'kit-nail-instrutor' ? <>Desde {formatPrice(nailKit.from)}</> : solution.price === undefined ? t('Sob consulta') : solution.promotionalPrice === undefined ? formatPrice(solution.price) : <><s style={{ color: 'var(--ink-soft)', marginRight: 6 }}>{formatPrice(solution.price)}</s><strong>{formatPrice(solution.promotionalPrice)}</strong></>}</span>
                 </span>
               </button>
             </article>
@@ -89,7 +96,7 @@ function BusinessCollectionPage({ area }: { area: keyof typeof COLLECTIONS }) {
         {!isBeauty && <ProjetoExclusivo />}
       </main>
       <Footer />
-      {t(selectedSolution && <BusinessProductModal key={selectedSolution.id} solution={selectedSolution} onClose={() => setSelectedSolution(null)} />)}
+      {t(openSolution && <BusinessProductModal key={openSolution.id} solution={openSolution} onClose={() => setSelectedSolution(null)} />)}
       {t(authOpen && <AuthModal onClose={() => setAuthOpen(false)} />)}
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
       <FavoritesDrawer open={favsOpen} onClose={() => setFavsOpen(false)} />

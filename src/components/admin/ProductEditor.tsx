@@ -74,13 +74,15 @@ export function ProductEditor({ product, onClose, onSaved }: {
   const fileInput = useRef<HTMLInputElement>(null)
 
   const canEditPrice = !isSite || product.edit_price
+  // Variantes (Kit Nail por tamanho, brocas extra…) não têm página própria: só o preço.
+  const contentEditable = !isSite || !!product.universo_id
   const parsedPrice = parsePrice(price)
   const weightNum = Math.round(Number(weight.replace(/\D/g, '')))
   const problems = [
     !isSite && !name.trim() && 'Falta o nome.',
     !isSite && !universo && 'Escolha a secção da loja.',
     canEditPrice && parsedPrice == null && 'Preço inválido.',
-    images.length === 0 && 'Ponha pelo menos uma foto.',
+    contentEditable && images.length === 0 && 'Ponha pelo menos uma foto.',
     !isSite && !(weightNum > 0 && weightNum <= 50000) && 'Peso inválido.',
   ].filter(Boolean) as string[]
 
@@ -212,6 +214,7 @@ export function ProductEditor({ product, onClose, onSaved }: {
         )}
       </div>
 
+      {contentEditable && <>
       <div style={{ marginTop: 14 }}>
         <Field label="Descrição">
           <textarea style={{ ...inputStyle, minHeight: 110, resize: 'vertical', lineHeight: 1.6 }} value={description} maxLength={2000} onChange={e => setDescription(e.target.value)} placeholder="Texto que aparece ao abrir o produto na loja." />
@@ -248,6 +251,7 @@ export function ProductEditor({ product, onClose, onSaved }: {
         <input ref={fileInput} type="file" accept="image/*" multiple hidden onChange={e => upload(e.target.files)} />
         {isSite && resetLink(!sameList(images, siteImages), () => setImages(siteImages), 'voltar às fotos do site')}
       </div>
+      </>}
 
       {!isSite && !isNew && (
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 18, fontSize: 13, color: 'var(--ink-soft)', cursor: 'pointer' }}>

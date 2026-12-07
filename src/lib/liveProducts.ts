@@ -62,6 +62,7 @@ export function applyLiveRows(base: ShopProduct[], rows: LiveRow[]): ShopProduct
 
 let rows = readCache()
 let snapshot = applyLiveRows(ALL_SHOP_PRODUCTS, rows)
+let rowsById = new Map(rows.map(r => [r.id, r]))
 let requested = false
 const listeners = new Set<() => void>()
 
@@ -73,6 +74,7 @@ async function load() {
   rows = data as LiveRow[]
   try { localStorage.setItem(CACHE_KEY, JSON.stringify(rows)) } catch { /* sem storage */ }
   snapshot = applyLiveRows(ALL_SHOP_PRODUCTS, rows)
+  rowsById = new Map(rows.map(r => [r.id, r]))
   listeners.forEach(l => l())
 }
 
@@ -85,6 +87,11 @@ function subscribe(listener: () => void) {
 /** Lista completa da loja (código + alterações do admin). */
 export function useShopProducts(): ShopProduct[] {
   return useSyncExternalStore(subscribe, () => snapshot, () => snapshot)
+}
+
+/** Alterações do admin por id (para páginas fora da loja, como a Beauty). */
+export function useLiveRows(): Map<string, LiveRow> {
+  return useSyncExternalStore(subscribe, () => rowsById, () => rowsById)
 }
 
 /** Para o admin: depois de guardar, a loja aberta noutro separador vê na próxima visita; aqui atualiza já. */

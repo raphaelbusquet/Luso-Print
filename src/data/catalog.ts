@@ -68,17 +68,22 @@ export function siteProducts(): SiteProduct[] {
   for (const s of BUSINESS_SOLUTIONS) {
     if (!(BEAUTY_CART_IDS as readonly string[]).includes(s.id) || !('price' in s) || typeof s.price !== 'number') continue
     const price = 'promotionalPrice' in s && typeof s.promotionalPrice === 'number' ? s.promotionalPrice : s.price
-    add({ id: s.id, name: s.title, price, img: s.image, category: 'Beauty & Formação', weightG: weightFor(s.id, DEFAULT_WEIGHT_G) })
+    const img = s.image
+    add({
+      id: s.id, name: s.title, price, img, category: 'Beauty & Formação', weightG: weightFor(s.id, DEFAULT_WEIGHT_G),
+      // 'beauty' não é secção da loja: só marca que tem página própria (descrição e fotos editáveis no admin).
+      universoId: 'beauty', description: s.description, images: 'images' in s && s.images ? [...s.images] : [img], editPrice: true,
+    })
   }
   for (const [kit, sizes] of Object.entries(NAIL_KIT_PRICES) as [NailKitId, Partial<Record<NailKitSize, number | null>>][]) {
     for (const [size, price] of Object.entries(sizes)) {
       if (typeof price !== 'number') continue
       const id = nailKitProductId(kit, Number(size) as NailKitSize)
-      add({ id, name: `Kit Nail Instrutor — ${NAIL_KIT_NAMES[kit]} ${size} cm`, price, img: NAIL_KIT_IMG, category: 'Beauty & Formação', weightG: weightFor(id, 600) })
+      add({ id, name: `Kit Nail Instrutor — ${NAIL_KIT_NAMES[kit]} ${size} cm`, price, img: NAIL_KIT_IMG, category: 'Beauty & Formação', weightG: weightFor(id, 600), editPrice: true })
     }
   }
-  add({ id: NAIL_KIT_EXTRA_BIT_ID, name: 'Kit Nail — broca extra', price: NAIL_KIT_EXTRA_BIT_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_EXTRA_BIT_ID, 20) })
-  add({ id: NAIL_KIT_PERSONALIZATION_ID, name: 'Kit Nail — personalização (nome ou logótipo)', price: NAIL_KIT_PERSONALIZATION_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_PERSONALIZATION_ID, 1) })
+  add({ id: NAIL_KIT_EXTRA_BIT_ID, name: 'Kit Nail — broca extra', price: NAIL_KIT_EXTRA_BIT_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_EXTRA_BIT_ID, 20), editPrice: true })
+  add({ id: NAIL_KIT_PERSONALIZATION_ID, name: 'Kit Nail — personalização (nome ou logótipo)', price: NAIL_KIT_PERSONALIZATION_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_PERSONALIZATION_ID, 1), editPrice: true })
   // Natal
   for (const n of ALL_NATAL_ITEMS) add({ id: n.id, name: n.name, price: n.price, img: n.img, category: 'Natal', weightG: weightFor(n.id, n.weightG) })
   // Lista antiga da página inicial (ids que ainda podem estar em cestos guardados)
