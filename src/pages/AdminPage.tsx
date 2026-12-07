@@ -336,7 +336,7 @@ export function AdminPage() {
                       const avail = getAvailable(mat, c.name)
                       const isDirty = pendingKey(mat, c.name) in pending
                       return (
-                        <td key={c.name} style={{ padding: '7px 6px', textAlign: 'center', borderBottom: '1px solid var(--rule)' }}>
+                        <td key={c.name} style={{ padding: '7px 6px', textAlign: 'center', borderBottom: '1px solid var(--rule)', position: 'relative' }}>
                           <button
                             onClick={() => toggle(mat, c.name)}
                             title={avail ? 'Em stock — clique para marcar fora de stock' : 'Fora de stock — clique para repor'}
@@ -357,8 +357,13 @@ export function AdminPage() {
                             }
                           </button>
                           {`${mat}:${c.name}` in filamentStock && (
-                            <div title="Restante nas bobinas registadas na app Filamentos" style={{ fontSize: 9, color: 'var(--ink-mute)', marginTop: 3, whiteSpace: 'nowrap' }}>
-                              {(() => { const g = filamentStock[`${mat}:${c.name}`]; return g >= 1000 ? `${(g / 1000).toFixed(1).replace('.', ',')} kg` : `${g} g` })()}
+                            // Selo por cima da borda de baixo do quadrado: não muda a altura da linha nem desloca o botão.
+                            <div title="Restante nas bobinas registadas na app Filamentos" style={{
+                              position: 'absolute', left: '50%', bottom: 1, transform: 'translateX(-50%)', pointerEvents: 'none',
+                              fontSize: 8.5, lineHeight: '12px', padding: '0 4px', borderRadius: 6, whiteSpace: 'nowrap',
+                              color: 'var(--ink-soft)', background: 'var(--paper)', border: '1px solid var(--rule)',
+                            }}>
+                              {(() => { const g = filamentStock[`${mat}:${c.name}`]; return g >= 1000 ? `${(g / 1000).toFixed(1).replace(/\.0$/, '').replace('.', ',')} kg` : `${g} g` })()}
                             </div>
                           )}
                         </td>
