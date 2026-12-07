@@ -3,14 +3,14 @@ import type { CSSProperties, ReactNode } from 'react'
 // Estilos da app de filamentos: pensada para o polegar no iPhone (alvos grandes, texto ≥ 15 px).
 
 export const bigButton = (primary: boolean): CSSProperties => ({
-  width: '100%', padding: '17px 18px', borderRadius: 14, fontSize: 17, fontFamily: 'inherit',
+  width: '100%', padding: '17px 18px', borderRadius: 14, fontSize: 17, fontFamily: 'inherit', fontVariantNumeric: 'lining-nums',
   border: primary ? 'none' : '1px solid var(--rule)', background: primary ? 'var(--ink)' : 'var(--paper)',
   color: primary ? '#fff' : 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
   cursor: 'pointer',
 })
 
 export const chip = (on: boolean): CSSProperties => ({
-  padding: '11px 15px', borderRadius: 999, fontSize: 15, fontFamily: 'inherit', cursor: 'pointer',
+  padding: '11px 15px', borderRadius: 999, fontSize: 15, fontFamily: 'inherit', fontVariantNumeric: 'lining-nums', cursor: 'pointer',
   border: `1px solid ${on ? 'var(--ink)' : 'var(--rule)'}`, background: on ? 'var(--ink)' : 'var(--paper)',
   color: on ? '#fff' : 'var(--ink)',
 })

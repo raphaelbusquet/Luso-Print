@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
 import { spoolUrl, spoolSwatch, kg, type Spool, type ColorDef } from './api'
-import { buildLabelsPdf } from './labelsPdf'
+import { buildLabelsPdf, PER_PAGE } from './labelsPdf'
 
 // Telemóvel/tablet: a app do ecrã principal não imprime a página, por isso imprime-se um PDF pela partilha.
 const printsAsPdf = () => window.matchMedia('(pointer: coarse)').matches
@@ -9,7 +9,7 @@ const printsAsPdf = () => window.matchMedia('(pointer: coarse)').matches
 // Etiquetas para colar nas bobinas: QR (link da bobina) + código + material/cor. Cada etiqueta tem 6 × 3,5 cm.
 // No iPhone, "Imprimir" abre a partilha com o PDF (Imprimir → AirPrint, ou Guardar em Ficheiros);
 // no computador, a impressão normal da página.
-export function Labels({ spools, colors, onClose }: { spools: Spool[]; colors: ColorDef[]; onClose: () => void }) {
+export function Labels({ spools, colors, onPrinted, onClose }: { spools: Spool[]; colors: ColorDef[]; onPrinted?: (spools: Spool[]) => void; onClose: () => void }) {
   const [qrs, setQrs] = useState<Record<string, string>>({})
   const [pdf, setPdf] = useState<File | null>(null)
   const [error, setError] = useState('')
@@ -23,16 +23,16 @@ export function Labels({ spools, colors, onClose }: { spools: Spool[]; colors: C
   }, [spools, colors])
 
   const print = async () => {
-    if (!printsAsPdf()) { window.print(); return }
+    if (!printsAsPdf()) { window.print(); onPrinted?.(spools); return }
     if (!pdf) return
     setError('')
     if (navigator.canShare?.({ files: [pdf] })) {
-      try { await navigator.share({ files: [pdf], title: pdf.name }) }
+      try { await navigator.share({ files: [pdf], title: pdf.name }); onPrinted?.(spools) }
       catch (e) { if (!(e instanceof DOMException && e.name === 'AbortError')) setError(`Não foi possível abrir a partilha: ${e instanceof Error ? e.message : String(e)}`) }
       return
     }
     const url = URL.createObjectURL(pdf)
-    const a = document.createElement('a'); a.href = url; a.download = pdf.name; a.click()
+    const a = document.createElement('a'); a.href = url; a.download = pdf.name; a.click(); onPrinted?.(spools)
     setTimeout(() => URL.revokeObjectURL(url), 60_000)
   }
 
@@ -57,7 +57,7 @@ export function Labels({ spools, colors, onClose }: { spools: Spool[]; colors: C
       `}</style>
       <div className="no-print" style={{ position: 'sticky', top: 0, background: 'var(--linen)', padding: 'calc(14px + env(safe-area-inset-top)) 18px 14px', borderBottom: '1px solid var(--rule)', display: 'flex', alignItems: 'center', gap: 10, zIndex: 1 }}>
         <div style={{ flex: 1 }}>
-          <div className="serif" style={{ fontSize: 24 }}>{spools.length === 1 ? 'Etiqueta' : `${spools.length} etiquetas`}</div>
+          <div className="serif" style={{ fontSize: 24 }}>{spools.length === 1 ? 'Etiqueta' : `${spools.length} etiquetas`}{spools.length > PER_PAGE ? ` · ${Math.ceil(spools.length / PER_PAGE)} folhas` : ''}</div>
           <div style={{ fontSize: 12, color: 'var(--ink-mute)' }}>{printsAsPdf() ? 'Imprimir abre a partilha: escolha Imprimir.' : 'Imprima e cole uma em cada bobina.'}</div>
           {error && <div role="alert" style={{ fontSize: 12, color: 'var(--terracotta)', marginTop: 4 }}>{error}</div>}
         </div>
