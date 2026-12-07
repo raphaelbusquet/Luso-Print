@@ -22,7 +22,7 @@ export function SpoolView({ spool, colors, onChange, onLabel, onClose }: {
   const [addValue, setAddValue] = useState('1000')
   const [history, setHistory] = useState<Movement[]>([])
   const [editingColor, setEditingColor] = useState(false)
-  const [colorDraft, setColorDraft] = useState<ColorChoice>({ hex: null, label: '', family: '' })
+  const [colorDraft, setColorDraft] = useState<ColorChoice>({ hex: null, label: '' })
 
   useEffect(() => { loadMovements(spool.id).then(setHistory) }, [spool.id, spool.remaining_g])
 
@@ -54,9 +54,9 @@ export function SpoolView({ spool, colors, onChange, onLabel, onClose }: {
           <div style={{ fontSize: 18, color: 'var(--ink)' }}>{spool.material}</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4, fontSize: 15, color: 'var(--ink-soft)' }}>
             <span style={{ width: 14, height: 14, borderRadius: '50%', background: bg, border: '1px solid rgba(43,39,34,0.2)', flexShrink: 0 }} />
-            {spool.color_label || spool.color}{spool.color_label ? ` · ${spool.color}` : ''}
+            {spool.color_label || spool.color}
           </div>
-          <button onClick={() => { setEditingColor(v => !v); setColorDraft({ hex: spool.color_hex?.split(',') ?? null, label: spool.color_label ?? '', family: spool.color }) }}
+          <button onClick={() => { setEditingColor(v => !v); setColorDraft({ hex: spool.color_hex?.split(',') ?? null, label: spool.color_label ?? spool.color }) }}
             style={{ border: 'none', background: 'transparent', padding: 0, marginTop: 4, fontFamily: 'inherit', fontSize: 13, color: 'var(--ink-mute)', textDecoration: 'underline' }}>
             {editingColor ? 'Cancelar mudança de cor' : 'Mudar cor'}
           </button>
@@ -68,8 +68,8 @@ export function SpoolView({ spool, colors, onChange, onLabel, onClose }: {
 
       {editingColor && (
         <div style={{ marginTop: 18, background: 'var(--paper)', borderRadius: 14, padding: 14 }}>
-          <ColorPicker material={spool.material} families={colors} photo={spool.photo_url} value={colorDraft} onChange={setColorDraft} />
-          <button disabled={busy || !colorDraft.family} onClick={async () => {
+          <ColorPicker material={spool.material} value={colorDraft} onChange={setColorDraft} />
+          <button disabled={busy || !colorDraft.label.trim() || !colorDraft.hex} onClick={async () => {
             setBusy(true); setError('')
             try { onChange(await updateColor(spool.id, colorDraft)); setEditingColor(false); setFlash('Cor atualizada.'); setTimeout(() => setFlash(''), 2600) }
             catch (e) { setError(e instanceof Error ? e.message : String(e)) }

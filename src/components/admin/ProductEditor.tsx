@@ -5,6 +5,9 @@ import { WEIGHT_BY_UNIVERSO_G, DEFAULT_WEIGHT_G } from '../../data/weights'
 import { Modal, Field, inputStyle, selectStyle, labelStyle, primaryButton, ghostButton } from './ui'
 import { money } from './types'
 import { prepareImage } from '../../lib/prepareImage'
+import { useMaterials } from '../../context/MaterialsContext'
+import { ALL_SHOP_PRODUCTS, type ColorOption } from '../../data/shop'
+import { colorBg, isLight } from '../../lib/colorSwatch'
 
 // Editar um produto (preço, descrição, fotos) ou criar um produto novo numa secção da loja.
 // Produto do site: as alterações ficam por cima do código (price_override, description_override,
@@ -16,7 +19,21 @@ export type ProductRow = {
   source: 'site' | 'admin'; universo_id: string | null; description: string | null; images: string[] | null
   tag: string | null; edit_price: boolean; price_override: number | null
   description_override: string | null; images_override: string[] | null
+  color_options: ColorOption[] | null
 }
+
+type Pair = { material: string; color: string }
+const toPairs = (opts: ColorOption[] | null | undefined): Pair[] => (opts ?? []).flatMap(o => o.materials.map(material => ({ material, color: o.color })))
+// Junta por cor, pela ordem escolhida (a primeira é a que vem selecionada na loja).
+const toOptions = (pairs: Pair[]): ColorOption[] => {
+  const out: ColorOption[] = []
+  for (const p of pairs) {
+    const o = out.find(x => x.color === p.color)
+    if (o) { if (!o.materials.includes(p.material)) o.materials.push(p.material) } else out.push({ color: p.color, materials: [p.material] })
+  }
+  return out
+}
+const pairKey = (p: Pair) => `${p.material}:${p.color}`
 
 const TAGS = ['', 'NOVO', 'PERSONALIZÁVEL', 'EDIÇÃO LIMITADA']
 const BUCKET = 'product-images'
@@ -52,6 +69,12 @@ export function ProductEditor({ product, onClose, onSaved }: {
   const [tag, setTag] = useState(product?.tag ?? '')
   const [weight, setWeight] = useState(() => String(product?.weight_override_g ?? product?.weight_g ?? ''))
   const [active, setActive] = useState(product?.active ?? true)
+  const [pairs, setPairs] = useState<Pair[]>(() => toPairs(product?.color_options))
+  const [pickingColors, setPickingColors] = useState(false)
+  const { rows: materialColors, colors, materials } = useMaterials()
+  const codeColors = isSite ? ALL_SHOP_PRODUCTS.find(x => x.id === product.id)?.colorOptions ?? [] : []
+  const colorHex = (name: string) => colors.find(c => c.name === name)?.hex ?? '#CCCCCC'
+  const togglePair = (p: Pair) => setPairs(list => list.some(x => pairKey(x) === pairKey(p)) ? list.filter(x => pairKey(x) !== pairKey(p)) : [...list, p])
   const [uploading, setUploading] = useState(0)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -68,7 +91,7 @@ export function ProductEditor({ product, onClose, onSaved }: {
     !isSite && !universo && 'Escolha a secção da loja.',
     canEditPrice && parsedPrice == null && 'Preço inválido.',
     contentEditable && images.length === 0 && 'Ponha pelo menos uma foto.',
-    !isSite && !(weightNum > 0 && weightNum <= 50000) && 'Peso inválido.',
+    !(weightNum > 0 && weightNum <= 50000) && 'Peso inválido.',
   ].filter(Boolean) as string[]
 
   const upload = async (files: FileList | null) => {
@@ -113,6 +136,8 @@ export function ProductEditor({ product, onClose, onSaved }: {
         price_override: canEditPrice && parsedPrice !== product.price ? parsedPrice : null,
         description_override: desc && desc !== siteDesc ? desc : null,
         images_override: sameList(images, siteImages) ? null : images,
+        weight_override_g: weightNum === product.weight_g ? null : weightNum,
+        color_options: pairs.length ? toOptions(pairs) : null,
         updated_at: now,
       }).eq('id', product.id)
       err = res.error
@@ -121,6 +146,7 @@ export function ProductEditor({ product, onClose, onSaved }: {
       const row = {
         name: name.trim(), price: parsedPrice!, universo_id: universo, category: u?.nome ?? universo,
         description: description.trim() || null, images, img: images[0], tag: tag || null, weight_g: weightNum, active,
+        color_options: pairs.length ? toOptions(pairs) : null,
       }
       if (isNew) {
         const newId = `${slug(name)}-${Math.random().toString(36).slice(2, 6)}`
@@ -192,11 +218,15 @@ export function ProductEditor({ product, onClose, onSaved }: {
             </div>
           )}
         </Field>
-        {!isSite && (
-          <Field label="Peso com caixa (g)">
-            <input style={inputStyle} value={weight} inputMode="numeric" onChange={e => setWeight(e.target.value.replace(/\D/g, '').slice(0, 5))} />
-          </Field>
-        )}
+        <Field label="Peso com caixa (g)">
+          <input style={inputStyle} value={weight} inputMode="numeric" onChange={e => setWeight(e.target.value.replace(/\D/g, '').slice(0, 5))} />
+          {isSite && (
+            <div style={{ fontSize: 11, color: 'var(--ink-mute)', marginTop: 6 }}>
+              No site: {product.weight_g} g · usado nos portes CTT
+              {resetLink(weightNum !== product.weight_g, () => setWeight(String(product.weight_g)), 'voltar', true)}
+            </div>
+          )}
+        </Field>
       </div>
 
       {contentEditable && <>
@@ -237,6 +267,60 @@ export function ProductEditor({ product, onClose, onSaved }: {
         {isSite && resetLink(!sameList(images, siteImages), () => setImages(siteImages), 'voltar às fotos do site')}
       </div>
       </>}
+
+      {contentEditable && (
+        <div style={{ marginTop: 18 }}>
+          <span style={labelStyle}>Cores <span style={{ textTransform: 'none', letterSpacing: 0 }}>— as que o cliente pode escolher; a primeira vem selecionada</span></span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            {pairs.map(p => (
+              <span key={pairKey(p)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 6px 5px 6px', border: '1px solid var(--rule)', borderRadius: 999, fontSize: 12, background: 'var(--paper)' }}>
+                <span style={{ width: 18, height: 18, borderRadius: '50%', background: colorBg(colorHex(p.color)), border: isLight(colorHex(p.color)) ? '1px solid rgba(43,39,34,0.2)' : 'none' }} />
+                <span style={{ textTransform: 'capitalize' }}>{p.color}</span>
+                <span style={{ color: 'var(--ink-mute)', fontSize: 10 }}>{p.material}</span>
+                <button type="button" onClick={() => togglePair(p)} aria-label={`Tirar ${p.color} ${p.material}`} style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'var(--ink-mute)', fontSize: 13, padding: '0 4px' }}>✕</button>
+              </span>
+            ))}
+            <button type="button" onClick={() => setPickingColors(v => !v)} style={{ ...ghostButton, padding: '7px 14px', fontSize: 10 }}>
+              {pickingColors ? 'Fechar' : '+ Adicionar cor'}
+            </button>
+          </div>
+          {pairs.length === 0 && codeColors.length > 0 && (
+            <div style={{ fontSize: 11, color: 'var(--ink-mute)', marginTop: 8, lineHeight: 1.6 }}>
+              Sem cores escolhidas: a loja mostra as do código ({codeColors.map(c => c.color).join(', ')} · {[...new Set(codeColors.flatMap(c => c.materials))].join(', ')}).
+            </div>
+          )}
+          {pickingColors && (
+            <div style={{ marginTop: 10, border: '1px solid var(--rule)', borderRadius: 8, padding: 12, maxHeight: 280, overflowY: 'auto' }}>
+              {materials.map(mat => {
+                const list = materialColors.filter(r => r.material === mat).map(r => r.color)
+                if (!list.length) return null
+                return (
+                  <div key={mat} style={{ marginBottom: 10 }}>
+                    <div style={{ fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink-mute)', marginBottom: 6 }}>{mat}</div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                      {list.map(color => {
+                        const p = { material: mat, color }
+                        const on = pairs.some(x => pairKey(x) === pairKey(p))
+                        const avail = materialColors.find(r => r.material === mat && r.color === color)?.available !== false
+                        return (
+                          <button key={color} type="button" onClick={() => togglePair(p)} aria-pressed={on}
+                            title={avail ? 'Em stock' : 'Fora de stock'}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px 5px 6px', borderRadius: 999, cursor: 'pointer', fontFamily: 'inherit', fontSize: 12,
+                              border: on ? '1.5px solid var(--ink)' : '1px solid var(--rule)', background: on ? 'rgba(43,39,34,0.06)' : 'transparent', opacity: avail ? 1 : 0.55 }}>
+                            <span style={{ width: 16, height: 16, borderRadius: '50%', background: colorBg(colorHex(color)), border: isLight(colorHex(color)) ? '1px solid rgba(43,39,34,0.2)' : 'none' }} />
+                            <span style={{ textTransform: 'capitalize' }}>{color}</span>{on && ' ✓'}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )
+              })}
+              {!materialColors.length && <div style={{ fontSize: 12, color: 'var(--ink-mute)' }}>Ainda não há cores. Registe as bobinas na app Filamentos (ou em Materiais → + Nova cor).</div>}
+            </div>
+          )}
+        </div>
+      )}
 
       {!isSite && !isNew && (
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 18, fontSize: 13, color: 'var(--ink-soft)', cursor: 'pointer' }}>

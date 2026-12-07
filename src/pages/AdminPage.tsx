@@ -9,7 +9,7 @@ import { NewsletterAdmin } from '../components/admin/NewsletterAdmin'
 import { AnalyticsAdmin } from '../components/admin/AnalyticsAdmin'
 import { ProductsAdmin } from '../components/admin/ProductsAdmin'
 import { FilamentPairModal } from '../components/admin/FilamentPairModal'
-import { kg } from '../components/filaments/api'
+import { kg, colorBg } from '../components/filaments/api'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 import { MfaGate } from '../components/admin/MfaGate'
 
@@ -71,11 +71,21 @@ export function AdminPage() {
     setPending(prev => ({ ...prev, [key]: !current }))
   }
 
+  // Cores que existem num material: pares em material_colors (bobinas da app ou "+ Nova cor").
+  const pairsOf = (material: string) => {
+    const names = new Set(rows.filter(r => r.material === material).map(r => r.color))
+    for (const k of Object.keys(filamentStock)) if (k.startsWith(`${material}:`)) names.add(k.slice(material.length + 1))
+    const order = colors.map(c => c.name)
+    return [...names].sort((a, b) => (order.indexOf(a) + 1 || 999) - (order.indexOf(b) + 1 || 999) || a.localeCompare(b))
+  }
+  const colorHex = (name: string) => colors.find(c => c.name === name)?.hex ?? '#CCCCCC'
+
   const toggleRow = (material: string) => {
-    const allAvail = colors.every(c => getAvailable(material, c.name))
+    const list = pairsOf(material)
+    const allAvail = list.every(c => getAvailable(material, c))
     setPending(prev => {
       const next = { ...prev }
-      colors.forEach(c => { next[pendingKey(material, c.name)] = !allAvail })
+      list.forEach(c => { next[pendingKey(material, c)] = !allAvail })
       return next
     })
   }
@@ -239,7 +249,7 @@ export function AdminPage() {
               border: '1px solid var(--rule)', textAlign: 'center',
             }}>
               <div style={{ fontSize: 22, fontFamily: 'var(--serif)', color: 'rgb(50,140,70)' }}>
-                {materials.length * colors.length - unavailableCount}
+                {materials.reduce((n, m) => n + pairsOf(m).length, 0) - unavailableCount}
               </div>
               <div style={{ fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--ink-mute)', marginTop: 2 }}>
                 Em stock
@@ -283,128 +293,81 @@ export function AdminPage() {
         </div>
         </div>
         {showAddMaterial && <AddMaterialModal onClose={() => setShowAddMaterial(false)} onAdd={addMaterial} />}
-        {showAddColor && <AddColorModal onClose={() => setShowAddColor(false)} onAdd={addColor} />}
+        {showAddColor && <AddColorModal materials={materials} onClose={() => setShowAddColor(false)} onAdd={addColor} />}
         {filamentPair && <FilamentPairModal {...filamentPair} onClose={() => setFilamentPair(null)} onChanged={loadFilamentStock} />}
 
         {loading ? (
           <div style={{ color: 'var(--ink-mute)', fontSize: 13, padding: '40px 0' }}>A carregar…</div>
         ) : (
-          <div style={{ overflowX: 'auto', borderRadius: 10, boxShadow: '0 2px 12px rgba(43,39,34,0.07)' }}>
-            <table style={{ borderCollapse: 'collapse', background: 'var(--paper)', width: '100%' }}>
-              <thead>
-                <tr style={{ background: 'rgba(43,39,34,0.03)' }}>
-                  <th style={{
-                    padding: '14px 20px', textAlign: 'left',
-                    fontSize: 10, letterSpacing: '0.24em', textTransform: 'uppercase',
-                    color: 'var(--ink-mute)', borderBottom: '1px solid var(--rule)',
-                    whiteSpace: 'nowrap', minWidth: 120,
-                    position: 'sticky', left: 0, zIndex: 2,
-                    background: 'rgba(246,243,238,0.97)',
-                  }}>
-                    Material
-                  </th>
-                  {colors.map(c => (
-                    <th key={c.name} style={{
-                      padding: '10px 6px', textAlign: 'center', verticalAlign: 'middle',
-                      borderBottom: '1px solid var(--rule)', whiteSpace: 'nowrap',
-                    }}>
-                      <div style={{
-                        width: 22, height: 22, borderRadius: '50%', background: c.hex,
-                        border: isLight(c.hex) ? '1px solid rgba(43,39,34,0.15)' : 'none',
-                        boxShadow: '0 1px 4px rgba(43,39,34,0.14)',
-                        margin: '0 auto 5px',
-                      }} />
-                      <span style={{ fontSize: 9, letterSpacing: '0.08em', color: 'var(--ink-mute)', textTransform: 'capitalize', display: 'block' }}>
-                        {c.name}
-                      </span>
-                    </th>
-                  ))}
-                  <th style={{ padding: '10px 8px', borderBottom: '1px solid var(--rule)', whiteSpace: 'nowrap', textAlign: 'center' }}>
-                    <span style={{ fontSize: 9, letterSpacing: '0.08em', color: 'var(--ink-mute)', textTransform: 'uppercase' }}>Linha</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {materials.map((mat, idx) => (
-                  <tr key={mat} style={{ background: idx % 2 === 0 ? 'transparent' : 'rgba(43,39,34,0.018)' }}>
-                    <td style={{
-                      padding: '11px 20px', fontSize: 12, color: 'var(--ink)',
-                      borderBottom: '1px solid var(--rule)', fontWeight: 500,
-                      whiteSpace: 'nowrap', letterSpacing: '0.02em',
-                      position: 'sticky', left: 0, zIndex: 1,
-                      background: idx % 2 === 0 ? 'var(--paper)' : 'rgb(244,241,237)',
-                    }}>
-                      {mat}
-                    </td>
-                    {colors.map(c => {
-                      const avail = getAvailable(mat, c.name)
-                      const isDirty = pendingKey(mat, c.name) in pending
+          // Uma linha por material, só com as cores que existem nesse material (vindas das bobinas da app
+          // ou de "+ Nova cor"). Clicar no quadrado muda o "em stock"; os gramas abrem as bobinas.
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {materials.map(mat => {
+              const list = pairsOf(mat)
+              const allAvail = list.length > 0 && list.every(c => getAvailable(mat, c))
+              const anyDirty = list.some(c => pendingKey(mat, c) in pending)
+              return (
+                <div key={mat} style={{ background: 'var(--paper)', borderRadius: 10, boxShadow: '0 2px 12px rgba(43,39,34,0.07)', padding: '14px 18px', display: 'grid', gridTemplateColumns: '140px minmax(0,1fr) auto', gap: 16, alignItems: 'center' }}>
+                  <div style={{ fontSize: 12, fontWeight: 500, letterSpacing: '0.02em' }}>
+                    {mat}
+                    <div style={{ fontSize: 10, color: 'var(--ink-mute)', fontWeight: 400, marginTop: 3 }}>{list.length === 1 ? '1 cor' : `${list.length} cores`}</div>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                    {list.length === 0 && <span style={{ fontSize: 12, color: 'var(--ink-mute)' }}>Sem cores ainda — registe as bobinas na app Filamentos.</span>}
+                    {list.map(name => {
+                      const hex = colorHex(name)
+                      const avail = getAvailable(mat, name)
+                      const isDirty = pendingKey(mat, name) in pending
+                      const key = `${mat}:${name}`
                       return (
-                        <td key={c.name} style={{ padding: '7px 6px', textAlign: 'center', borderBottom: '1px solid var(--rule)', position: 'relative' }}>
-                          <button
-                            onClick={() => toggle(mat, c.name)}
-                            title={avail ? 'Em stock — clique para marcar fora de stock' : 'Fora de stock — clique para repor'}
-                            style={{
-                              width: 34, height: 34, borderRadius: 6,
-                              background: avail ? 'rgba(60,160,80,0.10)' : 'rgba(201,130,110,0.12)',
-                              border: isDirty
-                                ? '2px dashed var(--terracotta)'
-                                : avail ? '1.5px solid rgba(60,160,80,0.45)' : '1.5px solid rgba(201,130,110,0.5)',
-                              cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                              transition: 'all 160ms',
-                            }}
-                            aria-label={`${mat} ${c.name}: ${avail ? 'disponível' : 'indisponível'}`}
-                          >
-                            {avail
-                              ? <span style={{ fontSize: 14, color: 'rgb(50,140,70)', lineHeight: 1 }}>✓</span>
-                              : <span style={{ fontSize: 14, color: 'var(--terracotta)', lineHeight: 1 }}>✕</span>
-                            }
-                          </button>
-                          {`${mat}:${c.name}` in filamentStock && (
-                            // Selo por cima da borda de baixo do quadrado: não muda a altura da linha nem desloca o botão.
-                            // Clicar abre as bobinas desse material × cor para corrigir os gramas.
-                            <button type="button" onClick={() => setFilamentPair({ material: mat, color: c.name })}
-                              title="Ver e corrigir as bobinas (app Filamentos)" aria-label={`Bobinas de ${mat} ${c.name}`} style={{
-                              position: 'absolute', left: '50%', bottom: 1, transform: 'translateX(-50%)', cursor: 'pointer', fontFamily: 'inherit',
-                              fontSize: 8.5, lineHeight: '12px', padding: '0 4px', borderRadius: 6, whiteSpace: 'nowrap',
-                              color: 'var(--ink-soft)', background: 'var(--paper)', border: '1px solid var(--rule)',
-                            }}>
-                              {kg(filamentStock[`${mat}:${c.name}`])}
+                        <div key={name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, width: 78 }}>
+                          <div style={{ position: 'relative' }}>
+                            <button
+                              onClick={() => toggle(mat, name)}
+                              title={avail ? 'Em stock — clique para marcar fora de stock' : 'Fora de stock — clique para repor'}
+                              aria-label={`${mat} ${name}: ${avail ? 'disponível' : 'indisponível'}`}
+                              style={{
+                                width: 40, height: 40, borderRadius: 8, padding: 0, cursor: 'pointer', position: 'relative',
+                                background: colorBg(hex),
+                                border: isDirty ? '2px dashed var(--terracotta)' : isLight(hex) ? '1px solid rgba(43,39,34,0.18)' : '1px solid transparent',
+                                outline: avail ? '2px solid rgba(60,160,80,0.55)' : '2px solid rgba(201,130,110,0.7)', outlineOffset: 2,
+                                opacity: avail ? 1 : 0.45, transition: 'all 160ms',
+                              }}>
+                              <span style={{ position: 'absolute', right: -7, top: -7, width: 16, height: 16, borderRadius: '50%', fontSize: 9, lineHeight: '16px', color: '#fff', background: avail ? 'rgb(50,140,70)' : 'var(--terracotta)' }}>{avail ? '✓' : '✕'}</span>
                             </button>
-                          )}
-                        </td>
+                            {key in filamentStock && (
+                              // Selo por cima da borda de baixo do quadrado: abre as bobinas desse material × cor.
+                              <button type="button" onClick={() => setFilamentPair({ material: mat, color: name })}
+                                title="Ver e corrigir as bobinas (app Filamentos)" aria-label={`Bobinas de ${mat} ${name}`} style={{
+                                position: 'absolute', left: '50%', bottom: -6, transform: 'translateX(-50%)', cursor: 'pointer', fontFamily: 'inherit',
+                                fontSize: 8.5, lineHeight: '12px', padding: '0 4px', borderRadius: 6, whiteSpace: 'nowrap',
+                                color: 'var(--ink-soft)', background: 'var(--paper)', border: '1px solid var(--rule)',
+                              }}>
+                                {kg(filamentStock[key])}
+                              </button>
+                            )}
+                          </div>
+                          <span style={{ fontSize: 10, lineHeight: 1.25, color: 'var(--ink-soft)', textTransform: 'capitalize', textAlign: 'center', marginTop: 4, wordBreak: 'break-word' }}>{name}</span>
+                        </div>
                       )
                     })}
-                    <td style={{ padding: '7px 8px', textAlign: 'center', borderBottom: '1px solid var(--rule)' }}>
-                      {(() => {
-                        const allAvail = colors.every(c => getAvailable(mat, c.name))
-                        const anyDirty = colors.some(c => pendingKey(mat, c.name) in pending)
-                        return (
-                          <button
-                            onClick={() => toggleRow(mat)}
-                            title={allAvail ? 'Marcar toda a linha fora de stock' : 'Repor toda a linha'}
-                            style={{
-                              width: 34, height: 34, borderRadius: 6,
-                              background: allAvail ? 'rgba(60,160,80,0.10)' : 'rgba(201,130,110,0.12)',
-                              border: anyDirty
-                                ? '2px dashed var(--terracotta)'
-                                : allAvail ? '1.5px solid rgba(60,160,80,0.45)' : '1.5px solid rgba(201,130,110,0.5)',
-                              cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                              transition: 'all 160ms',
-                            }}
-                          >
-                            {allAvail
-                              ? <span style={{ fontSize: 11, color: 'rgb(50,140,70)', lineHeight: 1 }}>✓✓</span>
-                              : <span style={{ fontSize: 11, color: 'var(--terracotta)', lineHeight: 1 }}>✕✕</span>
-                            }
-                          </button>
-                        )
-                      })()}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                  </div>
+                  {list.length > 0 ? (
+                    <button
+                      onClick={() => toggleRow(mat)}
+                      title={allAvail ? 'Marcar todas as cores deste material fora de stock' : 'Repor todas as cores deste material'}
+                      style={{
+                        width: 34, height: 34, borderRadius: 6,
+                        background: allAvail ? 'rgba(60,160,80,0.10)' : 'rgba(201,130,110,0.12)',
+                        border: anyDirty ? '2px dashed var(--terracotta)' : allAvail ? '1.5px solid rgba(60,160,80,0.45)' : '1.5px solid rgba(201,130,110,0.5)',
+                        cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                      }}>
+                      <span style={{ fontSize: 11, color: allAvail ? 'rgb(50,140,70)' : 'var(--terracotta)', lineHeight: 1 }}>{allAvail ? '✓✓' : '✕✕'}</span>
+                    </button>
+                  ) : <span />}
+                </div>
+              )
+            })}
           </div>
         )}
 

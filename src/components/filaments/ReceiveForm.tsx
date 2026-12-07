@@ -1,17 +1,17 @@
 import { useRef, useState } from 'react'
-import { receive, uploadPhoto, type Spool, type ColorDef } from './api'
+import { receive, uploadPhoto, type Spool } from './api'
 import { ColorPicker, type ColorChoice } from './ColorPicker'
 import { Sheet, bigButton, chip, fieldLabel, textInput } from './ui'
 
 // "Chegou filamento": foto, material, cor, peso e quantas bobinas iguais. Cria uma etiqueta por bobina.
-export function ReceiveForm({ materials, colors, last, onDone, onClose }: {
-  materials: string[]; colors: ColorDef[]
+export function ReceiveForm({ materials, last, onDone, onClose }: {
+  materials: string[]
   last: { material?: string; brand?: string }
   onDone: (spools: Spool[]) => void; onClose: () => void
 }) {
   const [photo, setPhoto] = useState<{ file: File; preview: string } | null>(null)
   const [material, setMaterial] = useState(last.material ?? '')
-  const [color, setColor] = useState<ColorChoice>({ hex: null, label: '', family: '' })
+  const [color, setColor] = useState<ColorChoice>({ hex: null, label: '' })
   const [brand, setBrand] = useState(last.brand ?? 'Bambu Lab')
   const [grams, setGrams] = useState(1000)
   const [customGrams, setCustomGrams] = useState('')
@@ -22,14 +22,14 @@ export function ReceiveForm({ materials, colors, last, onDone, onClose }: {
   const fileInput = useRef<HTMLInputElement>(null)
 
   const weight = customGrams ? Number(customGrams) : grams
-  const ready = material && color.family && weight > 0 && weight <= 20000 && count >= 1
+  const ready = material && color.label.trim() && color.hex && weight > 0 && weight <= 20000 && count >= 1
 
   const save = async () => {
     if (!ready || saving) return
     setSaving(true); setError('')
     try {
       const photoUrl = photo ? await uploadPhoto(photo.file) : null
-      const spools = await receive({ material, color: color.family, colorHex: color.hex?.join(',') ?? null, grams: weight, count, brand, colorLabel: color.label, photoUrl, notes })
+      const spools = await receive({ material, color: color.label.trim(), colorHex: color.hex?.join(',') ?? null, grams: weight, count, brand, colorLabel: color.label, photoUrl, notes })
       onDone(spools)
     } catch (e) {
       setError(`Não foi possível guardar: ${e instanceof Error ? e.message : String(e)}`)
@@ -55,7 +55,7 @@ export function ReceiveForm({ materials, colors, last, onDone, onClose }: {
 
       <div style={fieldLabel}>Cor</div>
       {material
-        ? <ColorPicker key={material} material={material} families={colors} photo={photo?.preview ?? null} value={color} onChange={setColor} />
+        ? <ColorPicker key={material} material={material} value={color} onChange={setColor} />
         : <p style={{ fontSize: 14, color: 'var(--ink-mute)', margin: 0 }}>Escolha primeiro o material.</p>}
 
       <div style={fieldLabel}>Peso de filamento em cada bobina</div>
@@ -79,7 +79,7 @@ export function ReceiveForm({ materials, colors, last, onDone, onClose }: {
 
       {error && <p role="alert" style={{ color: 'var(--terracotta)', fontSize: 14 }}>{error}</p>}
       <button onClick={save} disabled={!ready || saving} style={{ ...bigButton(true), marginTop: 22, opacity: ready && !saving ? 1 : 0.45 }}>
-        {saving ? 'A guardar…' : !material ? 'Escolha o material' : !color.family ? 'Escolha a cor' : `Registar ${count === 1 ? 'bobina' : `${count} bobinas`}`}
+        {saving ? 'A guardar…' : !material ? 'Escolha o material' : !color.hex ? 'Escolha a cor' : !color.label.trim() ? 'Escreva o nome da cor' : `Registar ${count === 1 ? 'bobina' : `${count} bobinas`}`}
       </button>
     </Sheet>
   )

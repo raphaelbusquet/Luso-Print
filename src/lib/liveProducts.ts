@@ -1,9 +1,9 @@
 // Produtos da loja com as alterações feitas no admin (aba Produtos) por cima da lista do código:
-// preço, descrição e fotos corrigidos, e produtos novos criados no admin (só existem no banco).
+// preço, descrição, fotos e cores corrigidos, e produtos novos criados no admin (só existem no banco).
 // A loja abre logo com a lista do código (ou a última cópia guardada) e atualiza quando o banco responde.
 import { useSyncExternalStore } from 'react'
 import { supabase } from './supabase'
-import { ALL_SHOP_PRODUCTS, type ShopProduct } from '../data/shop'
+import { ALL_SHOP_PRODUCTS, type ShopProduct, type ColorOption } from '../data/shop'
 
 export type LiveRow = {
   id: string
@@ -18,11 +18,12 @@ export type LiveRow = {
   price_override: number | null
   description_override: string | null
   images_override: string[] | null
+  color_options: ColorOption[] | null // cores escolhidas no admin (null = as do código)
   created_at: string
 }
 
 const CACHE_KEY = 'lp_products_live'
-const COLUMNS = 'id,source,name,price,universo_id,description,images,tag,edit_price,price_override,description_override,images_override,created_at'
+const COLUMNS = 'id,source,name,price,universo_id,description,images,tag,edit_price,price_override,description_override,images_override,color_options,created_at'
 
 function readCache(): LiveRow[] {
   try { return JSON.parse(localStorage.getItem(CACHE_KEY) ?? '[]') as LiveRow[] } catch { return [] }
@@ -39,6 +40,7 @@ export function applyLiveRows(base: ShopProduct[], rows: LiveRow[]): ShopProduct
       price: r.edit_price && r.price_override != null ? Number(r.price_override) : p.price,
       description: r.description_override?.trim() ? r.description_override : p.description,
       ...(imgs ? { img: imgs[0], imgs } : {}),
+      ...(r.color_options?.length ? { colorOptions: r.color_options } : {}),
     }
   })
   const known = new Set(base.map(p => p.id))
@@ -56,6 +58,7 @@ export function applyLiveRows(base: ShopProduct[], rows: LiveRow[]): ShopProduct
       tag: r.tag ?? undefined,
       color: 'Natural',
       dominantColors: [],
+      colorOptions: r.color_options?.length ? r.color_options : undefined,
     }))
   return [...created, ...edited]
 }
@@ -69,7 +72,7 @@ const listeners = new Set<() => void>()
 async function load() {
   // Só interessam linhas com alguma coisa do admin; o resto já está no código.
   const { data, error } = await supabase.from('products').select(COLUMNS).eq('active', true)
-    .or('source.eq.admin,price_override.not.is.null,description_override.not.is.null,images_override.not.is.null')
+    .or('source.eq.admin,price_override.not.is.null,description_override.not.is.null,images_override.not.is.null,color_options.not.is.null')
   if (error || !data) return
   rows = data as LiveRow[]
   try { localStorage.setItem(CACHE_KEY, JSON.stringify(rows)) } catch { /* sem storage */ }

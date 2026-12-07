@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 import { rememberAuthReturn } from '../lib/authReturn'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 import { MfaGate } from '../components/admin/MfaGate'
-import { loadAll, kg, isLight, spoolSwatch, type Spool, type ColorDef } from '../components/filaments/api'
+import { loadAll, kg, isLight, colorBg, spoolSwatch, type Spool, type ColorDef } from '../components/filaments/api'
 import { Scanner } from '../components/filaments/Scanner'
 import { ReceiveForm } from '../components/filaments/ReceiveForm'
 import { SpoolView } from '../components/filaments/SpoolView'
@@ -152,7 +152,7 @@ function FilamentsApp() {
             <div style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--terracotta)', marginBottom: 8 }}>A acabar</div>
             {low.map(l => (
               <div key={l.material + l.color} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, padding: '4px 0' }}>
-                <Dot hex={hexOf(l.color)} /> {l.material} {l.color}
+                <Dot hex={hexOf(l.color)} /> {l.material} <span style={{ textTransform: 'capitalize' }}>{l.color}</span>
                 <span style={{ marginLeft: 'auto', color: l.total < minG ? 'var(--terracotta)' : 'var(--ink-soft)' }}>{kg(l.total)}{l.total < minG ? ' · fora do site' : ''}</span>
               </div>
             ))}
@@ -204,7 +204,7 @@ function FilamentsApp() {
 
       {view.kind === 'scan' && <Scanner onCode={openCode} onClose={() => setView({ kind: 'home' })} />}
       {view.kind === 'receive' && (
-        <ReceiveForm materials={materials} colors={colors} last={{ material: lastSpool?.material, brand: lastSpool?.brand }}
+        <ReceiveForm materials={materials} last={{ material: lastSpool?.material, brand: lastSpool?.brand }}
           onClose={() => setView({ kind: 'home' })}
           onDone={created => { reload(); setView({ kind: 'labels', spools: created }) }} />
       )}
@@ -228,7 +228,7 @@ function FilamentsApp() {
 }
 
 function Dot({ hex, size = 14 }: { hex: string; size?: number }) {
-  return <span aria-hidden style={{ width: size, height: size, borderRadius: '50%', background: hex, flexShrink: 0, border: isLight(hex) ? '1px solid rgba(43,39,34,0.2)' : 'none', display: 'inline-block' }} />
+  return <span aria-hidden style={{ width: size, height: size, borderRadius: '50%', background: colorBg(hex), flexShrink: 0, border: isLight(hex) ? '1px solid rgba(43,39,34,0.2)' : 'none', display: 'inline-block' }} />
 }
 
 function SpoolRow({ s, bg, onOpen }: { s: Spool; bg: string; onOpen: () => void }) {
@@ -239,7 +239,7 @@ function SpoolRow({ s, bg, onOpen }: { s: Spool; bg: string; onOpen: () => void 
         ? <img src={s.photo_url} alt="" style={{ width: 38, height: 38, borderRadius: 8, objectFit: 'cover' }} />
         : <span aria-hidden style={{ width: 38, height: 38, borderRadius: 8, background: bg, flexShrink: 0, border: '1px solid rgba(43,39,34,0.12)' }} />}
       <span style={{ fontWeight: 500 }}>{s.code}</span>
-      <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: 'var(--ink-mute)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.color_label || s.brand}</span>
+      <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: 'var(--ink-mute)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.brand}</span>
       <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
         <span>{kg(s.remaining_g)}</span>
         <span style={{ width: 54, height: 4, borderRadius: 9, background: 'rgba(43,39,34,0.1)', overflow: 'hidden' }}>

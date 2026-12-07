@@ -98,9 +98,15 @@ Sempre nesta ordem:
 
 ## Materiais e cores
 
-- A lista de materiais e cores do admin vem das tabelas `materials` e `colors` (botões "+ Novo material" / "+ Nova cor").
-- Os produtos continuam a dizer em `src/data/shop.ts` (`colorOptions`) que cores/materiais oferecem: para um produto
-  oferecer uma cor ou material novo, acrescentar lá o nome exatamente como foi criado no admin.
+- Desde 07/12 as cores são as reais das bobinas (ex.: `jade white`, nome em minúsculas, `hex` pode ter várias
+  cores separadas por vírgula). Entram sozinhas quando a app Filamentos regista ou muda a cor de uma bobina
+  (gatilho `filament_spools_ensure_color`); "+ Nova cor" no admin cria uma cor num material sem bobina.
+  Migration `20261207180000_cores_reais.sql` apagou as 12 cores genéricas e os pares antigos.
+- Aba Materiais: uma linha por material, só com as cores que existem nele (`material_colors`).
+- Cada produto escolhe as cores no admin (Produtos → Editar → Cores): `products.color_options`
+  (`[{ color, materials }]`, a primeira vem selecionada). Sem escolha (null), a loja usa `colorOptions` de
+  `src/data/shop.ts` (lista antiga com cores genéricas, a substituir produto a produto).
+- O peso com caixa também se muda no Editar (o mesmo `weight_override_g` da lista).
 
 ## Acesso ao admin (código de 6 dígitos)
 

@@ -19,6 +19,7 @@ import { useIsMobile } from '../../hooks/useIsMobile'
 import { VISUAL_COLORS } from '../../data/shop'
 import type { ShopProduct } from '../../data/shop'
 import { useMaterials } from '../../context/MaterialsContext'
+import { colorBg, isLight } from '../../lib/colorSwatch'
 import { supabase } from '../../lib/supabase'
 
 const COLOR_HEX: Record<string, string> = Object.fromEntries(VISUAL_COLORS.map(c => [c.name, c.hex]))
@@ -460,10 +461,10 @@ export function ProductModal({ product: p, onClose }: Props) {
                       title={t(avail ? c.color : `${c.color} — indisponível`)}
                       style={{
                         width: 28, height: 28, borderRadius: '50%',
-                        background: hex,
+                        background: colorBg(hex),
                         outline: isActive ? '2px solid var(--ink)' : '2px solid transparent',
                         outlineOffset: 2,
-                        border: c.color === 'branco' ? '1px solid rgba(43,39,34,0.18)' : 'none',
+                        border: isLight(hex) ? '1px solid rgba(43,39,34,0.18)' : 'none',
                         cursor: 'pointer',
                         padding: 0,
                         transition: 'outline 160ms, opacity 160ms',

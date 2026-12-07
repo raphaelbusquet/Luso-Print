@@ -1,6 +1,9 @@
 // Dados da app de filamentos (/filamentos): bobinas, movimentos e operações (funções no banco).
 import { supabase } from '../../lib/supabase'
 import { prepareImage } from '../../lib/prepareImage'
+import { colorBg, isLight } from '../../lib/colorSwatch'
+
+export { colorBg, isLight }
 
 export type Spool = {
   id: string
@@ -90,23 +93,20 @@ export async function move(spoolId: string, op: { use?: number; set?: number; ad
   return data as Spool
 }
 
-export async function updateColor(spoolId: string, c: { family: string; label: string; hex: string[] | null }): Promise<Spool> {
+export async function updateColor(spoolId: string, c: { label: string; hex: string[] | null }): Promise<Spool> {
+  // A cor nova entra sozinha na lista de cores do site (gatilho no banco).
+  const label = c.label.trim()
   const { data, error } = await supabase.from('filament_spools')
-    .update({ color: c.family, color_label: c.label.trim() || null, color_hex: c.hex?.join(',') ?? null, updated_at: new Date().toISOString() })
+    .update({ color: label, color_label: label, color_hex: c.hex?.join(',') ?? null, updated_at: new Date().toISOString() })
     .eq('id', spoolId).select('*').single()
   if (error) throw error
   return data as Spool
 }
 
-/** Fundo CSS da cor de uma bobina: a exata se houver, senão a da família. */
-export const spoolSwatch = (s: Pick<Spool, 'color' | 'color_hex'>, families: ColorDef[]) => {
-  const hex = s.color_hex?.split(',') ?? [families.find(c => c.name === s.color)?.hex ?? '#cccccc']
-  return hex.length > 1 ? `linear-gradient(135deg, ${hex.join(', ')})` : hex[0]
-}
+
+/** Fundo CSS da cor de uma bobina: a dela se houver, senão a da lista de cores. */
+export const spoolSwatch = (s: Pick<Spool, 'color' | 'color_hex'>, colors: ColorDef[]) =>
+  colorBg(s.color_hex ?? colors.find(c => c.name === s.color)?.hex ?? '#cccccc')
 
 // Gramas em texto, igual na app e no admin: 750 g, 1 kg, 1,75 kg, 1,234 kg (sem arredondar).
 export const kg = (g: number) => (g >= 1000 ? `${String(Math.round(g) / 1000).replace('.', ',')} kg` : `${Math.round(g)} g`)
-export const isLight = (hex: string) => {
-  const n = parseInt(hex.slice(1), 16)
-  return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 200
-}
