@@ -19,6 +19,7 @@ export type Spool = {
   notes: string | null
   received_at: string
   finished_at: string | null
+  label_printed_at?: string | null // etiqueta já foi para a impressão
 }
 
 export type Movement = {
@@ -103,6 +104,13 @@ export async function updateColor(spoolId: string, c: { label: string; hex: stri
   return data as Spool
 }
 
+
+/** Marca as etiquetas como impressas (para o ecrã Etiquetas trazer só as que faltam). */
+export async function markLabelsPrinted(ids: string[]): Promise<string> {
+  const at = new Date().toISOString()
+  const { error } = await supabase.from('filament_spools').update({ label_printed_at: at }).in('id', ids)
+  return error ? '' : at
+}
 
 /** Fundo CSS da cor de uma bobina: a dela se houver, senão a da lista de cores. */
 export const spoolSwatch = (s: Pick<Spool, 'color' | 'color_hex'>, colors: ColorDef[]) =>

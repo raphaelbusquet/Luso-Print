@@ -4,11 +4,12 @@ import { supabase } from '../lib/supabase'
 import { rememberAuthReturn } from '../lib/authReturn'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 import { MfaGate } from '../components/admin/MfaGate'
-import { loadAll, kg, isLight, colorBg, spoolSwatch, type Spool, type ColorDef } from '../components/filaments/api'
+import { loadAll, markLabelsPrinted, kg, isLight, colorBg, spoolSwatch, type Spool, type ColorDef } from '../components/filaments/api'
 import { Scanner } from '../components/filaments/Scanner'
 import { ReceiveForm } from '../components/filaments/ReceiveForm'
 import { SpoolView } from '../components/filaments/SpoolView'
 import { Labels } from '../components/filaments/Labels'
+import { LabelsList } from '../components/filaments/LabelsList'
 import { bigButton } from '../components/filaments/ui'
 
 // App de filamentos para o iPhone (lusoprint.com/filamentos → "Adicionar ao ecrã principal").
@@ -70,7 +71,7 @@ export function FilamentsPage() {
   return <MfaGate email={user?.email}><FilamentsApp /></MfaGate>
 }
 
-type View = { kind: 'home' } | { kind: 'scan' } | { kind: 'receive' } | { kind: 'labels'; spools: Spool[] }
+type View = { kind: 'home' } | { kind: 'scan' } | { kind: 'receive' } | { kind: 'labels'; spools: Spool[]; back?: 'list' } | { kind: 'labelsList' }
 
 function FilamentsApp() {
   const navigate = useNavigate()
@@ -120,6 +121,11 @@ function FilamentsApp() {
   const low = groups.flatMap(g => g.colors.filter(c => c.total < minG * 3).map(c => ({ material: g.material, ...c })))
   const totalG = active.reduce((n, s) => n + s.remaining_g, 0)
   const lastSpool = spools[0]
+  const unprinted = active.filter(s => !s.label_printed_at).length
+  const printed = async (list: Spool[]) => {
+    const at = await markLabelsPrinted(list.map(s => s.id))
+    if (at) setSpools(all => all.map(s => (list.some(x => x.id === s.id) ? { ...s, label_printed_at: at } : s)))
+  }
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--linen)', paddingBottom: 'calc(30px + env(safe-area-inset-bottom))', fontVariantNumeric: 'lining-nums' }}>
@@ -135,6 +141,9 @@ function FilamentsApp() {
           </button>
           <button onClick={() => setView({ kind: 'receive' })} style={{ ...bigButton(false), padding: '20px 18px' }}>
             <span style={{ fontSize: 20 }}>＋</span> Chegou filamento
+          </button>
+          <button onClick={() => setView({ kind: 'labelsList' })} style={{ ...bigButton(false), padding: '16px 18px' }}>
+            <span style={{ fontSize: 18 }}>▦</span> Etiquetas{unprinted > 0 ? ` · ${unprinted} por imprimir` : ''}
           </button>
         </div>
 
@@ -222,7 +231,8 @@ function FilamentsApp() {
           onLabel={() => setView({ kind: 'labels', spools: [current] })}
           onClose={() => navigate('/filamentos')} />
       )}
-      {view.kind === 'labels' && <Labels spools={view.spools} colors={colors} onClose={() => setView({ kind: 'home' })} />}
+      {view.kind === 'labelsList' && <LabelsList spools={spools} colors={colors} onPrint={list => setView({ kind: 'labels', spools: list, back: 'list' })} onClose={() => setView({ kind: 'home' })} />}
+      {view.kind === 'labels' && <Labels spools={view.spools} colors={colors} onPrinted={printed} onClose={() => setView(view.back === 'list' ? { kind: 'labelsList' } : { kind: 'home' })} />}
     </div>
   )
 }

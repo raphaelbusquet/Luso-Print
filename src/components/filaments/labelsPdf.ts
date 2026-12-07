@@ -1,9 +1,10 @@
-// PDF das etiquetas (A4, 6 × 3,5 cm cada, 3 por linha). No iPhone, a app do ecrã principal não consegue
+// PDF das etiquetas (A4, 6 × 3,5 cm cada, 3 colunas × 6 linhas = 18 por folha). No iPhone, a app do ecrã principal não consegue
 // imprimir a página (window.print não faz nada fora do Safari): partilha-se o PDF e escolhe-se Imprimir.
 import QRCode from 'qrcode'
 import { spoolUrl, kg, type Spool, type ColorDef } from './api'
 
-const W = 60, H = 35, GAP = 4, MARGIN = 8
+const W = 60, H = 35, COLS = 3, ROWS = 6, MARGIN = 10
+export const PER_PAGE = COLS * ROWS
 
 const rgbOf = (hex: string) => {
   const n = parseInt(hex.replace(/^.*?#/, '').slice(0, 6), 16)
@@ -14,8 +15,9 @@ export async function buildLabelsPdf(spools: Spool[], colors: ColorDef[]): Promi
   const { jsPDF } = await import('jspdf')
   const doc = new jsPDF({ unit: 'mm', format: 'a4' })
   const pageW = doc.internal.pageSize.getWidth(), pageH = doc.internal.pageSize.getHeight()
-  const cols = Math.floor((pageW - 2 * MARGIN + GAP) / (W + GAP))
-  const rows = Math.floor((pageH - 2 * MARGIN + GAP) / (H + GAP))
+  // Espaço igual entre etiquetas, para recortar à mão com folga.
+  const gapX = (pageW - 2 * MARGIN - COLS * W) / (COLS - 1)
+  const gapY = (pageH - 2 * MARGIN - ROWS * H) / (ROWS - 1)
   const fit = (text: string, maxW: number) => {
     if (doc.getTextWidth(text) <= maxW) return text
     let t = text
@@ -25,9 +27,9 @@ export async function buildLabelsPdf(spools: Spool[], colors: ColorDef[]): Promi
 
   for (let i = 0; i < spools.length; i++) {
     const s = spools[i]
-    const slot = i % (cols * rows)
+    const slot = i % PER_PAGE
     if (i > 0 && slot === 0) doc.addPage()
-    const x = MARGIN + (slot % cols) * (W + GAP), y = MARGIN + Math.floor(slot / cols) * (H + GAP)
+    const x = MARGIN + (slot % COLS) * (W + gapX), y = MARGIN + Math.floor(slot / COLS) * (H + gapY)
 
     doc.setDrawColor(153); doc.setLineWidth(0.3); doc.setLineDashPattern([1, 1], 0)
     doc.roundedRect(x, y, W, H, 2, 2, 'S')

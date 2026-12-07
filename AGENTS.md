@@ -126,5 +126,8 @@ Sempre nesta ordem:
 - Um gatilho atualiza `material_colors.available` de cada material × cor que tenha bobinas registadas
   (total restante ≥ mínimo). Pares sem bobinas continuam manuais na aba Materiais. Quando um par volta a ficar
   disponível, o webhook `swift-action` (notify-stock) avisa quem pediu aviso de stock.
+- Etiquetas: no telemóvel saem num PDF (18 por A4, 3 × 6, QR em vetor, `labelsPdf.ts`) aberto na partilha, porque
+  a app do ecrã principal não imprime a página. O ecrã Etiquetas imprime várias de uma vez; `label_printed_at`
+  marca as já impressas (migration `20261207200000_filament_label_printed.sql`).
 - O QR leva `https://www.lusoprint.com/filamentos/F0001`: a câmara do iPhone também abre a bobina direto.
 - `vercel.json` permite a câmara só no próprio site (`camera=(self)`).
