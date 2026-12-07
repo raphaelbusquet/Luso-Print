@@ -4,6 +4,7 @@ import { UNIVERSOS } from '../../data'
 import { WEIGHT_BY_UNIVERSO_G, DEFAULT_WEIGHT_G } from '../../data/weights'
 import { Modal, Field, inputStyle, selectStyle, labelStyle, primaryButton, ghostButton } from './ui'
 import { money } from './types'
+import { prepareImage } from '../../lib/prepareImage'
 
 // Editar um produto (preço, descrição, fotos) ou criar um produto novo numa secção da loja.
 // Produto do site: as alterações ficam por cima do código (price_override, description_override,
@@ -29,22 +30,6 @@ const priceText = (n: number) => String(n).replace('.', ',')
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'produto'
 const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i])
-
-// Fotos do telemóvel podem ter 10 MB: acima de 2,5 MB (ou formatos que o banco não aceita) reduz para 2000 px em JPEG.
-async function prepareImage(file: File): Promise<Blob> {
-  const okType = ['image/png', 'image/jpeg', 'image/webp'].includes(file.type)
-  if (okType && file.size <= 2.5 * 1024 * 1024) return file
-  const bitmap = await createImageBitmap(file)
-  const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height))
-  const canvas = document.createElement('canvas')
-  canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale)
-  const ctx = canvas.getContext('2d')!
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height)
-  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-  const blob = await new Promise<Blob | null>(r => canvas.toBlob(r, 'image/jpeg', 0.86))
-  if (!blob) throw new Error('não foi possível converter a imagem')
-  return blob
-}
 
 export function ProductEditor({ product, onClose, onSaved }: {
   product: ProductRow | null // null = produto novo

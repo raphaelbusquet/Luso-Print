@@ -35,6 +35,14 @@ export function AdminPage() {
   const [showAddColor, setShowAddColor] = useState(false)
   const [pending, setPending] = useState<Record<string, boolean>>({})
   const [saving, setSaving] = useState(false)
+  // Gramas por material × cor vindos da app Filamentos (/filamentos); esses pares atualizam o stock sozinhos.
+  const [filamentStock, setFilamentStock] = useState<Record<string, number>>({})
+  useEffect(() => {
+    if (tab !== 'materials') return
+    supabase.from('filament_stock').select('material,color,remaining_g').then(({ data }) => {
+      setFilamentStock(Object.fromEntries((data ?? []).map(r => [`${r.material}:${r.color}`, Number(r.remaining_g ?? 0)])))
+    })
+  }, [tab])
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
@@ -215,8 +223,9 @@ export function AdminPage() {
             <div className="serif" style={{ fontSize: 30, fontWeight: 400, marginBottom: 6 }}>
               Gestão de materiais
             </div>
-            <div style={{ fontSize: 12, color: 'var(--ink-mute)' }}>
-              {user?.email}
+            <div style={{ fontSize: 12, color: 'var(--ink-mute)', lineHeight: 1.6 }}>
+              {user?.email}<br />
+              Os pares com gramas por baixo seguem as bobinas da app <a href="/filamentos" style={{ color: 'inherit' }}>Filamentos</a> e mudam sozinhos.
             </div>
           </div>
 
@@ -347,6 +356,11 @@ export function AdminPage() {
                               : <span style={{ fontSize: 14, color: 'var(--terracotta)', lineHeight: 1 }}>✕</span>
                             }
                           </button>
+                          {`${mat}:${c.name}` in filamentStock && (
+                            <div title="Restante nas bobinas registadas na app Filamentos" style={{ fontSize: 9, color: 'var(--ink-mute)', marginTop: 3, whiteSpace: 'nowrap' }}>
+                              {(() => { const g = filamentStock[`${mat}:${c.name}`]; return g >= 1000 ? `${(g / 1000).toFixed(1).replace('.', ',')} kg` : `${g} g` })()}
+                            </div>
+                          )}
                         </td>
                       )
                     })}

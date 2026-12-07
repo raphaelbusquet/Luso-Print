@@ -108,3 +108,17 @@ Sempre nesta ordem:
 - O banco só deixa ver/alterar dados de admin com o código verificado (`is_admin()` exige `aal2`).
 - Perdeu o telemóvel: apagar o fator da pessoa e ela ativa de novo na próxima entrada:
   `delete from auth.mfa_factors where user_id = (select id from auth.users where email = '<email>');`
+
+## Filamentos (app no iPhone)
+
+- `lusoprint.com/filamentos` (`src/pages/FilamentsPage.tsx`, `src/components/filaments/`), só para admins (com o código de 6 dígitos).
+  No iPhone: Safari → Partilhar → Adicionar ao ecrã principal (manifesto `public/filamentos.webmanifest`).
+- Banco: `filament_spools` (uma linha por bobina, código `F0001`… na etiqueta QR), `filament_movements` (histórico),
+  `filament_settings.min_available_g` (mínimo para contar como em stock, 100 g), vista `filament_stock`, fotos no bucket
+  `filament-photos`. Operações só pelas funções `filament_receive` (chegada de N bobinas) e `filament_move`
+  (usar gramas / corrigir / acabou). Migration `20261207120000_filaments.sql`.
+- Um gatilho atualiza `material_colors.available` de cada material × cor que tenha bobinas registadas
+  (total restante ≥ mínimo). Pares sem bobinas continuam manuais na aba Materiais. Quando um par volta a ficar
+  disponível, o webhook `swift-action` (notify-stock) avisa quem pediu aviso de stock.
+- O QR leva `https://www.lusoprint.com/filamentos/F0001`: a câmara do iPhone também abre a bobina direto.
+- `vercel.json` permite a câmara só no próprio site (`camera=(self)`).

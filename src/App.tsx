@@ -1,6 +1,6 @@
 import { translate as t } from './i18n/translate'
-import { useState } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { useState, lazy, Suspense } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { ScrollToTop } from './components/ScrollToTop'
 import { CartProvider, useCart } from './context/CartContext'
 import { FavoritesProvider } from './context/FavoritesContext'
@@ -59,7 +59,11 @@ function HomePage() {
   )
 }
 
+// App de filamentos (iPhone): carregada à parte, com o leitor de QR, para não pesar no site.
+const FilamentsPage = lazy(() => import('./pages/FilamentsPage').then(m => ({ default: m.FilamentsPage })))
+
 function AppInner() {
+  const { pathname } = useLocation()
   return (
     <>
     <ScrollToTop />
@@ -78,8 +82,10 @@ function AppInner() {
       <Route path="/beauty" element={<BeautyPage />} />
       <Route path="/empresas" element={<EmpresasPage />} />
       <Route path="/admin" element={<AdminPage />} />
+      <Route path="/filamentos" element={<Suspense fallback={null}><FilamentsPage /></Suspense>} />
+      <Route path="/filamentos/:code" element={<Suspense fallback={null}><FilamentsPage /></Suspense>} />
     </Routes>
-    <CookieBanner />
+    {!pathname.startsWith('/filamentos') && <CookieBanner />}
 </>
   )
 }
