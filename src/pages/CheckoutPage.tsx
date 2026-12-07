@@ -1,3 +1,4 @@
+import { isKeychainPackVariant } from '../data/empresas'
 import { translate as t } from '../i18n/translate'
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -202,7 +203,9 @@ export function CheckoutPage() {
   if (!config.enabled) {
     return shell(
       <p style={{ color: 'var(--ink-soft)', fontSize: 16, lineHeight: 1.7 }}>
-        {t('O pagamento online ainda não está disponível. Pode encomendar pelo WhatsApp a partir do cesto.')}
+        {t(items.some(item => isKeychainPackVariant(item.productId))
+          ? 'O pagamento online está temporariamente indisponível.'
+          : 'O pagamento online ainda não está disponível. Pode encomendar pelo WhatsApp a partir do cesto.')}
       </p>,
     )
   }

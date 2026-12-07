@@ -1,5 +1,8 @@
+import { BIBLICAL_PIECES } from '../../data/biblical-collection'
 import { Link } from 'react-router-dom'
 import { translate as t } from '../../i18n/translate'
+
+const heroPiece = BIBLICAL_PIECES[0]
 
 export function SeasonalHero() {
   return (
@@ -11,7 +14,7 @@ export function SeasonalHero() {
             <p>{t('Peças de Natal para decorar a casa e oferecer.')}</p>
             <Link to="/loja/natal" className="btn btn-solid">{t('Ver coleção de Natal')}</Link>
           </div>
-          <img src="/assets/products/natal/placa-feliz-natal-2.png" alt={t('Placa decorativa Feliz Natal')} fetchPriority="high" />
+          <img src={heroPiece.image} alt={t(heroPiece.alt)} fetchPriority="high" />
         </div>
       </section>
       <section className="shell home-nail-feature">

@@ -1,3 +1,6 @@
+import { RETIRED_NATAL_PRODUCT_IDS } from '../data/natal'
+import { KEYCHAIN_PACKS, KEYCHAIN_PACK_PRODUCT_IDS, keychainPackVariant } from '../data/empresas'
+import { F1_PRODUCT_ID, f1Quantity, f1UnitPrice } from '../../supabase/functions/_shared/f1-pricing.ts'
 import { translate as t } from '../i18n/translate'
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 import { supabase } from '../lib/supabase'
@@ -6,6 +9,7 @@ export type CartItem = {
   id: string
   name: string
   price: number
+  regularPrice?: number
   qty: number
   productId?: string
   img?: string
@@ -33,18 +37,27 @@ type CartCtx = {
   markCouponUsed: () => Promise<void>
 }
 
+const KEYCHAIN_STANDARD_VARIANT_PRICES = new Map(
+  KEYCHAIN_PACK_PRODUCT_IDS.flatMap(productId => KEYCHAIN_PACKS.flatMap(pack => [false, true].map(withPackaging => {
+    const { id, price } = keychainPackVariant(productId, pack, false, withPackaging)
+    return [id, price] as const
+  }))),
+)
+
 const CartContext = createContext<CartCtx | null>(null)
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(() => {
+  const [storedItems, setItems] = useState<CartItem[]>(() => {
     try {
       const stored: CartItem[] = JSON.parse(localStorage.getItem('lp_cart') ?? '[]')
       return stored
-        .filter(item => !item.img?.startsWith('/assets/products/mundial/'))
+        .filter(item => !item.img?.startsWith('/assets/products/mundial/') && !RETIRED_NATAL_PRODUCT_IDS.has(item.productId ?? ''))
+        .map(item => {
+          const price = item.productId ? KEYCHAIN_STANDARD_VARIANT_PRICES.get(item.productId) : undefined
+          return price === undefined ? item : { ...item, price }
+        })
         .map(item => item.productId === 'natal-bola-vazada-pack-10' ? { ...item, price: 10 } : item)
-        .map(item => item.productId === 'natal-arvore-vela-15' ? { ...item, price: 6.49 } : item)
         .map(item => item.productId === 'natal-placa-feliz-natal' ? { ...item, price: 8.49 } : item)
-        .map(item => item.productId === 'natal-porta-retrato-arvore-15' ? { ...item, price: 8 } : item.productId === 'natal-porta-retrato-arvore-9' ? { ...item, price: 6 } : item)
     }
     catch { return [] }
   })
@@ -56,8 +69,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   )
 
   useEffect(() => {
-    localStorage.setItem('lp_cart', JSON.stringify(items))
-  }, [items])
+    localStorage.setItem('lp_cart', JSON.stringify(storedItems))
+  }, [storedItems])
 
   useEffect(() => {
     if (couponCode) localStorage.setItem('lp_coupon', couponCode)
@@ -108,6 +121,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     removeCoupon()
   }
 
+  const organizerQuantity = f1Quantity(storedItems)
+  const items = storedItems.map(item => item.productId === F1_PRODUCT_ID
+    ? { ...item, regularPrice: item.price, price: f1UnitPrice(item.price, organizerQuantity) }
+    : item)
   const total = items.reduce((s, i) => s + i.price * i.qty, 0)
   const finalTotal = discount > 0 ? Math.round(total * (1 - discount) * 100) / 100 : total
   const count = items.reduce((s, i) => s + i.qty, 0)

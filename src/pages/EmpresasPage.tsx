@@ -13,7 +13,7 @@ import { CatalogFavoriteButton } from '../components/ui/CatalogFavoriteButton'
 import { FavoritesDrawer } from '../components/ui/FavoritesDrawer'
 import { useCart } from '../context/CartContext'
 import { useIsMobile } from '../hooks/useIsMobile'
-import { BUSINESS_SOLUTIONS } from '../data/empresas'
+import { BUSINESS_SOLUTIONS, KEYCHAIN_PACKS, BUTTERFLY_KEYCHAIN_PRICES, EXCLUSIVE_KEYCHAIN_PRICES, isKeychainPackProduct, keychainPackVariant } from '../data/empresas'
 
 const BEAUTY_IDS = new Set(['kit-nail-instrutor', 'kit-3d-standard', 'kit-concova-convexa', 'kit-pedi-instrutor', 'kit-podologia', 'organizador-atendimento-f1'])
 const BEAUTY_FILTERS = [
@@ -108,11 +108,11 @@ function BusinessCollectionPage({ area }: { area: keyof typeof COLLECTIONS }) {
                   {isBeauty && solution.tag && (
                     <span className={`beauty-badge ${solution.tag === 'PERSONALIZÁVEL' ? 'beauty-badge-personal' : ''}`}>{t(solution.tag)}</span>
                   )}
-                  <span className="catalog-details">{t((isBeauty || 'price' in solution) ? 'Ver detalhes' : 'Pedir orçamento')}</span>
+                  <span className="catalog-details">{t((isBeauty || isKeychainPackProduct(solution.id) || solution.id === 'brindes' || solution.id === 'chaveiro-automotivo' || 'price' in solution) ? 'Ver detalhes' : 'Pedir orçamento')}</span>
                 </span>
                 <span className="catalog-card-info">
                   <span className="serif" role="heading" aria-level={2} style={{ fontSize: 17, lineHeight: 1.2 }}>{t(solution.title)}</span>
-                  <span className="serif" style={{ fontSize: 17, flexShrink: 0, textAlign: 'right' }}>{solution.id === 'kit-nail-instrutor' ? <>Desde {formatPrice(59)}</> : solution.price === undefined ? t('Sob consulta') : solution.promotionalPrice === undefined ? formatPrice(solution.price) : <><s style={{ color: 'var(--ink-soft)', marginRight: 6 }}>{formatPrice(solution.price)}</s><strong>{formatPrice(solution.promotionalPrice)}</strong></>}</span>
+                  <span className="serif" style={{ fontSize: 17, flexShrink: 0, textAlign: 'right' }}>{solution.id === 'chaveiro-automotivo' ? <>{t('Desde')} {formatPrice(EXCLUSIVE_KEYCHAIN_PRICES.standard)} {t('/ unidade')}</> : solution.id === 'brindes' ? <>{t('Desde')} {formatPrice(BUTTERFLY_KEYCHAIN_PRICES.standard)}</> : isKeychainPackProduct(solution.id) ? <>{t('Desde')} {formatPrice(keychainPackVariant(solution.id, KEYCHAIN_PACKS[0], false, false).price)}</> : solution.id === 'kit-nail-instrutor' ? <>Desde {formatPrice(59)}</> : solution.price === undefined ? t('Sob consulta') : solution.promotionalPrice === undefined ? formatPrice(solution.price) : <><s style={{ color: 'var(--ink-soft)', marginRight: 6 }}>{formatPrice(solution.price)}</s><strong>{formatPrice(solution.promotionalPrice)}</strong></>}</span>
                 </span>
               </button>
               {isBeauty && <CatalogFavoriteButton id={solution.id} />}

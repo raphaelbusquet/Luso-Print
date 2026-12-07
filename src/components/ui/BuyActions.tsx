@@ -6,19 +6,20 @@ const WHATSAPP = '351928419522'
 const EMAIL = 'lusoprint3d@gmail.com'
 
 // Compra pelo cesto (principal) + pedir informações por WhatsApp ou e-mail (segunda opção).
-export function BuyActions({ ready, notReadyHint, total, onAdd, onContinue, infoMessage, infoSubject }: {
+export function BuyActions({ ready, notReadyHint, total, onAdd, onContinue, infoMessage, infoSubject, showContact = true }: {
   ready: boolean
   notReadyHint?: string
   total: number
   onAdd: () => void
   onContinue?: () => void
-  infoMessage: string
-  infoSubject: string
+  infoMessage?: string
+  infoSubject?: string
+  showContact?: boolean
 }) {
   const [added, setAdded] = useState(false)
   const money = `€${total.toFixed(2).replace('.', ',')}`
-  const whatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(infoMessage)}`
-  const email = `mailto:${EMAIL}?subject=${encodeURIComponent(infoSubject)}&body=${encodeURIComponent(infoMessage)}`
+  const whatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(infoMessage ?? '')}`
+  const email = `mailto:${EMAIL}?subject=${encodeURIComponent(infoSubject ?? '')}&body=${encodeURIComponent(infoMessage ?? '')}`
 
   return (
     <div style={{ marginTop: 8 }}>
@@ -46,12 +47,12 @@ export function BuyActions({ ready, notReadyHint, total, onAdd, onContinue, info
           </button>
         </>
       )}
-      <p style={{ fontSize: 12, color: 'var(--ink-mute)', marginTop: 18, lineHeight: 1.6 }}>
+      {showContact && <p style={{ fontSize: 12, color: 'var(--ink-mute)', marginTop: 18, lineHeight: 1.6 }}>
         {t('Prefere falar connosco antes de encomendar?')}{' '}
         <a href={whatsapp} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--terracotta)' }}>{t('Pedir informações por WhatsApp')}</a>
         {' · '}
         <a href={email} style={{ color: 'var(--terracotta)' }}>{t('por e-mail')}</a>
-      </p>
+      </p>}
     </div>
   )
 }

@@ -18,6 +18,7 @@ import { Contacto } from './components/sections/Contacto'
 import { AuthModal } from './components/ui/AuthModal'
 import { CartDrawer } from './components/ui/CartDrawer'
 import { FavoritesDrawer } from './components/ui/FavoritesDrawer'
+import { BiblicalCollectionPage } from './pages/BiblicalCollectionPage'
 import { ShopPage } from './pages/ShopPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { DiarioPage } from './pages/DiarioPage'
@@ -75,6 +76,7 @@ function AppInner() {
       <Route path="/checkout" element={<CheckoutPage />} />
       <Route path="/encomenda/:token" element={<OrderPage />} />
       <Route path="/natal" element={<Navigate to="/loja/natal" replace />} />
+      <Route path="/colecao-biblica" element={<BiblicalCollectionPage />} />
       <Route path="/beauty" element={<BeautyPage />} />
       <Route path="/empresas" element={<EmpresasPage />} />
       <Route path="/admin" element={<AdminPage />} />

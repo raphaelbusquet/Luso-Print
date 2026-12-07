@@ -1,3 +1,5 @@
+import { F1_PRODUCT_ID, f1Quantity, f1UnitPrice } from './f1-pricing.ts'
+
 // Cálculo do total da encomenda. Usado pela edge function `checkout` (fonte da verdade)
 // e pelo site. Espelha a conta do cesto (CartContext): preço × % da promoção, depois cupão.
 
@@ -144,6 +146,7 @@ export function quoteOrder(opts: {
   const today = lisbonDate(now)
   const promoActive = !!catalog && today >= catalog.promo.from && today <= catalog.promo.to
 
+  const organizerQuantity = f1Quantity(lines)
   let review = !catalog
   const priced: PricedLine[] = lines.map(l => {
     const known = l.productId && catalog ? catalog.prices[l.productId] : undefined
@@ -152,7 +155,8 @@ export function quoteOrder(opts: {
     const verified = known !== undefined && Math.abs(known - l.price) < 0.005
     if (!verified) review = true
     const pct = promoActive ? (catalog!.promo.pct[l.productId ?? ''] ?? catalog!.promo.defaultPct) : 100
-    const unitPrice = promoActive ? Math.round(regular * pct) / 100 : regular
+    const volumePrice = l.productId === F1_PRODUCT_ID ? f1UnitPrice(regular, organizerQuantity) : regular
+    const unitPrice = promoActive ? Math.round(volumePrice * pct) / 100 : volumePrice
     return { ...l, price: regular, unitPrice, lineTotal: round2(unitPrice * l.qty), verified }
   })
 

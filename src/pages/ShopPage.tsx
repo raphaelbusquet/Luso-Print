@@ -6,6 +6,7 @@ import { ALL_SHOP_PRODUCTS, VISUAL_COLORS } from '../data/shop'
 import { CatalogFavoriteButton } from '../components/ui/CatalogFavoriteButton'
 import { useCart } from '../context/CartContext'
 import { Announce } from '../components/layout/Announce'
+import { BiblicalProductGrid } from '../components/sections/BiblicalProductGrid'
 import { Nav } from '../components/layout/Nav'
 import { AuthModal } from '../components/ui/AuthModal'
 import { CartDrawer } from '../components/ui/CartDrawer'
@@ -131,6 +132,7 @@ export function ShopPage() {
   })
 
   const activeFilters = selUniversos.length + selColors.length + (selTag ? 1 : 0)
+  const isChristmas = universoId === 'natal'
   const pageTitle = 'Loja'
 
   return (
@@ -168,6 +170,17 @@ export function ShopPage() {
             {t(filtered.length)}{t(" peças")}</div>
         </div>
       </div>
+
+      {isChristmas && (
+        <div className="shell-wide christmas-collections">
+          <div className="christmas-collection-heading">
+            <h2 className="serif">{t('Coleção Bíblica — A Vida de Jesus')}</h2>
+            <Link to="/colecao-biblica" className="btn-ghost">{t('Explorar a Coleção Bíblica')}</Link>
+          </div>
+          <BiblicalProductGrid />
+          <h2 className="serif christmas-products-title">{t('Coleção de Natal')}</h2>
+        </div>
+      )}
 
       {/* Mobile filter toggle */}
       {t(isMobile && (

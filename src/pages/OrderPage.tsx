@@ -1,3 +1,4 @@
+import { BUSINESS_SOLUTIONS, businessContact, isKeychainPackProduct } from '../data/empresas'
 import { translate as t } from '../i18n/translate'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
@@ -10,6 +11,8 @@ import { FavoritesDrawer } from '../components/ui/FavoritesDrawer'
 import { useCart } from '../context/CartContext'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { getOrderStatus, payOrderOnline, claimPayment, euro, type PublicOrder } from '../lib/checkout'
+
+const KEYCHAIN_PACK_IMAGES = BUSINESS_SOLUTIONS.filter(product => isKeychainPackProduct(product.id)).map(product => product.image)
 
 const STATUS_LABEL: Record<string, string> = {
   received: 'Pedido recebido',
@@ -123,6 +126,10 @@ export function OrderPage() {
   const paid = order.payment_status === 'paid'
   const manual = order.payment_method === 'mbway' || order.payment_method === 'transfer'
   const claimed = !!order.payment_claimed_at
+  const needsLogo = (paid || order.payment_status === 'pending')
+    && order.items.some(item => KEYCHAIN_PACK_IMAGES.some(image => item.img?.endsWith(image)))
+  const logoUrl = new URL(businessContact(''))
+  logoUrl.searchParams.set('text', `${t('Olá! Vou enviar o logótipo da encomenda')} #${order.order_number}.`)
 
   return page(
     <div>
@@ -143,6 +150,16 @@ export function OrderPage() {
                 ? t('Obrigado! Recebemos o seu aviso de pagamento. Assim que o confirmarmos, avisamos por e-mail e a encomenda segue para produção.')
                 : t('Falta só o pagamento. Enviámos também estes dados para o seu e-mail.')}
       </p>
+
+      {needsLogo && (
+        <div style={card}>
+          <div style={kicker}>{t('Logótipo da encomenda')}</div>
+          <p style={{ color: 'var(--ink-soft)', marginTop: 0 }}>{t('Ao abrir o WhatsApp, anexe o ficheiro do seu logótipo à conversa.')}</p>
+          <a href={logoUrl.toString()} className="btn-ghost" target="_blank" rel="noopener noreferrer">
+            {t('Enviar logótipo pelo WhatsApp')}
+          </a>
+        </div>
+      )}
 
       {!paid && ins && 'phone' in ins && (
         <div style={card}>

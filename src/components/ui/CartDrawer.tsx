@@ -1,3 +1,4 @@
+import { isKeychainPackVariant } from '../../data/empresas'
 import { translate as t, translateOrderNote } from '../../i18n/translate'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -15,6 +16,7 @@ export function CartDrawer({ open, onClose }: Props) {
   const [couponState, setCouponState] = useState<'idle' | 'loading' | 'valid' | 'invalid' | 'used' | 'error'>('idle')
   const [selectedProduct, setSelectedProduct] = useState<ShopProduct | null>(null)
   const checkout = useCheckoutConfig()
+  const requiresOnlineCheckout = items.some(item => isKeychainPackVariant(item.productId))
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -352,15 +354,17 @@ export function CartDrawer({ open, onClose }: Props) {
                   style={{ width: '100%', justifyContent: 'center', borderRadius: 999, padding: '14px 20px' }}
                 >{t("Finalizar encomenda ")}<span className="arr">{t("→")}</span>
                 </button>
-                <button
+                {!requiresOnlineCheckout && <button
                   onClick={handleOrder}
                   style={{
                     marginTop: 10, width: '100%', background: 'none', border: '1px solid var(--rule)', borderRadius: 999,
                     cursor: 'pointer', fontSize: 11, color: 'var(--ink-soft)', padding: '11px 16px',
                     letterSpacing: '0.14em', textTransform: 'uppercase', fontFamily: 'inherit',
                   }}
-                >{t("Prefiro encomendar pelo WhatsApp")}</button>
+                >{t("Prefiro encomendar pelo WhatsApp")}</button>}
               </>
+            ) : requiresOnlineCheckout ? (
+              <p role="status">{t(checkout ? 'O pagamento online está temporariamente indisponível.' : 'A carregar…')}</p>
             ) : (
               <button
                 onClick={handleOrder}

@@ -4091,11 +4091,11 @@
     "Kit di podologia — Patologie fungine",
     "Podiatry Kit — Fungal Nail Conditions"
   ],
-  "Kit didático com seis modelos 3D de dedos do pé. Cada peça representa uma alteração diferente da unha associada a doenças fúngicas, para comparação visual em aulas e demonstrações de podologia.": [
-    "Kit didáctico con seis modelos 3D de dedos del pie. Cada pieza representa una alteración distinta de la uña asociada a enfermedades fúngicas para su comparación visual en clases y demostraciones de podología.",
-    "Kit pédagogique de six modèles 3D d’orteils. Chaque pièce représente une modification différente de l’ongle associée à une affection fongique, à comparer en cours et en démonstration de podologie.",
-    "Kit didattico con sei modelli 3D di dita del piede. Ogni pezzo rappresenta una diversa alterazione dell’unghia associata a patologie fungine, per il confronto visivo durante lezioni e dimostrazioni di podologia.",
-    "Teaching kit with six 3D toe models. Each piece shows a different nail change associated with fungal conditions, for visual comparison in podiatry lessons and demonstrations."
+  "Kit didático com modelos 3D de dedos do pé que representam alterações das unhas associadas a doenças fúngicas, para aulas e demonstrações de podologia. Atualmente, estão disponíveis oito opções de modelos. Para um modelo totalmente personalizado, envie pelo WhatsApp uma fotografia do dedo real que pretende reproduzir em 3D.": [
+    "Kit didáctico con modelos 3D de dedos del pie que representan alteraciones de las uñas asociadas a enfermedades fúngicas, para clases y demostraciones de podología. Actualmente hay ocho opciones de modelos. Para un modelo totalmente personalizado, envíanos por WhatsApp una foto del dedo real que quieras reproducir en 3D.",
+    "Kit pédagogique de modèles 3D d’orteils illustrant les altérations des ongles associées aux affections fongiques, pour les cours et démonstrations de podologie. Huit modèles sont actuellement disponibles. Pour un modèle entièrement personnalisé, envoyez-nous par WhatsApp une photo de l’orteil que vous souhaitez reproduire en 3D.",
+    "Kit didattico con modelli 3D di dita del piede che mostrano alterazioni delle unghie associate a patologie fungine, per lezioni e dimostrazioni di podologia. Sono disponibili otto modelli. Per un modello completamente personalizzato, inviaci su WhatsApp una foto del dito che vuoi riprodurre in 3D.",
+    "Teaching kit with 3D toe models showing nail changes associated with fungal conditions, for podiatry lessons and demonstrations. Eight model options are currently available. For a fully custom model, send us a photo of the toe you would like us to reproduce in 3D via WhatsApp."
   ],
   "Produtos para nail designers": [
     "Productos para profesionales de uñas",
@@ -4378,6 +4378,450 @@
     "Nouveautés",
     "Novità",
     "New releases"
+  ],
+  "A partir de 11 unidades: 11,80 € por unidade.": [
+    "A partir de 11 unidades: 11,80 € por unidad.",
+    "À partir de 11 unités : 11,80 € par unité.",
+    "A partire da 11 unità: 11,80 € per unità.",
+    "From 11 units: €11.80 per unit."
+  ],
+  "Lotes de 50 ou 100 chaveiros personalizados com o logótipo da sua marca incluído.": [
+    "Lotes de 50 o 100 llaveros personalizados con el logotipo de tu marca incluido.",
+    "Lots de 50 ou 100 porte-clés personnalisés avec le logo de votre marque inclus.",
+    "Lotti di 50 o 100 portachiavi personalizzati con il logo del tuo marchio incluso.",
+    "Packs of 50 or 100 custom keychains with your brand logo included."
+  ],
+  "Com tag NFC": [
+    "Con etiqueta NFC",
+    "Avec tag NFC",
+    "Con tag NFC",
+    "With NFC tag"
+  ],
+  "Sem tag NFC": [
+    "Sin etiqueta NFC",
+    "Sans tag NFC",
+    "Senza tag NFC",
+    "Without NFC tag"
+  ],
+  "Embalagem individual": [
+    "Embalaje individual",
+    "Emballage individuel",
+    "Confezione individuale",
+    "Individual packaging"
+  ],
+  "Com embalagem individual": [
+    "Con embalaje individual",
+    "Avec emballage individuel",
+    "Con confezione individuale",
+    "With individual packaging"
+  ],
+  "Sem embalagem individual": [
+    "Sin embalaje individual",
+    "Sans emballage individuel",
+    "Senza confezione individuale",
+    "Without individual packaging"
+  ],
+  "Logótipo incluído.": [
+    "Logotipo incluido.",
+    "Logo inclus.",
+    "Logo incluso.",
+    "Logo included."
+  ],
+  "Cada chaveiro vai num saco transparente com a etiqueta no verso, pronto para entregar ao cliente.": [
+    "Cada llavero va en una bolsa transparente con la etiqueta en el reverso, listo para entregar al cliente.",
+    "Chaque porte-clés est présenté dans un sachet transparent avec l’étiquette au dos, prêt à remettre au client.",
+    "Ogni portachiavi è in un sacchetto trasparente con etichetta sul retro, pronto da consegnare al cliente.",
+    "Each keychain comes in a clear bag with a tag on the back, ready to hand to the customer."
+  ],
+  "Pedir pelo WhatsApp": [
+    "Pedir por WhatsApp",
+    "Commander sur WhatsApp",
+    "Ordinare su WhatsApp",
+    "Order via WhatsApp"
+  ],
+  "Vou enviar o ficheiro do meu logótipo nesta conversa.": [
+    "Enviaré el archivo de mi logotipo en este chat.",
+    "Je vais envoyer le fichier de mon logo dans cette conversation.",
+    "Invierò il file del mio logo in questa conversazione.",
+    "I will send my logo file in this chat."
+  ],
+  "Ao abrir o WhatsApp, anexe o ficheiro do seu logótipo à conversa.": [
+    "Al abrir WhatsApp, adjunta el archivo de tu logotipo al chat.",
+    "À l’ouverture de WhatsApp, joignez le fichier de votre logo à la conversation.",
+    "Quando si apre WhatsApp, allega il file del tuo logo alla conversazione.",
+    "When WhatsApp opens, attach your logo file to the chat."
+  ],
+  "Tag NFC": [
+    "Etiqueta NFC",
+    "Tag NFC",
+    "Tag NFC",
+    "NFC tag"
+  ],
+  "Chaveiro Borboleta — Suporte para Telemóvel": [
+    "Llavero Mariposa — Soporte para Móvil",
+    "Porte-clés Papillon — Support pour Téléphone",
+    "Portachiavi Farfalla — Supporto per Telefono",
+    "Butterfly Keychain — Phone Stand"
+  ],
+  "Chaveiro em forma de borboleta que serve de suporte para o telemóvel. O abridor integrado levanta a patilha das latas sem usar as unhas, ajudando a preservar a manicure. É prático para nail designers e para quem usa unhas de gel ou alongamentos. Inclui o logótipo da cliente e está disponível com ou sem tag NFC.": [
+    "Llavero con forma de mariposa que sirve de soporte para el móvil. El abrelatas integrado levanta la anilla sin usar las uñas y ayuda a proteger la manicura. Es práctico para profesionales de las uñas y para quienes llevan uñas de gel o extensiones. Incluye el logotipo del cliente y está disponible con o sin etiqueta NFC.",
+    "Porte-clés en forme de papillon qui sert de support pour téléphone. L’ouvre-canette intégré permet de soulever la languette sans utiliser les ongles et aide à préserver la manucure. Il est pratique pour les prothésistes ongulaires et les personnes portant des ongles en gel ou des extensions. Logo du client inclus, avec ou sans tag NFC au choix.",
+    "Portachiavi a forma di farfalla che funge da supporto per il telefono. L’aprilattine integrato solleva la linguetta senza usare le unghie e aiuta a proteggere la manicure. È pratico per le onicotecniche e per chi porta unghie in gel o ricostruite. Include il logo del cliente ed è disponibile con o senza tag NFC.",
+    "Butterfly-shaped keychain that doubles as a phone stand. The built-in can tab opener lifts the tab without using your nails, helping protect your manicure. It is handy for nail technicians and anyone with gel nails or extensions. Includes your logo and is available with or without an NFC tag."
+  ],
+  "Encomenda mínima de": [
+    "Pedido mínimo de",
+    "Commande minimale de",
+    "Ordine minimo di",
+    "Minimum order of"
+  ],
+  "A partir de 51 unidades: 1,95 € sem tag NFC ou 2,39 € com tag NFC, por unidade.": [
+    "A partir de 51 unidades: 1,95 € sin etiqueta NFC o 2,39 € con etiqueta NFC, por unidad.",
+    "À partir de 51 unités : 1,95 € sans tag NFC ou 2,39 € avec tag NFC, par unité.",
+    "A partire da 51 unità: 1,95 € senza tag NFC o 2,39 € con tag NFC, per unità.",
+    "From 51 units: €1.95 without an NFC tag or €2.39 with an NFC tag, per unit."
+  ],
+  "Chaveiro de Esmalte Multifuncional": [
+    "Llavero Multifunción de Esmalte de Uñas",
+    "Porte-clés Vernis Multifonction",
+    "Portachiavi Smalto Multifunzione",
+    "Multifunctional Nail Polish Keychain"
+  ],
+  "Chaveiro Boquinha": [
+    "Llavero Labios",
+    "Porte-clés Lèvres",
+    "Portachiavi Labbra",
+    "Lips Keychain"
+  ],
+  "Chaveiro em formato de lábios com o logótipo da sua marca incluído. Disponível em lotes de 50 ou 100 unidades, com ou sem tag NFC e com opção de embalagem individual.": [
+    "Llavero con forma de labios con el logotipo de tu marca incluido. Disponible en lotes de 50 o 100 unidades, con o sin etiqueta NFC y con opción de embalaje individual.",
+    "Porte-clés en forme de lèvres avec le logo de votre marque inclus. Disponible en lots de 50 ou 100 unités, avec ou sans tag NFC et avec emballage individuel en option.",
+    "Portachiavi a forma di labbra con il logo del tuo marchio incluso. Disponibile in lotti da 50 o 100 unità, con o senza tag NFC e con confezione individuale opzionale.",
+    "Lips-shaped keychain with your brand logo included. Available in packs of 50 or 100, with or without an NFC tag and with optional individual packaging."
+  ],
+  "Depois de finalizar a encomenda, pode enviar o logótipo pelo WhatsApp.": [
+    "Después de finalizar el pedido, puedes enviar el logotipo por WhatsApp.",
+    "Après avoir finalisé la commande, vous pouvez envoyer le logo par WhatsApp.",
+    "Dopo aver completato l’ordine, puoi inviare il logo tramite WhatsApp.",
+    "After placing your order, you can send your logo via WhatsApp."
+  ],
+  "Logótipo da encomenda": [
+    "Logotipo del pedido",
+    "Logo de la commande",
+    "Logo dell’ordine",
+    "Order logo"
+  ],
+  "Enviar logótipo pelo WhatsApp": [
+    "Enviar logotipo por WhatsApp",
+    "Envoyer le logo par WhatsApp",
+    "Inviare il logo tramite WhatsApp",
+    "Send logo via WhatsApp"
+  ],
+  "Olá! Vou enviar o logótipo da encomenda": [
+    "¡Hola! Voy a enviar el logotipo del pedido",
+    "Bonjour ! Je vais envoyer le logo de la commande",
+    "Salve! Sto per inviare il logo dell’ordine",
+    "Hello! I’ll send the logo for order"
+  ],
+  "O pagamento online está temporariamente indisponível.": [
+    "El pago en línea no está disponible temporalmente.",
+    "Le paiement en ligne est temporairement indisponible.",
+    "Il pagamento online è temporaneamente non disponibile.",
+    "Online payment is temporarily unavailable."
+  ],
+  "Etiqueta personalizada com nome": [
+    "Etiqueta personalizada con nombre",
+    "Étiquette personnalisée avec prénom",
+    "Etichetta personalizzata con nome",
+    "Custom name tag"
+  ],
+  "Uma etiqueta por chaveiro. Envie os nomes pelo WhatsApp.": [
+    "Una etiqueta por llavero. Envía los nombres por WhatsApp.",
+    "Une étiquette par porte-clés. Envoyez les prénoms par WhatsApp.",
+    "Un’etichetta per portachiavi. Invia i nomi tramite WhatsApp.",
+    "One tag per keychain. Send the names via WhatsApp."
+  ],
+  "Vou enviar também os nomes para as etiquetas.": [
+    "También enviaré los nombres para las etiquetas.",
+    "J’enverrai aussi les prénoms pour les étiquettes.",
+    "Invierò anche i nomi per le etichette.",
+    "I will also send the names for the tags."
+  ],
+  "Placa de Avaliação Google": [
+    "Placa de Reseñas de Google",
+    "Plaque d’Avis Google",
+    "Targa per Recensioni Google",
+    "Google Review Plaque"
+  ],
+  "Placa com tecnologia NFC para facilitar as avaliações da sua empresa no Google. Basta aproximar um telemóvel compatível da placa para abrir diretamente a página de avaliação.": [
+    "Placa con tecnología NFC para facilitar las reseñas de tu empresa en Google. Solo tienes que acercar un móvil compatible a la placa para abrir directamente la página de reseñas.",
+    "Plaque NFC pour faciliter les avis sur votre entreprise sur Google. Approchez un téléphone compatible de la plaque pour ouvrir directement la page d’avis.",
+    "Targa NFC per facilitare le recensioni della tua attività su Google. Avvicina un telefono compatibile alla targa per aprire direttamente la pagina delle recensioni.",
+    "An NFC plaque that makes it easier to review your business on Google. Hold a compatible phone near the plaque to open the review page directly."
+  ],
+  "Chaveiro Personalizado — Criação Exclusiva": [
+    "Llavero Personalizado — Creación Exclusiva",
+    "Porte-clés Personnalisé — Création Exclusive",
+    "Portachiavi Personalizzato — Creazione Esclusiva",
+    "Custom Keychain — Exclusive Design"
+  ],
+  "Chaveiro desenvolvido à medida para uma empresa do setor automóvel. O formato do carro foi inspirado no logótipo do cliente, que também está aplicado na peça. Inclui um abridor de latas integrado e uma tag NFC. Ao aproximar um telemóvel compatível, a tag abre a página de avaliações da empresa no Google, de onde também é possível consultar o perfil da loja.": [
+    "Llavero hecho a medida para una empresa del sector automovilístico. La forma del coche se inspira en el logotipo del cliente, que también figura en la pieza. Incluye un abrelatas y una etiqueta NFC. Al acercar un móvil compatible, la etiqueta abre la página de reseñas de Google, desde la que también se puede consultar el perfil del negocio.",
+    "Porte-clés réalisé sur mesure pour une entreprise du secteur automobile. La silhouette de la voiture reprend le logo du client, également apposé sur la pièce. Il comprend un ouvre-canette et une étiquette NFC. En approchant un téléphone compatible, l’étiquette ouvre la page d’avis Google, qui donne aussi accès à la fiche du commerce.",
+    "Portachiavi su misura per un’azienda del settore automobilistico. La forma dell’auto riprende il logo del cliente, riportato anche sul prodotto. Include un aprilattine e un tag NFC. Avvicinando un telefono compatibile, il tag apre la pagina delle recensioni Google, da cui si può consultare anche il profilo del negozio.",
+    "A custom keychain made for an automotive business. The car shape is inspired by the customer’s logo, which is also featured on the piece. It includes a can tab opener and an NFC tag. Hold a compatible phone near the tag to open the business’s Google review page, where you can also access its business profile."
+  ],
+  "Coleção Bíblica — A Vida de Jesus": [
+    "Colección Bíblica — La Vida de Jesús",
+    "Collection Biblique — La Vie de Jésus",
+    "Collezione Biblica — La Vita di Gesù",
+    "Biblical Collection — The Life of Jesus"
+  ],
+  "O Natal começa com o nascimento de Jesus": [
+    "La Navidad comienza con el nacimiento de Jesús",
+    "Noël commence avec la naissance de Jésus",
+    "Il Natale inizia con la nascita di Gesù",
+    "Christmas begins with the birth of Jesus"
+  ],
+  "Uma coleção de peças em 3D inspiradas no nascimento, nos milagres e em outras passagens da vida de Jesus.": [
+    "Una colección de piezas en 3D inspiradas en el nacimiento, los milagros y otros pasajes de la vida de Jesús.",
+    "Une collection de pièces en 3D inspirées de la naissance, des miracles et d’autres épisodes de la vie de Jésus.",
+    "Una collezione di opere in 3D ispirate alla nascita, ai miracoli e ad altri episodi della vita di Gesù.",
+    "A collection of 3D pieces inspired by the birth, miracles and other moments in the life of Jesus."
+  ],
+  "Explorar a Coleção Bíblica": [
+    "Explorar la Colección Bíblica",
+    "Découvrir la Collection Biblique",
+    "Esplora la Collezione Biblica",
+    "Explore the Biblical Collection"
+  ],
+  "← Coleção de Natal": [
+    "← Colección de Navidad",
+    "← Collection de Noël",
+    "← Collezione di Natale",
+    "← Christmas Collection"
+  ],
+  "A história começa com o nascimento de Jesus e continua com os seus milagres e outras passagens da Bíblia. Peças em 3D para contar estas histórias em família e partilhar a fé ao longo de todo o ano.": [
+    "La historia comienza con el nacimiento de Jesús y continúa con sus milagros y otros pasajes de la Biblia. Piezas en 3D para contar estas historias en familia y compartir la fe durante todo el año.",
+    "L’histoire commence avec la naissance de Jésus et se poursuit avec ses miracles et d’autres passages de la Bible. Des pièces en 3D pour raconter ces histoires en famille et partager la foi tout au long de l’année.",
+    "La storia inizia con la nascita di Gesù e prosegue con i suoi miracoli e altri passi della Bibbia. Opere in 3D per raccontare queste storie in famiglia e condividere la fede durante tutto l’anno.",
+    "The story begins with the birth of Jesus and continues with his miracles and other passages from the Bible. 3D pieces for telling these stories as a family and sharing faith throughout the year."
+  ],
+  "Lucas 2, 1–20": [
+    "Lucas 2, 1–20",
+    "Luc 2, 1–20",
+    "Luca 2, 1–20",
+    "Luke 2:1–20"
+  ],
+  "O nascimento de Jesus": [
+    "El nacimiento de Jesús",
+    "La naissance de Jésus",
+    "La nascita di Gesù",
+    "The birth of Jesus"
+  ],
+  "Em Belém, Jesus nasce e é colocado numa manjedoura. O presépio representa essa cena e convida a partilhar a história do Natal em família.": [
+    "En Belén nace Jesús y lo colocan en un pesebre. El belén representa esta escena e invita a compartir la historia de la Navidad en familia.",
+    "À Bethléem, Jésus naît et est déposé dans une mangeoire. La crèche représente cette scène et invite à partager l’histoire de Noël en famille.",
+    "A Betlemme nasce Gesù e viene deposto in una mangiatoia. Il presepe rappresenta questa scena e invita a condividere la storia del Natale in famiglia.",
+    "In Bethlehem, Jesus is born and laid in a manger. The nativity set depicts this scene and invites families to share the Christmas story."
+  ],
+  "Ver Presépio de Natal": [
+    "Ver Belén de Navidad",
+    "Voir la Crèche de Noël",
+    "Vedi il Presepe di Natale",
+    "View the Christmas Nativity Set"
+  ],
+  "Lucas 2, 8–14": [
+    "Lucas 2, 8–14",
+    "Luc 2, 8–14",
+    "Luca 2, 8–14",
+    "Luke 2:8–14"
+  ],
+  "O Anjo Anuncia o Nascimento de Jesus": [
+    "El Ángel Anuncia el Nacimiento de Jesús",
+    "L’Ange Annonce la Naissance de Jésus",
+    "L’Angelo Annuncia la Nascita di Gesù",
+    "The Angel Announces the Birth of Jesus"
+  ],
+  "Uma peça em 3D inspirada na boa notícia que o anjo levou aos pastores em Belém: Jesus tinha nascido. A composição reúne o anjo e o Menino na manjedoura.": [
+    "Una pieza en 3D inspirada en la buena noticia que el ángel llevó a los pastores en Belén: Jesús había nacido. La composición reúne al ángel y al Niño en el pesebre.",
+    "Une pièce en 3D inspirée de la bonne nouvelle que l’ange a annoncée aux bergers de Bethléem : Jésus était né. La composition réunit l’ange et l’Enfant dans la mangeoire.",
+    "Un’opera in 3D ispirata alla buona notizia che l’angelo portò ai pastori di Betlemme: Gesù era nato. La composizione riunisce l’angelo e il Bambino nella mangiatoia.",
+    "A 3D piece inspired by the good news the angel brought to the shepherds in Bethlehem: Jesus had been born. The composition brings together the angel and the child in the manger."
+  ],
+  "Escultura em 3D com um anjo e o Menino Jesus na manjedoura": [
+    "Escultura en 3D con un ángel y el Niño Jesús en el pesebre",
+    "Sculpture en 3D avec un ange et l’Enfant Jésus dans la mangeoire",
+    "Scultura in 3D con un angelo e Gesù Bambino nella mangiatoia",
+    "3D sculpture with an angel and the infant Jesus in the manger"
+  ],
+  "Fotografia em preparação": [
+    "Fotografía en preparación",
+    "Photo en préparation",
+    "Foto in preparazione",
+    "Photo in preparation"
+  ],
+  "Peça em preparação": [
+    "Pieza en preparación",
+    "Pièce en préparation",
+    "Opera in preparazione",
+    "Piece in preparation"
+  ],
+  "Menino Jesus na Manjedoura": [
+    "Niño Jesús en el Pesebre",
+    "L’Enfant Jésus dans la Mangeoire",
+    "Gesù Bambino nella Mangiatoia",
+    "Baby Jesus in the Manger"
+  ],
+  "Lucas 2, 6–7": [
+    "Lucas 2, 6–7",
+    "Luc 2, 6–7",
+    "Luca 2, 6–7",
+    "Luke 2:6–7"
+  ],
+  "O Menino Jesus repousa numa manjedoura sob uma estrela. A peça recorda a simplicidade do nascimento em Belém, onde Maria envolveu o bebé em panos e o deitou na manjedoura.": [
+    "El Niño Jesús descansa en un pesebre bajo una estrella. La pieza recuerda la sencillez del nacimiento en Belén, donde María envolvió al bebé en pañales y lo acostó en el pesebre.",
+    "L’Enfant Jésus repose dans une mangeoire sous une étoile. La pièce rappelle la simplicité de sa naissance à Bethléem, où Marie emmaillota son enfant et le coucha dans une mangeoire.",
+    "Gesù Bambino riposa in una mangiatoia sotto una stella. L’opera ricorda la semplicità della nascita a Betlemme, dove Maria avvolse il bambino in fasce e lo adagiò nella mangiatoia.",
+    "Baby Jesus rests in a manger beneath a star. The piece recalls the simplicity of his birth in Bethlehem, where Mary wrapped him in cloth and laid him in a manger."
+  ],
+  "Cinco Pães e Dois Peixes": [
+    "Cinco Panes y Dos Peces",
+    "Cinq Pains et Deux Poissons",
+    "Cinque Pani e Due Pesci",
+    "Five Loaves and Two Fish"
+  ],
+  "Mateus 14, 13–21": [
+    "Mateo 14, 13–21",
+    "Matthieu 14, 13–21",
+    "Matteo 14, 13–21",
+    "Matthew 14:13–21"
+  ],
+  "Cinco pães e dois peixes compõem a escultura que recorda o milagre da multiplicação. Jesus abençoa e reparte o alimento, e a multidão come até ficar satisfeita.": [
+    "Cinco panes y dos peces forman la escultura que recuerda el milagro de la multiplicación. Jesús bendice y reparte la comida, y la multitud come hasta quedar satisfecha.",
+    "Cinq pains et deux poissons composent cette sculpture inspirée du miracle de la multiplication. Jésus bénit et partage la nourriture, et la foule mange à sa faim.",
+    "Cinque pani e due pesci compongono la scultura ispirata al miracolo della moltiplicazione. Gesù benedice e divide il cibo, e la folla mangia a sazietà.",
+    "Five loaves and two fish make up the sculpture, recalling the miracle of the feeding of the multitude. Jesus blesses and shares the food, and the crowd eats its fill."
+  ],
+  "Jesus Caminha sobre as Águas": [
+    "Jesús Camina sobre las Aguas",
+    "Jésus Marche sur les Eaux",
+    "Gesù Cammina sulle Acque",
+    "Jesus Walks on Water"
+  ],
+  "Mateus 14, 22–33": [
+    "Mateo 14, 22–33",
+    "Matthieu 14, 22–33",
+    "Matteo 14, 22–33",
+    "Matthew 14:22–33"
+  ],
+  "Jesus atravessa as águas agitadas para se aproximar dos discípulos. A figura sobre as ondas recorda o convite à confiança quando o medo toma conta.": [
+    "Jesús atraviesa las aguas agitadas para acercarse a los discípulos. La figura sobre las olas recuerda la invitación a confiar cuando nos domina el miedo.",
+    "Jésus traverse les eaux agitées pour rejoindre les disciples. Sa silhouette sur les vagues rappelle l’invitation à faire confiance quand la peur prend le dessus.",
+    "Gesù attraversa le acque agitate per raggiungere i discepoli. La figura sulle onde ricorda l’invito alla fiducia quando prevale la paura.",
+    "Jesus crosses the rough waters to reach his disciples. His figure above the waves recalls the invitation to trust when fear takes over."
+  ],
+  "O Toque de Fé": [
+    "El Toque de Fe",
+    "Le Geste de Foi",
+    "Il Tocco della Fede",
+    "The Touch of Faith"
+  ],
+  "Marcos 5, 25–34": [
+    "Marcos 5, 25–34",
+    "Marc 5, 25–34",
+    "Marco 5, 25–34",
+    "Mark 5:25–34"
+  ],
+  "Uma mulher ajoelha-se junto ao manto de Jesus em meio à multidão. A composição é inspirada na mulher que tocou nas suas vestes com fé e encontrou cura.": [
+    "Una mujer se arrodilla junto al manto de Jesús en medio de la multitud. La composición se inspira en la mujer que tocó su ropa con fe y encontró la curación.",
+    "Une femme s’agenouille près du manteau de Jésus au milieu de la foule. La composition s’inspire de celle qui a touché son vêtement avec foi et a été guérie.",
+    "Una donna si inginocchia accanto al mantello di Gesù tra la folla. La composizione si ispira alla donna che toccò con fede le sue vesti e guarì.",
+    "A woman kneels by Jesus’ cloak amid the crowd. The composition is inspired by the woman who touched his garment in faith and was healed."
+  ],
+  "Mãos que Confortam e Curam": [
+    "Manos que Consuelan y Curan",
+    "Des Mains qui Réconfortent et Guérissent",
+    "Mani che Consolano e Guariscono",
+    "Hands That Comfort and Heal"
+  ],
+  "Lucas 13, 10–13": [
+    "Lucas 13, 10–13",
+    "Luc 13, 10–13",
+    "Luca 13, 10–13",
+    "Luke 13:10–13"
+  ],
+  "O gesto de Jesus ao acolher uma mulher ajoelhada evoca a cura da mulher encurvada. A peça interpreta livremente a passagem em que Jesus lhe impõe as mãos e ela volta a endireitar-se.": [
+    "El gesto de Jesús al acoger a una mujer arrodillada evoca la curación de la mujer encorvada. La pieza interpreta libremente el pasaje en el que Jesús le impone las manos y ella vuelve a enderezarse.",
+    "Le geste de Jésus accueillant une femme agenouillée évoque la guérison de la femme courbée. La pièce interprète librement le passage où Jésus lui impose les mains et où elle se redresse.",
+    "Il gesto di Gesù che accoglie una donna inginocchiata evoca la guarigione della donna curva. L’opera interpreta liberamente il passo in cui Gesù le impone le mani e lei si raddrizza.",
+    "Jesus’ gesture toward a kneeling woman evokes the healing of the bent-over woman. The piece freely interprets the passage in which Jesus lays hands on her and she stands upright again."
+  ],
+  "O Leão e o Cordeiro": [
+    "El León y el Cordero",
+    "Le Lion et l’Agneau",
+    "Il Leone e l’Agnello",
+    "The Lion and the Lamb"
+  ],
+  "Apocalipse 5, 5–6": [
+    "Apocalipsis 5, 5–6",
+    "Apocalypse 5, 5–6",
+    "Apocalisse 5, 5–6",
+    "Revelation 5:5–6"
+  ],
+  "O leão e o cordeiro aparecem lado a lado numa leitura simbólica da visão do Apocalipse. O Leão da tribo de Judá e o Cordeiro são imagens de Cristo que evocam vitória e sacrifício.": [
+    "El león y el cordero aparecen juntos en una lectura simbólica de la visión del Apocalipsis. El León de la tribu de Judá y el Cordero son imágenes de Cristo que evocan victoria y sacrificio.",
+    "Le lion et l’agneau se côtoient dans une lecture symbolique de la vision de l’Apocalypse. Le Lion de la tribu de Juda et l’Agneau sont des images du Christ qui évoquent la victoire et le sacrifice.",
+    "Il leone e l’agnello compaiono fianco a fianco in una lettura simbolica della visione dell’Apocalisse. Il Leone della tribù di Giuda e l’Agnello sono immagini di Cristo che evocano vittoria e sacrificio.",
+    "The lion and lamb appear side by side in a symbolic reading of Revelation. The Lion of the tribe of Judah and the Lamb are images of Christ that evoke victory and sacrifice."
+  ],
+  "O Cordão de Três Fios": [
+    "El Cordón de Tres Hilos",
+    "Le Cordon à Trois Fils",
+    "La Corda a Tre Fili",
+    "The Cord of Three Strands"
+  ],
+  "Eclesiastes 4, 12": [
+    "Eclesiastés 4, 12",
+    "Ecclésiaste 4, 12",
+    "Qoèlet 4, 12",
+    "Ecclesiastes 4:12"
+  ],
+  "Três fios entrelaçam-se num nó em forma de infinito. A escultura traduz a imagem bíblica do cordão de três fios como sinal da força que nasce da união.": [
+    "Tres hilos se entrelazan en un nudo con forma de infinito. La escultura representa el cordón bíblico de tres hilos como símbolo de la fuerza que nace de la unión.",
+    "Trois fils s’entrelacent en un nœud en forme d’infini. La sculpture traduit l’image biblique du cordon à trois fils comme symbole de la force qui naît de l’union.",
+    "Tre fili si intrecciano in un nodo a forma di infinito. La scultura interpreta la corda biblica a tre fili come simbolo della forza che nasce dall’unione.",
+    "Three strands intertwine in an infinity-shaped knot. The sculpture interprets the biblical three-strand cord as a sign of the strength that comes from unity."
+  ],
+  "Árvores da Alegria": [
+    "Árboles de la Alegría",
+    "Arbres de la Joie",
+    "Alberi della Gioia",
+    "Trees of Joy"
+  ],
+  "Isaías 55, 12–13": [
+    "Isaías 55, 12–13",
+    "Isaïe 55, 12–13",
+    "Isaia 55, 12–13",
+    "Isaiah 55:12–13"
+  ],
+  "Três árvores em tons naturais evocam a alegria da criação na linguagem poética de Isaías, que descreve as árvores do campo a bater palmas.": [
+    "Tres árboles en tonos naturales evocan la alegría de la creación en el lenguaje poético de Isaías, que describe a los árboles del campo aplaudiendo.",
+    "Trois arbres aux tons naturels évoquent la joie de la création dans le langage poétique d’Isaïe, qui décrit les arbres des champs applaudissant.",
+    "Tre alberi in tonalità naturali evocano la gioia del creato nel linguaggio poetico di Isaia, che descrive gli alberi dei campi mentre battono le mani.",
+    "Three trees in natural tones evoke the joy of creation in Isaiah’s poetic language, where the trees of the field clap their hands."
+  ],
+  "Olá! Gostaria de saber o preço da peça": [
+    "¡Hola! Me gustaría saber el precio de la pieza",
+    "Bonjour ! Je voudrais connaître le prix de la pièce",
+    "Buongiorno! Vorrei sapere il prezzo dell’opera",
+    "Hello! I’d like to know the price of the piece"
+  ],
+  "Consultar preço pelo WhatsApp": [
+    "Consultar precio por WhatsApp",
+    "Demander le prix par WhatsApp",
+    "Chiedi il prezzo su WhatsApp",
+    "Ask for the price on WhatsApp"
   ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
@@ -12071,17 +12515,17 @@
     "kit di podologia — patologie fungine",
     "podiatry kit — fungal nail conditions"
   ],
-  "KIT DIDÁTICO COM SEIS MODELOS 3D DE DEDOS DO PÉ. CADA PEÇA REPRESENTA UMA ALTERAÇÃO DIFERENTE DA UNHA ASSOCIADA A DOENÇAS FÚNGICAS, PARA COMPARAÇÃO VISUAL EM AULAS E DEMONSTRAÇÕES DE PODOLOGIA.": [
-    "KIT DIDÁCTICO CON SEIS MODELOS 3D DE DEDOS DEL PIE. CADA PIEZA REPRESENTA UNA ALTERACIÓN DISTINTA DE LA UÑA ASOCIADA A ENFERMEDADES FÚNGICAS PARA SU COMPARACIÓN VISUAL EN CLASES Y DEMOSTRACIONES DE PODOLOGÍA.",
-    "KIT PÉDAGOGIQUE DE SIX MODÈLES 3D D’ORTEILS. CHAQUE PIÈCE REPRÉSENTE UNE MODIFICATION DIFFÉRENTE DE L’ONGLE ASSOCIÉE À UNE AFFECTION FONGIQUE, À COMPARER EN COURS ET EN DÉMONSTRATION DE PODOLOGIE.",
-    "KIT DIDATTICO CON SEI MODELLI 3D DI DITA DEL PIEDE. OGNI PEZZO RAPPRESENTA UNA DIVERSA ALTERAZIONE DELL’UNGHIA ASSOCIATA A PATOLOGIE FUNGINE, PER IL CONFRONTO VISIVO DURANTE LEZIONI E DIMOSTRAZIONI DI PODOLOGIA.",
-    "TEACHING KIT WITH SIX 3D TOE MODELS. EACH PIECE SHOWS A DIFFERENT NAIL CHANGE ASSOCIATED WITH FUNGAL CONDITIONS, FOR VISUAL COMPARISON IN PODIATRY LESSONS AND DEMONSTRATIONS."
+  "KIT DIDÁTICO COM MODELOS 3D DE DEDOS DO PÉ QUE REPRESENTAM ALTERAÇÕES DAS UNHAS ASSOCIADAS A DOENÇAS FÚNGICAS, PARA AULAS E DEMONSTRAÇÕES DE PODOLOGIA. ATUALMENTE, ESTÃO DISPONÍVEIS OITO OPÇÕES DE MODELOS. PARA UM MODELO TOTALMENTE PERSONALIZADO, ENVIE PELO WHATSAPP UMA FOTOGRAFIA DO DEDO REAL QUE PRETENDE REPRODUZIR EM 3D.": [
+    "KIT DIDÁCTICO CON MODELOS 3D DE DEDOS DEL PIE QUE REPRESENTAN ALTERACIONES DE LAS UÑAS ASOCIADAS A ENFERMEDADES FÚNGICAS, PARA CLASES Y DEMOSTRACIONES DE PODOLOGÍA. ACTUALMENTE HAY OCHO OPCIONES DE MODELOS. PARA UN MODELO TOTALMENTE PERSONALIZADO, ENVÍANOS POR WHATSAPP UNA FOTO DEL DEDO REAL QUE QUIERAS REPRODUCIR EN 3D.",
+    "KIT PÉDAGOGIQUE DE MODÈLES 3D D’ORTEILS ILLUSTRANT LES ALTÉRATIONS DES ONGLES ASSOCIÉES AUX AFFECTIONS FONGIQUES, POUR LES COURS ET DÉMONSTRATIONS DE PODOLOGIE. HUIT MODÈLES SONT ACTUELLEMENT DISPONIBLES. POUR UN MODÈLE ENTIÈREMENT PERSONNALISÉ, ENVOYEZ-NOUS PAR WHATSAPP UNE PHOTO DE L’ORTEIL QUE VOUS SOUHAITEZ REPRODUIRE EN 3D.",
+    "KIT DIDATTICO CON MODELLI 3D DI DITA DEL PIEDE CHE MOSTRANO ALTERAZIONI DELLE UNGHIE ASSOCIATE A PATOLOGIE FUNGINE, PER LEZIONI E DIMOSTRAZIONI DI PODOLOGIA. SONO DISPONIBILI OTTO MODELLI. PER UN MODELLO COMPLETAMENTE PERSONALIZZATO, INVIACI SU WHATSAPP UNA FOTO DEL DITO CHE VUOI RIPRODURRE IN 3D.",
+    "TEACHING KIT WITH 3D TOE MODELS SHOWING NAIL CHANGES ASSOCIATED WITH FUNGAL CONDITIONS, FOR PODIATRY LESSONS AND DEMONSTRATIONS. EIGHT MODEL OPTIONS ARE CURRENTLY AVAILABLE. FOR A FULLY CUSTOM MODEL, SEND US A PHOTO OF THE TOE YOU WOULD LIKE US TO REPRODUCE IN 3D VIA WHATSAPP."
   ],
-  "kit didático com seis modelos 3d de dedos do pé. cada peça representa uma alteração diferente da unha associada a doenças fúngicas, para comparação visual em aulas e demonstrações de podologia.": [
-    "kit didáctico con seis modelos 3d de dedos del pie. cada pieza representa una alteración distinta de la uña asociada a enfermedades fúngicas para su comparación visual en clases y demostraciones de podología.",
-    "kit pédagogique de six modèles 3d d’orteils. chaque pièce représente une modification différente de l’ongle associée à une affection fongique, à comparer en cours et en démonstration de podologie.",
-    "kit didattico con sei modelli 3d di dita del piede. ogni pezzo rappresenta una diversa alterazione dell’unghia associata a patologie fungine, per il confronto visivo durante lezioni e dimostrazioni di podologia.",
-    "teaching kit with six 3d toe models. each piece shows a different nail change associated with fungal conditions, for visual comparison in podiatry lessons and demonstrations."
+  "kit didático com modelos 3d de dedos do pé que representam alterações das unhas associadas a doenças fúngicas, para aulas e demonstrações de podologia. atualmente, estão disponíveis oito opções de modelos. para um modelo totalmente personalizado, envie pelo whatsapp uma fotografia do dedo real que pretende reproduzir em 3d.": [
+    "kit didáctico con modelos 3d de dedos del pie que representan alteraciones de las uñas asociadas a enfermedades fúngicas, para clases y demostraciones de podología. actualmente hay ocho opciones de modelos. para un modelo totalmente personalizado, envíanos por whatsapp una foto del dedo real que quieras reproducir en 3d.",
+    "kit pédagogique de modèles 3d d’orteils illustrant les altérations des ongles associées aux affections fongiques, pour les cours et démonstrations de podologie. huit modèles sont actuellement disponibles. pour un modèle entièrement personnalisé, envoyez-nous par whatsapp une photo de l’orteil que vous souhaitez reproduire en 3d.",
+    "kit didattico con modelli 3d di dita del piede che mostrano alterazioni delle unghie associate a patologie fungine, per lezioni e dimostrazioni di podologia. sono disponibili otto modelli. per un modello completamente personalizzato, inviaci su whatsapp una foto del dito che vuoi riprodurre in 3d.",
+    "teaching kit with 3d toe models showing nail changes associated with fungal conditions, for podiatry lessons and demonstrations. eight model options are currently available. for a fully custom model, send us a photo of the toe you would like us to reproduce in 3d via whatsapp."
   ],
   "PRODUTOS PARA NAIL DESIGNERS": [
     "PRODUCTOS PARA PROFESIONALES DE UÑAS",
@@ -12634,6 +13078,894 @@
     "nouveautés",
     "novità",
     "new releases"
+  ],
+  "A PARTIR DE 11 UNIDADES: 11,80 € POR UNIDADE.": [
+    "A PARTIR DE 11 UNIDADES: 11,80 € POR UNIDAD.",
+    "À PARTIR DE 11 UNITÉS : 11,80 € PAR UNITÉ.",
+    "A PARTIRE DA 11 UNITÀ: 11,80 € PER UNITÀ.",
+    "FROM 11 UNITS: €11.80 PER UNIT."
+  ],
+  "a partir de 11 unidades: 11,80 € por unidade.": [
+    "a partir de 11 unidades: 11,80 € por unidad.",
+    "à partir de 11 unités : 11,80 € par unité.",
+    "a partire da 11 unità: 11,80 € per unità.",
+    "from 11 units: €11.80 per unit."
+  ],
+  "LOTES DE 50 OU 100 CHAVEIROS PERSONALIZADOS COM O LOGÓTIPO DA SUA MARCA INCLUÍDO.": [
+    "LOTES DE 50 O 100 LLAVEROS PERSONALIZADOS CON EL LOGOTIPO DE TU MARCA INCLUIDO.",
+    "LOTS DE 50 OU 100 PORTE-CLÉS PERSONNALISÉS AVEC LE LOGO DE VOTRE MARQUE INCLUS.",
+    "LOTTI DI 50 O 100 PORTACHIAVI PERSONALIZZATI CON IL LOGO DEL TUO MARCHIO INCLUSO.",
+    "PACKS OF 50 OR 100 CUSTOM KEYCHAINS WITH YOUR BRAND LOGO INCLUDED."
+  ],
+  "lotes de 50 ou 100 chaveiros personalizados com o logótipo da sua marca incluído.": [
+    "lotes de 50 o 100 llaveros personalizados con el logotipo de tu marca incluido.",
+    "lots de 50 ou 100 porte-clés personnalisés avec le logo de votre marque inclus.",
+    "lotti di 50 o 100 portachiavi personalizzati con il logo del tuo marchio incluso.",
+    "packs of 50 or 100 custom keychains with your brand logo included."
+  ],
+  "COM TAG NFC": [
+    "CON ETIQUETA NFC",
+    "AVEC TAG NFC",
+    "CON TAG NFC",
+    "WITH NFC TAG"
+  ],
+  "com tag nfc": [
+    "con etiqueta nfc",
+    "avec tag nfc",
+    "con tag nfc",
+    "with nfc tag"
+  ],
+  "SEM TAG NFC": [
+    "SIN ETIQUETA NFC",
+    "SANS TAG NFC",
+    "SENZA TAG NFC",
+    "WITHOUT NFC TAG"
+  ],
+  "sem tag nfc": [
+    "sin etiqueta nfc",
+    "sans tag nfc",
+    "senza tag nfc",
+    "without nfc tag"
+  ],
+  "EMBALAGEM INDIVIDUAL": [
+    "EMBALAJE INDIVIDUAL",
+    "EMBALLAGE INDIVIDUEL",
+    "CONFEZIONE INDIVIDUALE",
+    "INDIVIDUAL PACKAGING"
+  ],
+  "embalagem individual": [
+    "embalaje individual",
+    "emballage individuel",
+    "confezione individuale",
+    "individual packaging"
+  ],
+  "COM EMBALAGEM INDIVIDUAL": [
+    "CON EMBALAJE INDIVIDUAL",
+    "AVEC EMBALLAGE INDIVIDUEL",
+    "CON CONFEZIONE INDIVIDUALE",
+    "WITH INDIVIDUAL PACKAGING"
+  ],
+  "com embalagem individual": [
+    "con embalaje individual",
+    "avec emballage individuel",
+    "con confezione individuale",
+    "with individual packaging"
+  ],
+  "SEM EMBALAGEM INDIVIDUAL": [
+    "SIN EMBALAJE INDIVIDUAL",
+    "SANS EMBALLAGE INDIVIDUEL",
+    "SENZA CONFEZIONE INDIVIDUALE",
+    "WITHOUT INDIVIDUAL PACKAGING"
+  ],
+  "sem embalagem individual": [
+    "sin embalaje individual",
+    "sans emballage individuel",
+    "senza confezione individuale",
+    "without individual packaging"
+  ],
+  "LOGÓTIPO INCLUÍDO.": [
+    "LOGOTIPO INCLUIDO.",
+    "LOGO INCLUS.",
+    "LOGO INCLUSO.",
+    "LOGO INCLUDED."
+  ],
+  "logótipo incluído.": [
+    "logotipo incluido.",
+    "logo inclus.",
+    "logo incluso.",
+    "logo included."
+  ],
+  "CADA CHAVEIRO VAI NUM SACO TRANSPARENTE COM A ETIQUETA NO VERSO, PRONTO PARA ENTREGAR AO CLIENTE.": [
+    "CADA LLAVERO VA EN UNA BOLSA TRANSPARENTE CON LA ETIQUETA EN EL REVERSO, LISTO PARA ENTREGAR AL CLIENTE.",
+    "CHAQUE PORTE-CLÉS EST PRÉSENTÉ DANS UN SACHET TRANSPARENT AVEC L’ÉTIQUETTE AU DOS, PRÊT À REMETTRE AU CLIENT.",
+    "OGNI PORTACHIAVI È IN UN SACCHETTO TRASPARENTE CON ETICHETTA SUL RETRO, PRONTO DA CONSEGNARE AL CLIENTE.",
+    "EACH KEYCHAIN COMES IN A CLEAR BAG WITH A TAG ON THE BACK, READY TO HAND TO THE CUSTOMER."
+  ],
+  "cada chaveiro vai num saco transparente com a etiqueta no verso, pronto para entregar ao cliente.": [
+    "cada llavero va en una bolsa transparente con la etiqueta en el reverso, listo para entregar al cliente.",
+    "chaque porte-clés est présenté dans un sachet transparent avec l’étiquette au dos, prêt à remettre au client.",
+    "ogni portachiavi è in un sacchetto trasparente con etichetta sul retro, pronto da consegnare al cliente.",
+    "each keychain comes in a clear bag with a tag on the back, ready to hand to the customer."
+  ],
+  "PEDIR PELO WHATSAPP": [
+    "PEDIR POR WHATSAPP",
+    "COMMANDER SUR WHATSAPP",
+    "ORDINARE SU WHATSAPP",
+    "ORDER VIA WHATSAPP"
+  ],
+  "pedir pelo whatsapp": [
+    "pedir por whatsapp",
+    "commander sur whatsapp",
+    "ordinare su whatsapp",
+    "order via whatsapp"
+  ],
+  "VOU ENVIAR O FICHEIRO DO MEU LOGÓTIPO NESTA CONVERSA.": [
+    "ENVIARÉ EL ARCHIVO DE MI LOGOTIPO EN ESTE CHAT.",
+    "JE VAIS ENVOYER LE FICHIER DE MON LOGO DANS CETTE CONVERSATION.",
+    "INVIERÒ IL FILE DEL MIO LOGO IN QUESTA CONVERSAZIONE.",
+    "I WILL SEND MY LOGO FILE IN THIS CHAT."
+  ],
+  "vou enviar o ficheiro do meu logótipo nesta conversa.": [
+    "enviaré el archivo de mi logotipo en este chat.",
+    "je vais envoyer le fichier de mon logo dans cette conversation.",
+    "invierò il file del mio logo in questa conversazione.",
+    "i will send my logo file in this chat."
+  ],
+  "AO ABRIR O WHATSAPP, ANEXE O FICHEIRO DO SEU LOGÓTIPO À CONVERSA.": [
+    "AL ABRIR WHATSAPP, ADJUNTA EL ARCHIVO DE TU LOGOTIPO AL CHAT.",
+    "À L’OUVERTURE DE WHATSAPP, JOIGNEZ LE FICHIER DE VOTRE LOGO À LA CONVERSATION.",
+    "QUANDO SI APRE WHATSAPP, ALLEGA IL FILE DEL TUO LOGO ALLA CONVERSAZIONE.",
+    "WHEN WHATSAPP OPENS, ATTACH YOUR LOGO FILE TO THE CHAT."
+  ],
+  "ao abrir o whatsapp, anexe o ficheiro do seu logótipo à conversa.": [
+    "al abrir whatsapp, adjunta el archivo de tu logotipo al chat.",
+    "à l’ouverture de whatsapp, joignez le fichier de votre logo à la conversation.",
+    "quando si apre whatsapp, allega il file del tuo logo alla conversazione.",
+    "when whatsapp opens, attach your logo file to the chat."
+  ],
+  "TAG NFC": [
+    "ETIQUETA NFC",
+    "TAG NFC",
+    "TAG NFC",
+    "NFC TAG"
+  ],
+  "tag nfc": [
+    "etiqueta nfc",
+    "tag nfc",
+    "tag nfc",
+    "nfc tag"
+  ],
+  "CHAVEIRO BORBOLETA — SUPORTE PARA TELEMÓVEL": [
+    "LLAVERO MARIPOSA — SOPORTE PARA MÓVIL",
+    "PORTE-CLÉS PAPILLON — SUPPORT POUR TÉLÉPHONE",
+    "PORTACHIAVI FARFALLA — SUPPORTO PER TELEFONO",
+    "BUTTERFLY KEYCHAIN — PHONE STAND"
+  ],
+  "chaveiro borboleta — suporte para telemóvel": [
+    "llavero mariposa — soporte para móvil",
+    "porte-clés papillon — support pour téléphone",
+    "portachiavi farfalla — supporto per telefono",
+    "butterfly keychain — phone stand"
+  ],
+  "CHAVEIRO EM FORMA DE BORBOLETA QUE SERVE DE SUPORTE PARA O TELEMÓVEL. O ABRIDOR INTEGRADO LEVANTA A PATILHA DAS LATAS SEM USAR AS UNHAS, AJUDANDO A PRESERVAR A MANICURE. É PRÁTICO PARA NAIL DESIGNERS E PARA QUEM USA UNHAS DE GEL OU ALONGAMENTOS. INCLUI O LOGÓTIPO DA CLIENTE E ESTÁ DISPONÍVEL COM OU SEM TAG NFC.": [
+    "LLAVERO CON FORMA DE MARIPOSA QUE SIRVE DE SOPORTE PARA EL MÓVIL. EL ABRELATAS INTEGRADO LEVANTA LA ANILLA SIN USAR LAS UÑAS Y AYUDA A PROTEGER LA MANICURA. ES PRÁCTICO PARA PROFESIONALES DE LAS UÑAS Y PARA QUIENES LLEVAN UÑAS DE GEL O EXTENSIONES. INCLUYE EL LOGOTIPO DEL CLIENTE Y ESTÁ DISPONIBLE CON O SIN ETIQUETA NFC.",
+    "PORTE-CLÉS EN FORME DE PAPILLON QUI SERT DE SUPPORT POUR TÉLÉPHONE. L’OUVRE-CANETTE INTÉGRÉ PERMET DE SOULEVER LA LANGUETTE SANS UTILISER LES ONGLES ET AIDE À PRÉSERVER LA MANUCURE. IL EST PRATIQUE POUR LES PROTHÉSISTES ONGULAIRES ET LES PERSONNES PORTANT DES ONGLES EN GEL OU DES EXTENSIONS. LOGO DU CLIENT INCLUS, AVEC OU SANS TAG NFC AU CHOIX.",
+    "PORTACHIAVI A FORMA DI FARFALLA CHE FUNGE DA SUPPORTO PER IL TELEFONO. L’APRILATTINE INTEGRATO SOLLEVA LA LINGUETTA SENZA USARE LE UNGHIE E AIUTA A PROTEGGERE LA MANICURE. È PRATICO PER LE ONICOTECNICHE E PER CHI PORTA UNGHIE IN GEL O RICOSTRUITE. INCLUDE IL LOGO DEL CLIENTE ED È DISPONIBILE CON O SENZA TAG NFC.",
+    "BUTTERFLY-SHAPED KEYCHAIN THAT DOUBLES AS A PHONE STAND. THE BUILT-IN CAN TAB OPENER LIFTS THE TAB WITHOUT USING YOUR NAILS, HELPING PROTECT YOUR MANICURE. IT IS HANDY FOR NAIL TECHNICIANS AND ANYONE WITH GEL NAILS OR EXTENSIONS. INCLUDES YOUR LOGO AND IS AVAILABLE WITH OR WITHOUT AN NFC TAG."
+  ],
+  "chaveiro em forma de borboleta que serve de suporte para o telemóvel. o abridor integrado levanta a patilha das latas sem usar as unhas, ajudando a preservar a manicure. é prático para nail designers e para quem usa unhas de gel ou alongamentos. inclui o logótipo da cliente e está disponível com ou sem tag nfc.": [
+    "llavero con forma de mariposa que sirve de soporte para el móvil. el abrelatas integrado levanta la anilla sin usar las uñas y ayuda a proteger la manicura. es práctico para profesionales de las uñas y para quienes llevan uñas de gel o extensiones. incluye el logotipo del cliente y está disponible con o sin etiqueta nfc.",
+    "porte-clés en forme de papillon qui sert de support pour téléphone. l’ouvre-canette intégré permet de soulever la languette sans utiliser les ongles et aide à préserver la manucure. il est pratique pour les prothésistes ongulaires et les personnes portant des ongles en gel ou des extensions. logo du client inclus, avec ou sans tag nfc au choix.",
+    "portachiavi a forma di farfalla che funge da supporto per il telefono. l’aprilattine integrato solleva la linguetta senza usare le unghie e aiuta a proteggere la manicure. è pratico per le onicotecniche e per chi porta unghie in gel o ricostruite. include il logo del cliente ed è disponibile con o senza tag nfc.",
+    "butterfly-shaped keychain that doubles as a phone stand. the built-in can tab opener lifts the tab without using your nails, helping protect your manicure. it is handy for nail technicians and anyone with gel nails or extensions. includes your logo and is available with or without an nfc tag."
+  ],
+  "ENCOMENDA MÍNIMA DE": [
+    "PEDIDO MÍNIMO DE",
+    "COMMANDE MINIMALE DE",
+    "ORDINE MINIMO DI",
+    "MINIMUM ORDER OF"
+  ],
+  "encomenda mínima de": [
+    "pedido mínimo de",
+    "commande minimale de",
+    "ordine minimo di",
+    "minimum order of"
+  ],
+  "A PARTIR DE 51 UNIDADES: 1,95 € SEM TAG NFC OU 2,39 € COM TAG NFC, POR UNIDADE.": [
+    "A PARTIR DE 51 UNIDADES: 1,95 € SIN ETIQUETA NFC O 2,39 € CON ETIQUETA NFC, POR UNIDAD.",
+    "À PARTIR DE 51 UNITÉS : 1,95 € SANS TAG NFC OU 2,39 € AVEC TAG NFC, PAR UNITÉ.",
+    "A PARTIRE DA 51 UNITÀ: 1,95 € SENZA TAG NFC O 2,39 € CON TAG NFC, PER UNITÀ.",
+    "FROM 51 UNITS: €1.95 WITHOUT AN NFC TAG OR €2.39 WITH AN NFC TAG, PER UNIT."
+  ],
+  "a partir de 51 unidades: 1,95 € sem tag nfc ou 2,39 € com tag nfc, por unidade.": [
+    "a partir de 51 unidades: 1,95 € sin etiqueta nfc o 2,39 € con etiqueta nfc, por unidad.",
+    "à partir de 51 unités : 1,95 € sans tag nfc ou 2,39 € avec tag nfc, par unité.",
+    "a partire da 51 unità: 1,95 € senza tag nfc o 2,39 € con tag nfc, per unità.",
+    "from 51 units: €1.95 without an nfc tag or €2.39 with an nfc tag, per unit."
+  ],
+  "CHAVEIRO DE ESMALTE MULTIFUNCIONAL": [
+    "LLAVERO MULTIFUNCIÓN DE ESMALTE DE UÑAS",
+    "PORTE-CLÉS VERNIS MULTIFONCTION",
+    "PORTACHIAVI SMALTO MULTIFUNZIONE",
+    "MULTIFUNCTIONAL NAIL POLISH KEYCHAIN"
+  ],
+  "chaveiro de esmalte multifuncional": [
+    "llavero multifunción de esmalte de uñas",
+    "porte-clés vernis multifonction",
+    "portachiavi smalto multifunzione",
+    "multifunctional nail polish keychain"
+  ],
+  "CHAVEIRO BOQUINHA": [
+    "LLAVERO LABIOS",
+    "PORTE-CLÉS LÈVRES",
+    "PORTACHIAVI LABBRA",
+    "LIPS KEYCHAIN"
+  ],
+  "chaveiro boquinha": [
+    "llavero labios",
+    "porte-clés lèvres",
+    "portachiavi labbra",
+    "lips keychain"
+  ],
+  "CHAVEIRO EM FORMATO DE LÁBIOS COM O LOGÓTIPO DA SUA MARCA INCLUÍDO. DISPONÍVEL EM LOTES DE 50 OU 100 UNIDADES, COM OU SEM TAG NFC E COM OPÇÃO DE EMBALAGEM INDIVIDUAL.": [
+    "LLAVERO CON FORMA DE LABIOS CON EL LOGOTIPO DE TU MARCA INCLUIDO. DISPONIBLE EN LOTES DE 50 O 100 UNIDADES, CON O SIN ETIQUETA NFC Y CON OPCIÓN DE EMBALAJE INDIVIDUAL.",
+    "PORTE-CLÉS EN FORME DE LÈVRES AVEC LE LOGO DE VOTRE MARQUE INCLUS. DISPONIBLE EN LOTS DE 50 OU 100 UNITÉS, AVEC OU SANS TAG NFC ET AVEC EMBALLAGE INDIVIDUEL EN OPTION.",
+    "PORTACHIAVI A FORMA DI LABBRA CON IL LOGO DEL TUO MARCHIO INCLUSO. DISPONIBILE IN LOTTI DA 50 O 100 UNITÀ, CON O SENZA TAG NFC E CON CONFEZIONE INDIVIDUALE OPZIONALE.",
+    "LIPS-SHAPED KEYCHAIN WITH YOUR BRAND LOGO INCLUDED. AVAILABLE IN PACKS OF 50 OR 100, WITH OR WITHOUT AN NFC TAG AND WITH OPTIONAL INDIVIDUAL PACKAGING."
+  ],
+  "chaveiro em formato de lábios com o logótipo da sua marca incluído. disponível em lotes de 50 ou 100 unidades, com ou sem tag nfc e com opção de embalagem individual.": [
+    "llavero con forma de labios con el logotipo de tu marca incluido. disponible en lotes de 50 o 100 unidades, con o sin etiqueta nfc y con opción de embalaje individual.",
+    "porte-clés en forme de lèvres avec le logo de votre marque inclus. disponible en lots de 50 ou 100 unités, avec ou sans tag nfc et avec emballage individuel en option.",
+    "portachiavi a forma di labbra con il logo del tuo marchio incluso. disponibile in lotti da 50 o 100 unità, con o senza tag nfc e con confezione individuale opzionale.",
+    "lips-shaped keychain with your brand logo included. available in packs of 50 or 100, with or without an nfc tag and with optional individual packaging."
+  ],
+  "DEPOIS DE FINALIZAR A ENCOMENDA, PODE ENVIAR O LOGÓTIPO PELO WHATSAPP.": [
+    "DESPUÉS DE FINALIZAR EL PEDIDO, PUEDES ENVIAR EL LOGOTIPO POR WHATSAPP.",
+    "APRÈS AVOIR FINALISÉ LA COMMANDE, VOUS POUVEZ ENVOYER LE LOGO PAR WHATSAPP.",
+    "DOPO AVER COMPLETATO L’ORDINE, PUOI INVIARE IL LOGO TRAMITE WHATSAPP.",
+    "AFTER PLACING YOUR ORDER, YOU CAN SEND YOUR LOGO VIA WHATSAPP."
+  ],
+  "depois de finalizar a encomenda, pode enviar o logótipo pelo whatsapp.": [
+    "después de finalizar el pedido, puedes enviar el logotipo por whatsapp.",
+    "après avoir finalisé la commande, vous pouvez envoyer le logo par whatsapp.",
+    "dopo aver completato l’ordine, puoi inviare il logo tramite whatsapp.",
+    "after placing your order, you can send your logo via whatsapp."
+  ],
+  "LOGÓTIPO DA ENCOMENDA": [
+    "LOGOTIPO DEL PEDIDO",
+    "LOGO DE LA COMMANDE",
+    "LOGO DELL’ORDINE",
+    "ORDER LOGO"
+  ],
+  "logótipo da encomenda": [
+    "logotipo del pedido",
+    "logo de la commande",
+    "logo dell’ordine",
+    "order logo"
+  ],
+  "ENVIAR LOGÓTIPO PELO WHATSAPP": [
+    "ENVIAR LOGOTIPO POR WHATSAPP",
+    "ENVOYER LE LOGO PAR WHATSAPP",
+    "INVIARE IL LOGO TRAMITE WHATSAPP",
+    "SEND LOGO VIA WHATSAPP"
+  ],
+  "enviar logótipo pelo whatsapp": [
+    "enviar logotipo por whatsapp",
+    "envoyer le logo par whatsapp",
+    "inviare il logo tramite whatsapp",
+    "send logo via whatsapp"
+  ],
+  "OLÁ! VOU ENVIAR O LOGÓTIPO DA ENCOMENDA": [
+    "¡HOLA! VOY A ENVIAR EL LOGOTIPO DEL PEDIDO",
+    "BONJOUR ! JE VAIS ENVOYER LE LOGO DE LA COMMANDE",
+    "SALVE! STO PER INVIARE IL LOGO DELL’ORDINE",
+    "HELLO! I’LL SEND THE LOGO FOR ORDER"
+  ],
+  "olá! vou enviar o logótipo da encomenda": [
+    "¡hola! voy a enviar el logotipo del pedido",
+    "bonjour ! je vais envoyer le logo de la commande",
+    "salve! sto per inviare il logo dell’ordine",
+    "hello! i’ll send the logo for order"
+  ],
+  "O PAGAMENTO ONLINE ESTÁ TEMPORARIAMENTE INDISPONÍVEL.": [
+    "EL PAGO EN LÍNEA NO ESTÁ DISPONIBLE TEMPORALMENTE.",
+    "LE PAIEMENT EN LIGNE EST TEMPORAIREMENT INDISPONIBLE.",
+    "IL PAGAMENTO ONLINE È TEMPORANEAMENTE NON DISPONIBILE.",
+    "ONLINE PAYMENT IS TEMPORARILY UNAVAILABLE."
+  ],
+  "o pagamento online está temporariamente indisponível.": [
+    "el pago en línea no está disponible temporalmente.",
+    "le paiement en ligne est temporairement indisponible.",
+    "il pagamento online è temporaneamente non disponibile.",
+    "online payment is temporarily unavailable."
+  ],
+  "ETIQUETA PERSONALIZADA COM NOME": [
+    "ETIQUETA PERSONALIZADA CON NOMBRE",
+    "ÉTIQUETTE PERSONNALISÉE AVEC PRÉNOM",
+    "ETICHETTA PERSONALIZZATA CON NOME",
+    "CUSTOM NAME TAG"
+  ],
+  "etiqueta personalizada com nome": [
+    "etiqueta personalizada con nombre",
+    "étiquette personnalisée avec prénom",
+    "etichetta personalizzata con nome",
+    "custom name tag"
+  ],
+  "UMA ETIQUETA POR CHAVEIRO. ENVIE OS NOMES PELO WHATSAPP.": [
+    "UNA ETIQUETA POR LLAVERO. ENVÍA LOS NOMBRES POR WHATSAPP.",
+    "UNE ÉTIQUETTE PAR PORTE-CLÉS. ENVOYEZ LES PRÉNOMS PAR WHATSAPP.",
+    "UN’ETICHETTA PER PORTACHIAVI. INVIA I NOMI TRAMITE WHATSAPP.",
+    "ONE TAG PER KEYCHAIN. SEND THE NAMES VIA WHATSAPP."
+  ],
+  "uma etiqueta por chaveiro. envie os nomes pelo whatsapp.": [
+    "una etiqueta por llavero. envía los nombres por whatsapp.",
+    "une étiquette par porte-clés. envoyez les prénoms par whatsapp.",
+    "un’etichetta per portachiavi. invia i nomi tramite whatsapp.",
+    "one tag per keychain. send the names via whatsapp."
+  ],
+  "VOU ENVIAR TAMBÉM OS NOMES PARA AS ETIQUETAS.": [
+    "TAMBIÉN ENVIARÉ LOS NOMBRES PARA LAS ETIQUETAS.",
+    "J’ENVERRAI AUSSI LES PRÉNOMS POUR LES ÉTIQUETTES.",
+    "INVIERÒ ANCHE I NOMI PER LE ETICHETTE.",
+    "I WILL ALSO SEND THE NAMES FOR THE TAGS."
+  ],
+  "vou enviar também os nomes para as etiquetas.": [
+    "también enviaré los nombres para las etiquetas.",
+    "j’enverrai aussi les prénoms pour les étiquettes.",
+    "invierò anche i nomi per le etichette.",
+    "i will also send the names for the tags."
+  ],
+  "PLACA DE AVALIAÇÃO GOOGLE": [
+    "PLACA DE RESEÑAS DE GOOGLE",
+    "PLAQUE D’AVIS GOOGLE",
+    "TARGA PER RECENSIONI GOOGLE",
+    "GOOGLE REVIEW PLAQUE"
+  ],
+  "placa de avaliação google": [
+    "placa de reseñas de google",
+    "plaque d’avis google",
+    "targa per recensioni google",
+    "google review plaque"
+  ],
+  "PLACA COM TECNOLOGIA NFC PARA FACILITAR AS AVALIAÇÕES DA SUA EMPRESA NO GOOGLE. BASTA APROXIMAR UM TELEMÓVEL COMPATÍVEL DA PLACA PARA ABRIR DIRETAMENTE A PÁGINA DE AVALIAÇÃO.": [
+    "PLACA CON TECNOLOGÍA NFC PARA FACILITAR LAS RESEÑAS DE TU EMPRESA EN GOOGLE. SOLO TIENES QUE ACERCAR UN MÓVIL COMPATIBLE A LA PLACA PARA ABRIR DIRECTAMENTE LA PÁGINA DE RESEÑAS.",
+    "PLAQUE NFC POUR FACILITER LES AVIS SUR VOTRE ENTREPRISE SUR GOOGLE. APPROCHEZ UN TÉLÉPHONE COMPATIBLE DE LA PLAQUE POUR OUVRIR DIRECTEMENT LA PAGE D’AVIS.",
+    "TARGA NFC PER FACILITARE LE RECENSIONI DELLA TUA ATTIVITÀ SU GOOGLE. AVVICINA UN TELEFONO COMPATIBILE ALLA TARGA PER APRIRE DIRETTAMENTE LA PAGINA DELLE RECENSIONI.",
+    "AN NFC PLAQUE THAT MAKES IT EASIER TO REVIEW YOUR BUSINESS ON GOOGLE. HOLD A COMPATIBLE PHONE NEAR THE PLAQUE TO OPEN THE REVIEW PAGE DIRECTLY."
+  ],
+  "placa com tecnologia nfc para facilitar as avaliações da sua empresa no google. basta aproximar um telemóvel compatível da placa para abrir diretamente a página de avaliação.": [
+    "placa con tecnología nfc para facilitar las reseñas de tu empresa en google. solo tienes que acercar un móvil compatible a la placa para abrir directamente la página de reseñas.",
+    "plaque nfc pour faciliter les avis sur votre entreprise sur google. approchez un téléphone compatible de la plaque pour ouvrir directement la page d’avis.",
+    "targa nfc per facilitare le recensioni della tua attività su google. avvicina un telefono compatibile alla targa per aprire direttamente la pagina delle recensioni.",
+    "an nfc plaque that makes it easier to review your business on google. hold a compatible phone near the plaque to open the review page directly."
+  ],
+  "CHAVEIRO PERSONALIZADO — CRIAÇÃO EXCLUSIVA": [
+    "LLAVERO PERSONALIZADO — CREACIÓN EXCLUSIVA",
+    "PORTE-CLÉS PERSONNALISÉ — CRÉATION EXCLUSIVE",
+    "PORTACHIAVI PERSONALIZZATO — CREAZIONE ESCLUSIVA",
+    "CUSTOM KEYCHAIN — EXCLUSIVE DESIGN"
+  ],
+  "chaveiro personalizado — criação exclusiva": [
+    "llavero personalizado — creación exclusiva",
+    "porte-clés personnalisé — création exclusive",
+    "portachiavi personalizzato — creazione esclusiva",
+    "custom keychain — exclusive design"
+  ],
+  "CHAVEIRO DESENVOLVIDO À MEDIDA PARA UMA EMPRESA DO SETOR AUTOMÓVEL. O FORMATO DO CARRO FOI INSPIRADO NO LOGÓTIPO DO CLIENTE, QUE TAMBÉM ESTÁ APLICADO NA PEÇA. INCLUI UM ABRIDOR DE LATAS INTEGRADO E UMA TAG NFC. AO APROXIMAR UM TELEMÓVEL COMPATÍVEL, A TAG ABRE A PÁGINA DE AVALIAÇÕES DA EMPRESA NO GOOGLE, DE ONDE TAMBÉM É POSSÍVEL CONSULTAR O PERFIL DA LOJA.": [
+    "LLAVERO HECHO A MEDIDA PARA UNA EMPRESA DEL SECTOR AUTOMOVILÍSTICO. LA FORMA DEL COCHE SE INSPIRA EN EL LOGOTIPO DEL CLIENTE, QUE TAMBIÉN FIGURA EN LA PIEZA. INCLUYE UN ABRELATAS Y UNA ETIQUETA NFC. AL ACERCAR UN MÓVIL COMPATIBLE, LA ETIQUETA ABRE LA PÁGINA DE RESEÑAS DE GOOGLE, DESDE LA QUE TAMBIÉN SE PUEDE CONSULTAR EL PERFIL DEL NEGOCIO.",
+    "PORTE-CLÉS RÉALISÉ SUR MESURE POUR UNE ENTREPRISE DU SECTEUR AUTOMOBILE. LA SILHOUETTE DE LA VOITURE REPREND LE LOGO DU CLIENT, ÉGALEMENT APPOSÉ SUR LA PIÈCE. IL COMPREND UN OUVRE-CANETTE ET UNE ÉTIQUETTE NFC. EN APPROCHANT UN TÉLÉPHONE COMPATIBLE, L’ÉTIQUETTE OUVRE LA PAGE D’AVIS GOOGLE, QUI DONNE AUSSI ACCÈS À LA FICHE DU COMMERCE.",
+    "PORTACHIAVI SU MISURA PER UN’AZIENDA DEL SETTORE AUTOMOBILISTICO. LA FORMA DELL’AUTO RIPRENDE IL LOGO DEL CLIENTE, RIPORTATO ANCHE SUL PRODOTTO. INCLUDE UN APRILATTINE E UN TAG NFC. AVVICINANDO UN TELEFONO COMPATIBILE, IL TAG APRE LA PAGINA DELLE RECENSIONI GOOGLE, DA CUI SI PUÒ CONSULTARE ANCHE IL PROFILO DEL NEGOZIO.",
+    "A CUSTOM KEYCHAIN MADE FOR AN AUTOMOTIVE BUSINESS. THE CAR SHAPE IS INSPIRED BY THE CUSTOMER’S LOGO, WHICH IS ALSO FEATURED ON THE PIECE. IT INCLUDES A CAN TAB OPENER AND AN NFC TAG. HOLD A COMPATIBLE PHONE NEAR THE TAG TO OPEN THE BUSINESS’S GOOGLE REVIEW PAGE, WHERE YOU CAN ALSO ACCESS ITS BUSINESS PROFILE."
+  ],
+  "chaveiro desenvolvido à medida para uma empresa do setor automóvel. o formato do carro foi inspirado no logótipo do cliente, que também está aplicado na peça. inclui um abridor de latas integrado e uma tag nfc. ao aproximar um telemóvel compatível, a tag abre a página de avaliações da empresa no google, de onde também é possível consultar o perfil da loja.": [
+    "llavero hecho a medida para una empresa del sector automovilístico. la forma del coche se inspira en el logotipo del cliente, que también figura en la pieza. incluye un abrelatas y una etiqueta nfc. al acercar un móvil compatible, la etiqueta abre la página de reseñas de google, desde la que también se puede consultar el perfil del negocio.",
+    "porte-clés réalisé sur mesure pour une entreprise du secteur automobile. la silhouette de la voiture reprend le logo du client, également apposé sur la pièce. il comprend un ouvre-canette et une étiquette nfc. en approchant un téléphone compatible, l’étiquette ouvre la page d’avis google, qui donne aussi accès à la fiche du commerce.",
+    "portachiavi su misura per un’azienda del settore automobilistico. la forma dell’auto riprende il logo del cliente, riportato anche sul prodotto. include un aprilattine e un tag nfc. avvicinando un telefono compatibile, il tag apre la pagina delle recensioni google, da cui si può consultare anche il profilo del negozio.",
+    "a custom keychain made for an automotive business. the car shape is inspired by the customer’s logo, which is also featured on the piece. it includes a can tab opener and an nfc tag. hold a compatible phone near the tag to open the business’s google review page, where you can also access its business profile."
+  ],
+  "COLEÇÃO BÍBLICA — A VIDA DE JESUS": [
+    "COLECCIÓN BÍBLICA — LA VIDA DE JESÚS",
+    "COLLECTION BIBLIQUE — LA VIE DE JÉSUS",
+    "COLLEZIONE BIBLICA — LA VITA DI GESÙ",
+    "BIBLICAL COLLECTION — THE LIFE OF JESUS"
+  ],
+  "coleção bíblica — a vida de jesus": [
+    "colección bíblica — la vida de jesús",
+    "collection biblique — la vie de jésus",
+    "collezione biblica — la vita di gesù",
+    "biblical collection — the life of jesus"
+  ],
+  "O NATAL COMEÇA COM O NASCIMENTO DE JESUS": [
+    "LA NAVIDAD COMIENZA CON EL NACIMIENTO DE JESÚS",
+    "NOËL COMMENCE AVEC LA NAISSANCE DE JÉSUS",
+    "IL NATALE INIZIA CON LA NASCITA DI GESÙ",
+    "CHRISTMAS BEGINS WITH THE BIRTH OF JESUS"
+  ],
+  "o natal começa com o nascimento de jesus": [
+    "la navidad comienza con el nacimiento de jesús",
+    "noël commence avec la naissance de jésus",
+    "il natale inizia con la nascita di gesù",
+    "christmas begins with the birth of jesus"
+  ],
+  "UMA COLEÇÃO DE PEÇAS EM 3D INSPIRADAS NO NASCIMENTO, NOS MILAGRES E EM OUTRAS PASSAGENS DA VIDA DE JESUS.": [
+    "UNA COLECCIÓN DE PIEZAS EN 3D INSPIRADAS EN EL NACIMIENTO, LOS MILAGROS Y OTROS PASAJES DE LA VIDA DE JESÚS.",
+    "UNE COLLECTION DE PIÈCES EN 3D INSPIRÉES DE LA NAISSANCE, DES MIRACLES ET D’AUTRES ÉPISODES DE LA VIE DE JÉSUS.",
+    "UNA COLLEZIONE DI OPERE IN 3D ISPIRATE ALLA NASCITA, AI MIRACOLI E AD ALTRI EPISODI DELLA VITA DI GESÙ.",
+    "A COLLECTION OF 3D PIECES INSPIRED BY THE BIRTH, MIRACLES AND OTHER MOMENTS IN THE LIFE OF JESUS."
+  ],
+  "uma coleção de peças em 3d inspiradas no nascimento, nos milagres e em outras passagens da vida de jesus.": [
+    "una colección de piezas en 3d inspiradas en el nacimiento, los milagros y otros pasajes de la vida de jesús.",
+    "une collection de pièces en 3d inspirées de la naissance, des miracles et d’autres épisodes de la vie de jésus.",
+    "una collezione di opere in 3d ispirate alla nascita, ai miracoli e ad altri episodi della vita di gesù.",
+    "a collection of 3d pieces inspired by the birth, miracles and other moments in the life of jesus."
+  ],
+  "EXPLORAR A COLEÇÃO BÍBLICA": [
+    "EXPLORAR LA COLECCIÓN BÍBLICA",
+    "DÉCOUVRIR LA COLLECTION BIBLIQUE",
+    "ESPLORA LA COLLEZIONE BIBLICA",
+    "EXPLORE THE BIBLICAL COLLECTION"
+  ],
+  "explorar a coleção bíblica": [
+    "explorar la colección bíblica",
+    "découvrir la collection biblique",
+    "esplora la collezione biblica",
+    "explore the biblical collection"
+  ],
+  "← COLEÇÃO DE NATAL": [
+    "← COLECCIÓN DE NAVIDAD",
+    "← COLLECTION DE NOËL",
+    "← COLLEZIONE DI NATALE",
+    "← CHRISTMAS COLLECTION"
+  ],
+  "← coleção de natal": [
+    "← colección de navidad",
+    "← collection de noël",
+    "← collezione di natale",
+    "← christmas collection"
+  ],
+  "A HISTÓRIA COMEÇA COM O NASCIMENTO DE JESUS E CONTINUA COM OS SEUS MILAGRES E OUTRAS PASSAGENS DA BÍBLIA. PEÇAS EM 3D PARA CONTAR ESTAS HISTÓRIAS EM FAMÍLIA E PARTILHAR A FÉ AO LONGO DE TODO O ANO.": [
+    "LA HISTORIA COMIENZA CON EL NACIMIENTO DE JESÚS Y CONTINÚA CON SUS MILAGROS Y OTROS PASAJES DE LA BIBLIA. PIEZAS EN 3D PARA CONTAR ESTAS HISTORIAS EN FAMILIA Y COMPARTIR LA FE DURANTE TODO EL AÑO.",
+    "L’HISTOIRE COMMENCE AVEC LA NAISSANCE DE JÉSUS ET SE POURSUIT AVEC SES MIRACLES ET D’AUTRES PASSAGES DE LA BIBLE. DES PIÈCES EN 3D POUR RACONTER CES HISTOIRES EN FAMILLE ET PARTAGER LA FOI TOUT AU LONG DE L’ANNÉE.",
+    "LA STORIA INIZIA CON LA NASCITA DI GESÙ E PROSEGUE CON I SUOI MIRACOLI E ALTRI PASSI DELLA BIBBIA. OPERE IN 3D PER RACCONTARE QUESTE STORIE IN FAMIGLIA E CONDIVIDERE LA FEDE DURANTE TUTTO L’ANNO.",
+    "THE STORY BEGINS WITH THE BIRTH OF JESUS AND CONTINUES WITH HIS MIRACLES AND OTHER PASSAGES FROM THE BIBLE. 3D PIECES FOR TELLING THESE STORIES AS A FAMILY AND SHARING FAITH THROUGHOUT THE YEAR."
+  ],
+  "a história começa com o nascimento de jesus e continua com os seus milagres e outras passagens da bíblia. peças em 3d para contar estas histórias em família e partilhar a fé ao longo de todo o ano.": [
+    "la historia comienza con el nacimiento de jesús y continúa con sus milagros y otros pasajes de la biblia. piezas en 3d para contar estas historias en familia y compartir la fe durante todo el año.",
+    "l’histoire commence avec la naissance de jésus et se poursuit avec ses miracles et d’autres passages de la bible. des pièces en 3d pour raconter ces histoires en famille et partager la foi tout au long de l’année.",
+    "la storia inizia con la nascita di gesù e prosegue con i suoi miracoli e altri passi della bibbia. opere in 3d per raccontare queste storie in famiglia e condividere la fede durante tutto l’anno.",
+    "the story begins with the birth of jesus and continues with his miracles and other passages from the bible. 3d pieces for telling these stories as a family and sharing faith throughout the year."
+  ],
+  "LUCAS 2, 1–20": [
+    "LUCAS 2, 1–20",
+    "LUC 2, 1–20",
+    "LUCA 2, 1–20",
+    "LUKE 2:1–20"
+  ],
+  "lucas 2, 1–20": [
+    "lucas 2, 1–20",
+    "luc 2, 1–20",
+    "luca 2, 1–20",
+    "luke 2:1–20"
+  ],
+  "O NASCIMENTO DE JESUS": [
+    "EL NACIMIENTO DE JESÚS",
+    "LA NAISSANCE DE JÉSUS",
+    "LA NASCITA DI GESÙ",
+    "THE BIRTH OF JESUS"
+  ],
+  "o nascimento de jesus": [
+    "el nacimiento de jesús",
+    "la naissance de jésus",
+    "la nascita di gesù",
+    "the birth of jesus"
+  ],
+  "EM BELÉM, JESUS NASCE E É COLOCADO NUMA MANJEDOURA. O PRESÉPIO REPRESENTA ESSA CENA E CONVIDA A PARTILHAR A HISTÓRIA DO NATAL EM FAMÍLIA.": [
+    "EN BELÉN NACE JESÚS Y LO COLOCAN EN UN PESEBRE. EL BELÉN REPRESENTA ESTA ESCENA E INVITA A COMPARTIR LA HISTORIA DE LA NAVIDAD EN FAMILIA.",
+    "À BETHLÉEM, JÉSUS NAÎT ET EST DÉPOSÉ DANS UNE MANGEOIRE. LA CRÈCHE REPRÉSENTE CETTE SCÈNE ET INVITE À PARTAGER L’HISTOIRE DE NOËL EN FAMILLE.",
+    "A BETLEMME NASCE GESÙ E VIENE DEPOSTO IN UNA MANGIATOIA. IL PRESEPE RAPPRESENTA QUESTA SCENA E INVITA A CONDIVIDERE LA STORIA DEL NATALE IN FAMIGLIA.",
+    "IN BETHLEHEM, JESUS IS BORN AND LAID IN A MANGER. THE NATIVITY SET DEPICTS THIS SCENE AND INVITES FAMILIES TO SHARE THE CHRISTMAS STORY."
+  ],
+  "em belém, jesus nasce e é colocado numa manjedoura. o presépio representa essa cena e convida a partilhar a história do natal em família.": [
+    "en belén nace jesús y lo colocan en un pesebre. el belén representa esta escena e invita a compartir la historia de la navidad en familia.",
+    "à bethléem, jésus naît et est déposé dans une mangeoire. la crèche représente cette scène et invite à partager l’histoire de noël en famille.",
+    "a betlemme nasce gesù e viene deposto in una mangiatoia. il presepe rappresenta questa scena e invita a condividere la storia del natale in famiglia.",
+    "in bethlehem, jesus is born and laid in a manger. the nativity set depicts this scene and invites families to share the christmas story."
+  ],
+  "VER PRESÉPIO DE NATAL": [
+    "VER BELÉN DE NAVIDAD",
+    "VOIR LA CRÈCHE DE NOËL",
+    "VEDI IL PRESEPE DI NATALE",
+    "VIEW THE CHRISTMAS NATIVITY SET"
+  ],
+  "ver presépio de natal": [
+    "ver belén de navidad",
+    "voir la crèche de noël",
+    "vedi il presepe di natale",
+    "view the christmas nativity set"
+  ],
+  "LUCAS 2, 8–14": [
+    "LUCAS 2, 8–14",
+    "LUC 2, 8–14",
+    "LUCA 2, 8–14",
+    "LUKE 2:8–14"
+  ],
+  "lucas 2, 8–14": [
+    "lucas 2, 8–14",
+    "luc 2, 8–14",
+    "luca 2, 8–14",
+    "luke 2:8–14"
+  ],
+  "O ANJO ANUNCIA O NASCIMENTO DE JESUS": [
+    "EL ÁNGEL ANUNCIA EL NACIMIENTO DE JESÚS",
+    "L’ANGE ANNONCE LA NAISSANCE DE JÉSUS",
+    "L’ANGELO ANNUNCIA LA NASCITA DI GESÙ",
+    "THE ANGEL ANNOUNCES THE BIRTH OF JESUS"
+  ],
+  "o anjo anuncia o nascimento de jesus": [
+    "el ángel anuncia el nacimiento de jesús",
+    "l’ange annonce la naissance de jésus",
+    "l’angelo annuncia la nascita di gesù",
+    "the angel announces the birth of jesus"
+  ],
+  "UMA PEÇA EM 3D INSPIRADA NA BOA NOTÍCIA QUE O ANJO LEVOU AOS PASTORES EM BELÉM: JESUS TINHA NASCIDO. A COMPOSIÇÃO REÚNE O ANJO E O MENINO NA MANJEDOURA.": [
+    "UNA PIEZA EN 3D INSPIRADA EN LA BUENA NOTICIA QUE EL ÁNGEL LLEVÓ A LOS PASTORES EN BELÉN: JESÚS HABÍA NACIDO. LA COMPOSICIÓN REÚNE AL ÁNGEL Y AL NIÑO EN EL PESEBRE.",
+    "UNE PIÈCE EN 3D INSPIRÉE DE LA BONNE NOUVELLE QUE L’ANGE A ANNONCÉE AUX BERGERS DE BETHLÉEM : JÉSUS ÉTAIT NÉ. LA COMPOSITION RÉUNIT L’ANGE ET L’ENFANT DANS LA MANGEOIRE.",
+    "UN’OPERA IN 3D ISPIRATA ALLA BUONA NOTIZIA CHE L’ANGELO PORTÒ AI PASTORI DI BETLEMME: GESÙ ERA NATO. LA COMPOSIZIONE RIUNISCE L’ANGELO E IL BAMBINO NELLA MANGIATOIA.",
+    "A 3D PIECE INSPIRED BY THE GOOD NEWS THE ANGEL BROUGHT TO THE SHEPHERDS IN BETHLEHEM: JESUS HAD BEEN BORN. THE COMPOSITION BRINGS TOGETHER THE ANGEL AND THE CHILD IN THE MANGER."
+  ],
+  "uma peça em 3d inspirada na boa notícia que o anjo levou aos pastores em belém: jesus tinha nascido. a composição reúne o anjo e o menino na manjedoura.": [
+    "una pieza en 3d inspirada en la buena noticia que el ángel llevó a los pastores en belén: jesús había nacido. la composición reúne al ángel y al niño en el pesebre.",
+    "une pièce en 3d inspirée de la bonne nouvelle que l’ange a annoncée aux bergers de bethléem : jésus était né. la composition réunit l’ange et l’enfant dans la mangeoire.",
+    "un’opera in 3d ispirata alla buona notizia che l’angelo portò ai pastori di betlemme: gesù era nato. la composizione riunisce l’angelo e il bambino nella mangiatoia.",
+    "a 3d piece inspired by the good news the angel brought to the shepherds in bethlehem: jesus had been born. the composition brings together the angel and the child in the manger."
+  ],
+  "ESCULTURA EM 3D COM UM ANJO E O MENINO JESUS NA MANJEDOURA": [
+    "ESCULTURA EN 3D CON UN ÁNGEL Y EL NIÑO JESÚS EN EL PESEBRE",
+    "SCULPTURE EN 3D AVEC UN ANGE ET L’ENFANT JÉSUS DANS LA MANGEOIRE",
+    "SCULTURA IN 3D CON UN ANGELO E GESÙ BAMBINO NELLA MANGIATOIA",
+    "3D SCULPTURE WITH AN ANGEL AND THE INFANT JESUS IN THE MANGER"
+  ],
+  "escultura em 3d com um anjo e o menino jesus na manjedoura": [
+    "escultura en 3d con un ángel y el niño jesús en el pesebre",
+    "sculpture en 3d avec un ange et l’enfant jésus dans la mangeoire",
+    "scultura in 3d con un angelo e gesù bambino nella mangiatoia",
+    "3d sculpture with an angel and the infant jesus in the manger"
+  ],
+  "FOTOGRAFIA EM PREPARAÇÃO": [
+    "FOTOGRAFÍA EN PREPARACIÓN",
+    "PHOTO EN PRÉPARATION",
+    "FOTO IN PREPARAZIONE",
+    "PHOTO IN PREPARATION"
+  ],
+  "fotografia em preparação": [
+    "fotografía en preparación",
+    "photo en préparation",
+    "foto in preparazione",
+    "photo in preparation"
+  ],
+  "PEÇA EM PREPARAÇÃO": [
+    "PIEZA EN PREPARACIÓN",
+    "PIÈCE EN PRÉPARATION",
+    "OPERA IN PREPARAZIONE",
+    "PIECE IN PREPARATION"
+  ],
+  "peça em preparação": [
+    "pieza en preparación",
+    "pièce en préparation",
+    "opera in preparazione",
+    "piece in preparation"
+  ],
+  "MENINO JESUS NA MANJEDOURA": [
+    "NIÑO JESÚS EN EL PESEBRE",
+    "L’ENFANT JÉSUS DANS LA MANGEOIRE",
+    "GESÙ BAMBINO NELLA MANGIATOIA",
+    "BABY JESUS IN THE MANGER"
+  ],
+  "menino jesus na manjedoura": [
+    "niño jesús en el pesebre",
+    "l’enfant jésus dans la mangeoire",
+    "gesù bambino nella mangiatoia",
+    "baby jesus in the manger"
+  ],
+  "LUCAS 2, 6–7": [
+    "LUCAS 2, 6–7",
+    "LUC 2, 6–7",
+    "LUCA 2, 6–7",
+    "LUKE 2:6–7"
+  ],
+  "lucas 2, 6–7": [
+    "lucas 2, 6–7",
+    "luc 2, 6–7",
+    "luca 2, 6–7",
+    "luke 2:6–7"
+  ],
+  "O MENINO JESUS REPOUSA NUMA MANJEDOURA SOB UMA ESTRELA. A PEÇA RECORDA A SIMPLICIDADE DO NASCIMENTO EM BELÉM, ONDE MARIA ENVOLVEU O BEBÉ EM PANOS E O DEITOU NA MANJEDOURA.": [
+    "EL NIÑO JESÚS DESCANSA EN UN PESEBRE BAJO UNA ESTRELLA. LA PIEZA RECUERDA LA SENCILLEZ DEL NACIMIENTO EN BELÉN, DONDE MARÍA ENVOLVIÓ AL BEBÉ EN PAÑALES Y LO ACOSTÓ EN EL PESEBRE.",
+    "L’ENFANT JÉSUS REPOSE DANS UNE MANGEOIRE SOUS UNE ÉTOILE. LA PIÈCE RAPPELLE LA SIMPLICITÉ DE SA NAISSANCE À BETHLÉEM, OÙ MARIE EMMAILLOTA SON ENFANT ET LE COUCHA DANS UNE MANGEOIRE.",
+    "GESÙ BAMBINO RIPOSA IN UNA MANGIATOIA SOTTO UNA STELLA. L’OPERA RICORDA LA SEMPLICITÀ DELLA NASCITA A BETLEMME, DOVE MARIA AVVOLSE IL BAMBINO IN FASCE E LO ADAGIÒ NELLA MANGIATOIA.",
+    "BABY JESUS RESTS IN A MANGER BENEATH A STAR. THE PIECE RECALLS THE SIMPLICITY OF HIS BIRTH IN BETHLEHEM, WHERE MARY WRAPPED HIM IN CLOTH AND LAID HIM IN A MANGER."
+  ],
+  "o menino jesus repousa numa manjedoura sob uma estrela. a peça recorda a simplicidade do nascimento em belém, onde maria envolveu o bebé em panos e o deitou na manjedoura.": [
+    "el niño jesús descansa en un pesebre bajo una estrella. la pieza recuerda la sencillez del nacimiento en belén, donde maría envolvió al bebé en pañales y lo acostó en el pesebre.",
+    "l’enfant jésus repose dans une mangeoire sous une étoile. la pièce rappelle la simplicité de sa naissance à bethléem, où marie emmaillota son enfant et le coucha dans une mangeoire.",
+    "gesù bambino riposa in una mangiatoia sotto una stella. l’opera ricorda la semplicità della nascita a betlemme, dove maria avvolse il bambino in fasce e lo adagiò nella mangiatoia.",
+    "baby jesus rests in a manger beneath a star. the piece recalls the simplicity of his birth in bethlehem, where mary wrapped him in cloth and laid him in a manger."
+  ],
+  "CINCO PÃES E DOIS PEIXES": [
+    "CINCO PANES Y DOS PECES",
+    "CINQ PAINS ET DEUX POISSONS",
+    "CINQUE PANI E DUE PESCI",
+    "FIVE LOAVES AND TWO FISH"
+  ],
+  "cinco pães e dois peixes": [
+    "cinco panes y dos peces",
+    "cinq pains et deux poissons",
+    "cinque pani e due pesci",
+    "five loaves and two fish"
+  ],
+  "MATEUS 14, 13–21": [
+    "MATEO 14, 13–21",
+    "MATTHIEU 14, 13–21",
+    "MATTEO 14, 13–21",
+    "MATTHEW 14:13–21"
+  ],
+  "mateus 14, 13–21": [
+    "mateo 14, 13–21",
+    "matthieu 14, 13–21",
+    "matteo 14, 13–21",
+    "matthew 14:13–21"
+  ],
+  "CINCO PÃES E DOIS PEIXES COMPÕEM A ESCULTURA QUE RECORDA O MILAGRE DA MULTIPLICAÇÃO. JESUS ABENÇOA E REPARTE O ALIMENTO, E A MULTIDÃO COME ATÉ FICAR SATISFEITA.": [
+    "CINCO PANES Y DOS PECES FORMAN LA ESCULTURA QUE RECUERDA EL MILAGRO DE LA MULTIPLICACIÓN. JESÚS BENDICE Y REPARTE LA COMIDA, Y LA MULTITUD COME HASTA QUEDAR SATISFECHA.",
+    "CINQ PAINS ET DEUX POISSONS COMPOSENT CETTE SCULPTURE INSPIRÉE DU MIRACLE DE LA MULTIPLICATION. JÉSUS BÉNIT ET PARTAGE LA NOURRITURE, ET LA FOULE MANGE À SA FAIM.",
+    "CINQUE PANI E DUE PESCI COMPONGONO LA SCULTURA ISPIRATA AL MIRACOLO DELLA MOLTIPLICAZIONE. GESÙ BENEDICE E DIVIDE IL CIBO, E LA FOLLA MANGIA A SAZIETÀ.",
+    "FIVE LOAVES AND TWO FISH MAKE UP THE SCULPTURE, RECALLING THE MIRACLE OF THE FEEDING OF THE MULTITUDE. JESUS BLESSES AND SHARES THE FOOD, AND THE CROWD EATS ITS FILL."
+  ],
+  "cinco pães e dois peixes compõem a escultura que recorda o milagre da multiplicação. jesus abençoa e reparte o alimento, e a multidão come até ficar satisfeita.": [
+    "cinco panes y dos peces forman la escultura que recuerda el milagro de la multiplicación. jesús bendice y reparte la comida, y la multitud come hasta quedar satisfecha.",
+    "cinq pains et deux poissons composent cette sculpture inspirée du miracle de la multiplication. jésus bénit et partage la nourriture, et la foule mange à sa faim.",
+    "cinque pani e due pesci compongono la scultura ispirata al miracolo della moltiplicazione. gesù benedice e divide il cibo, e la folla mangia a sazietà.",
+    "five loaves and two fish make up the sculpture, recalling the miracle of the feeding of the multitude. jesus blesses and shares the food, and the crowd eats its fill."
+  ],
+  "JESUS CAMINHA SOBRE AS ÁGUAS": [
+    "JESÚS CAMINA SOBRE LAS AGUAS",
+    "JÉSUS MARCHE SUR LES EAUX",
+    "GESÙ CAMMINA SULLE ACQUE",
+    "JESUS WALKS ON WATER"
+  ],
+  "jesus caminha sobre as águas": [
+    "jesús camina sobre las aguas",
+    "jésus marche sur les eaux",
+    "gesù cammina sulle acque",
+    "jesus walks on water"
+  ],
+  "MATEUS 14, 22–33": [
+    "MATEO 14, 22–33",
+    "MATTHIEU 14, 22–33",
+    "MATTEO 14, 22–33",
+    "MATTHEW 14:22–33"
+  ],
+  "mateus 14, 22–33": [
+    "mateo 14, 22–33",
+    "matthieu 14, 22–33",
+    "matteo 14, 22–33",
+    "matthew 14:22–33"
+  ],
+  "JESUS ATRAVESSA AS ÁGUAS AGITADAS PARA SE APROXIMAR DOS DISCÍPULOS. A FIGURA SOBRE AS ONDAS RECORDA O CONVITE À CONFIANÇA QUANDO O MEDO TOMA CONTA.": [
+    "JESÚS ATRAVIESA LAS AGUAS AGITADAS PARA ACERCARSE A LOS DISCÍPULOS. LA FIGURA SOBRE LAS OLAS RECUERDA LA INVITACIÓN A CONFIAR CUANDO NOS DOMINA EL MIEDO.",
+    "JÉSUS TRAVERSE LES EAUX AGITÉES POUR REJOINDRE LES DISCIPLES. SA SILHOUETTE SUR LES VAGUES RAPPELLE L’INVITATION À FAIRE CONFIANCE QUAND LA PEUR PREND LE DESSUS.",
+    "GESÙ ATTRAVERSA LE ACQUE AGITATE PER RAGGIUNGERE I DISCEPOLI. LA FIGURA SULLE ONDE RICORDA L’INVITO ALLA FIDUCIA QUANDO PREVALE LA PAURA.",
+    "JESUS CROSSES THE ROUGH WATERS TO REACH HIS DISCIPLES. HIS FIGURE ABOVE THE WAVES RECALLS THE INVITATION TO TRUST WHEN FEAR TAKES OVER."
+  ],
+  "jesus atravessa as águas agitadas para se aproximar dos discípulos. a figura sobre as ondas recorda o convite à confiança quando o medo toma conta.": [
+    "jesús atraviesa las aguas agitadas para acercarse a los discípulos. la figura sobre las olas recuerda la invitación a confiar cuando nos domina el miedo.",
+    "jésus traverse les eaux agitées pour rejoindre les disciples. sa silhouette sur les vagues rappelle l’invitation à faire confiance quand la peur prend le dessus.",
+    "gesù attraversa le acque agitate per raggiungere i discepoli. la figura sulle onde ricorda l’invito alla fiducia quando prevale la paura.",
+    "jesus crosses the rough waters to reach his disciples. his figure above the waves recalls the invitation to trust when fear takes over."
+  ],
+  "O TOQUE DE FÉ": [
+    "EL TOQUE DE FE",
+    "LE GESTE DE FOI",
+    "IL TOCCO DELLA FEDE",
+    "THE TOUCH OF FAITH"
+  ],
+  "o toque de fé": [
+    "el toque de fe",
+    "le geste de foi",
+    "il tocco della fede",
+    "the touch of faith"
+  ],
+  "MARCOS 5, 25–34": [
+    "MARCOS 5, 25–34",
+    "MARC 5, 25–34",
+    "MARCO 5, 25–34",
+    "MARK 5:25–34"
+  ],
+  "marcos 5, 25–34": [
+    "marcos 5, 25–34",
+    "marc 5, 25–34",
+    "marco 5, 25–34",
+    "mark 5:25–34"
+  ],
+  "UMA MULHER AJOELHA-SE JUNTO AO MANTO DE JESUS EM MEIO À MULTIDÃO. A COMPOSIÇÃO É INSPIRADA NA MULHER QUE TOCOU NAS SUAS VESTES COM FÉ E ENCONTROU CURA.": [
+    "UNA MUJER SE ARRODILLA JUNTO AL MANTO DE JESÚS EN MEDIO DE LA MULTITUD. LA COMPOSICIÓN SE INSPIRA EN LA MUJER QUE TOCÓ SU ROPA CON FE Y ENCONTRÓ LA CURACIÓN.",
+    "UNE FEMME S’AGENOUILLE PRÈS DU MANTEAU DE JÉSUS AU MILIEU DE LA FOULE. LA COMPOSITION S’INSPIRE DE CELLE QUI A TOUCHÉ SON VÊTEMENT AVEC FOI ET A ÉTÉ GUÉRIE.",
+    "UNA DONNA SI INGINOCCHIA ACCANTO AL MANTELLO DI GESÙ TRA LA FOLLA. LA COMPOSIZIONE SI ISPIRA ALLA DONNA CHE TOCCÒ CON FEDE LE SUE VESTI E GUARÌ.",
+    "A WOMAN KNEELS BY JESUS’ CLOAK AMID THE CROWD. THE COMPOSITION IS INSPIRED BY THE WOMAN WHO TOUCHED HIS GARMENT IN FAITH AND WAS HEALED."
+  ],
+  "uma mulher ajoelha-se junto ao manto de jesus em meio à multidão. a composição é inspirada na mulher que tocou nas suas vestes com fé e encontrou cura.": [
+    "una mujer se arrodilla junto al manto de jesús en medio de la multitud. la composición se inspira en la mujer que tocó su ropa con fe y encontró la curación.",
+    "une femme s’agenouille près du manteau de jésus au milieu de la foule. la composition s’inspire de celle qui a touché son vêtement avec foi et a été guérie.",
+    "una donna si inginocchia accanto al mantello di gesù tra la folla. la composizione si ispira alla donna che toccò con fede le sue vesti e guarì.",
+    "a woman kneels by jesus’ cloak amid the crowd. the composition is inspired by the woman who touched his garment in faith and was healed."
+  ],
+  "MÃOS QUE CONFORTAM E CURAM": [
+    "MANOS QUE CONSUELAN Y CURAN",
+    "DES MAINS QUI RÉCONFORTENT ET GUÉRISSENT",
+    "MANI CHE CONSOLANO E GUARISCONO",
+    "HANDS THAT COMFORT AND HEAL"
+  ],
+  "mãos que confortam e curam": [
+    "manos que consuelan y curan",
+    "des mains qui réconfortent et guérissent",
+    "mani che consolano e guariscono",
+    "hands that comfort and heal"
+  ],
+  "LUCAS 13, 10–13": [
+    "LUCAS 13, 10–13",
+    "LUC 13, 10–13",
+    "LUCA 13, 10–13",
+    "LUKE 13:10–13"
+  ],
+  "lucas 13, 10–13": [
+    "lucas 13, 10–13",
+    "luc 13, 10–13",
+    "luca 13, 10–13",
+    "luke 13:10–13"
+  ],
+  "O GESTO DE JESUS AO ACOLHER UMA MULHER AJOELHADA EVOCA A CURA DA MULHER ENCURVADA. A PEÇA INTERPRETA LIVREMENTE A PASSAGEM EM QUE JESUS LHE IMPÕE AS MÃOS E ELA VOLTA A ENDIREITAR-SE.": [
+    "EL GESTO DE JESÚS AL ACOGER A UNA MUJER ARRODILLADA EVOCA LA CURACIÓN DE LA MUJER ENCORVADA. LA PIEZA INTERPRETA LIBREMENTE EL PASAJE EN EL QUE JESÚS LE IMPONE LAS MANOS Y ELLA VUELVE A ENDEREZARSE.",
+    "LE GESTE DE JÉSUS ACCUEILLANT UNE FEMME AGENOUILLÉE ÉVOQUE LA GUÉRISON DE LA FEMME COURBÉE. LA PIÈCE INTERPRÈTE LIBREMENT LE PASSAGE OÙ JÉSUS LUI IMPOSE LES MAINS ET OÙ ELLE SE REDRESSE.",
+    "IL GESTO DI GESÙ CHE ACCOGLIE UNA DONNA INGINOCCHIATA EVOCA LA GUARIGIONE DELLA DONNA CURVA. L’OPERA INTERPRETA LIBERAMENTE IL PASSO IN CUI GESÙ LE IMPONE LE MANI E LEI SI RADDRIZZA.",
+    "JESUS’ GESTURE TOWARD A KNEELING WOMAN EVOKES THE HEALING OF THE BENT-OVER WOMAN. THE PIECE FREELY INTERPRETS THE PASSAGE IN WHICH JESUS LAYS HANDS ON HER AND SHE STANDS UPRIGHT AGAIN."
+  ],
+  "o gesto de jesus ao acolher uma mulher ajoelhada evoca a cura da mulher encurvada. a peça interpreta livremente a passagem em que jesus lhe impõe as mãos e ela volta a endireitar-se.": [
+    "el gesto de jesús al acoger a una mujer arrodillada evoca la curación de la mujer encorvada. la pieza interpreta libremente el pasaje en el que jesús le impone las manos y ella vuelve a enderezarse.",
+    "le geste de jésus accueillant une femme agenouillée évoque la guérison de la femme courbée. la pièce interprète librement le passage où jésus lui impose les mains et où elle se redresse.",
+    "il gesto di gesù che accoglie una donna inginocchiata evoca la guarigione della donna curva. l’opera interpreta liberamente il passo in cui gesù le impone le mani e lei si raddrizza.",
+    "jesus’ gesture toward a kneeling woman evokes the healing of the bent-over woman. the piece freely interprets the passage in which jesus lays hands on her and she stands upright again."
+  ],
+  "O LEÃO E O CORDEIRO": [
+    "EL LEÓN Y EL CORDERO",
+    "LE LION ET L’AGNEAU",
+    "IL LEONE E L’AGNELLO",
+    "THE LION AND THE LAMB"
+  ],
+  "o leão e o cordeiro": [
+    "el león y el cordero",
+    "le lion et l’agneau",
+    "il leone e l’agnello",
+    "the lion and the lamb"
+  ],
+  "APOCALIPSE 5, 5–6": [
+    "APOCALIPSIS 5, 5–6",
+    "APOCALYPSE 5, 5–6",
+    "APOCALISSE 5, 5–6",
+    "REVELATION 5:5–6"
+  ],
+  "apocalipse 5, 5–6": [
+    "apocalipsis 5, 5–6",
+    "apocalypse 5, 5–6",
+    "apocalisse 5, 5–6",
+    "revelation 5:5–6"
+  ],
+  "O LEÃO E O CORDEIRO APARECEM LADO A LADO NUMA LEITURA SIMBÓLICA DA VISÃO DO APOCALIPSE. O LEÃO DA TRIBO DE JUDÁ E O CORDEIRO SÃO IMAGENS DE CRISTO QUE EVOCAM VITÓRIA E SACRIFÍCIO.": [
+    "EL LEÓN Y EL CORDERO APARECEN JUNTOS EN UNA LECTURA SIMBÓLICA DE LA VISIÓN DEL APOCALIPSIS. EL LEÓN DE LA TRIBU DE JUDÁ Y EL CORDERO SON IMÁGENES DE CRISTO QUE EVOCAN VICTORIA Y SACRIFICIO.",
+    "LE LION ET L’AGNEAU SE CÔTOIENT DANS UNE LECTURE SYMBOLIQUE DE LA VISION DE L’APOCALYPSE. LE LION DE LA TRIBU DE JUDA ET L’AGNEAU SONT DES IMAGES DU CHRIST QUI ÉVOQUENT LA VICTOIRE ET LE SACRIFICE.",
+    "IL LEONE E L’AGNELLO COMPAIONO FIANCO A FIANCO IN UNA LETTURA SIMBOLICA DELLA VISIONE DELL’APOCALISSE. IL LEONE DELLA TRIBÙ DI GIUDA E L’AGNELLO SONO IMMAGINI DI CRISTO CHE EVOCANO VITTORIA E SACRIFICIO.",
+    "THE LION AND LAMB APPEAR SIDE BY SIDE IN A SYMBOLIC READING OF REVELATION. THE LION OF THE TRIBE OF JUDAH AND THE LAMB ARE IMAGES OF CHRIST THAT EVOKE VICTORY AND SACRIFICE."
+  ],
+  "o leão e o cordeiro aparecem lado a lado numa leitura simbólica da visão do apocalipse. o leão da tribo de judá e o cordeiro são imagens de cristo que evocam vitória e sacrifício.": [
+    "el león y el cordero aparecen juntos en una lectura simbólica de la visión del apocalipsis. el león de la tribu de judá y el cordero son imágenes de cristo que evocan victoria y sacrificio.",
+    "le lion et l’agneau se côtoient dans une lecture symbolique de la vision de l’apocalypse. le lion de la tribu de juda et l’agneau sont des images du christ qui évoquent la victoire et le sacrifice.",
+    "il leone e l’agnello compaiono fianco a fianco in una lettura simbolica della visione dell’apocalisse. il leone della tribù di giuda e l’agnello sono immagini di cristo che evocano vittoria e sacrificio.",
+    "the lion and lamb appear side by side in a symbolic reading of revelation. the lion of the tribe of judah and the lamb are images of christ that evoke victory and sacrifice."
+  ],
+  "O CORDÃO DE TRÊS FIOS": [
+    "EL CORDÓN DE TRES HILOS",
+    "LE CORDON À TROIS FILS",
+    "LA CORDA A TRE FILI",
+    "THE CORD OF THREE STRANDS"
+  ],
+  "o cordão de três fios": [
+    "el cordón de tres hilos",
+    "le cordon à trois fils",
+    "la corda a tre fili",
+    "the cord of three strands"
+  ],
+  "ECLESIASTES 4, 12": [
+    "ECLESIASTÉS 4, 12",
+    "ECCLÉSIASTE 4, 12",
+    "QOÈLET 4, 12",
+    "ECCLESIASTES 4:12"
+  ],
+  "eclesiastes 4, 12": [
+    "eclesiastés 4, 12",
+    "ecclésiaste 4, 12",
+    "qoèlet 4, 12",
+    "ecclesiastes 4:12"
+  ],
+  "TRÊS FIOS ENTRELAÇAM-SE NUM NÓ EM FORMA DE INFINITO. A ESCULTURA TRADUZ A IMAGEM BÍBLICA DO CORDÃO DE TRÊS FIOS COMO SINAL DA FORÇA QUE NASCE DA UNIÃO.": [
+    "TRES HILOS SE ENTRELAZAN EN UN NUDO CON FORMA DE INFINITO. LA ESCULTURA REPRESENTA EL CORDÓN BÍBLICO DE TRES HILOS COMO SÍMBOLO DE LA FUERZA QUE NACE DE LA UNIÓN.",
+    "TROIS FILS S’ENTRELACENT EN UN NŒUD EN FORME D’INFINI. LA SCULPTURE TRADUIT L’IMAGE BIBLIQUE DU CORDON À TROIS FILS COMME SYMBOLE DE LA FORCE QUI NAÎT DE L’UNION.",
+    "TRE FILI SI INTRECCIANO IN UN NODO A FORMA DI INFINITO. LA SCULTURA INTERPRETA LA CORDA BIBLICA A TRE FILI COME SIMBOLO DELLA FORZA CHE NASCE DALL’UNIONE.",
+    "THREE STRANDS INTERTWINE IN AN INFINITY-SHAPED KNOT. THE SCULPTURE INTERPRETS THE BIBLICAL THREE-STRAND CORD AS A SIGN OF THE STRENGTH THAT COMES FROM UNITY."
+  ],
+  "três fios entrelaçam-se num nó em forma de infinito. a escultura traduz a imagem bíblica do cordão de três fios como sinal da força que nasce da união.": [
+    "tres hilos se entrelazan en un nudo con forma de infinito. la escultura representa el cordón bíblico de tres hilos como símbolo de la fuerza que nace de la unión.",
+    "trois fils s’entrelacent en un nœud en forme d’infini. la sculpture traduit l’image biblique du cordon à trois fils comme symbole de la force qui naît de l’union.",
+    "tre fili si intrecciano in un nodo a forma di infinito. la scultura interpreta la corda biblica a tre fili come simbolo della forza che nasce dall’unione.",
+    "three strands intertwine in an infinity-shaped knot. the sculpture interprets the biblical three-strand cord as a sign of the strength that comes from unity."
+  ],
+  "ÁRVORES DA ALEGRIA": [
+    "ÁRBOLES DE LA ALEGRÍA",
+    "ARBRES DE LA JOIE",
+    "ALBERI DELLA GIOIA",
+    "TREES OF JOY"
+  ],
+  "árvores da alegria": [
+    "árboles de la alegría",
+    "arbres de la joie",
+    "alberi della gioia",
+    "trees of joy"
+  ],
+  "ISAÍAS 55, 12–13": [
+    "ISAÍAS 55, 12–13",
+    "ISAÏE 55, 12–13",
+    "ISAIA 55, 12–13",
+    "ISAIAH 55:12–13"
+  ],
+  "isaías 55, 12–13": [
+    "isaías 55, 12–13",
+    "isaïe 55, 12–13",
+    "isaia 55, 12–13",
+    "isaiah 55:12–13"
+  ],
+  "TRÊS ÁRVORES EM TONS NATURAIS EVOCAM A ALEGRIA DA CRIAÇÃO NA LINGUAGEM POÉTICA DE ISAÍAS, QUE DESCREVE AS ÁRVORES DO CAMPO A BATER PALMAS.": [
+    "TRES ÁRBOLES EN TONOS NATURALES EVOCAN LA ALEGRÍA DE LA CREACIÓN EN EL LENGUAJE POÉTICO DE ISAÍAS, QUE DESCRIBE A LOS ÁRBOLES DEL CAMPO APLAUDIENDO.",
+    "TROIS ARBRES AUX TONS NATURELS ÉVOQUENT LA JOIE DE LA CRÉATION DANS LE LANGAGE POÉTIQUE D’ISAÏE, QUI DÉCRIT LES ARBRES DES CHAMPS APPLAUDISSANT.",
+    "TRE ALBERI IN TONALITÀ NATURALI EVOCANO LA GIOIA DEL CREATO NEL LINGUAGGIO POETICO DI ISAIA, CHE DESCRIVE GLI ALBERI DEI CAMPI MENTRE BATTONO LE MANI.",
+    "THREE TREES IN NATURAL TONES EVOKE THE JOY OF CREATION IN ISAIAH’S POETIC LANGUAGE, WHERE THE TREES OF THE FIELD CLAP THEIR HANDS."
+  ],
+  "três árvores em tons naturais evocam a alegria da criação na linguagem poética de isaías, que descreve as árvores do campo a bater palmas.": [
+    "tres árboles en tonos naturales evocan la alegría de la creación en el lenguaje poético de isaías, que describe a los árboles del campo aplaudiendo.",
+    "trois arbres aux tons naturels évoquent la joie de la création dans le langage poétique d’isaïe, qui décrit les arbres des champs applaudissant.",
+    "tre alberi in tonalità naturali evocano la gioia del creato nel linguaggio poetico di isaia, che descrive gli alberi dei campi mentre battono le mani.",
+    "three trees in natural tones evoke the joy of creation in isaiah’s poetic language, where the trees of the field clap their hands."
+  ],
+  "OLÁ! GOSTARIA DE SABER O PREÇO DA PEÇA": [
+    "¡HOLA! ME GUSTARÍA SABER EL PRECIO DE LA PIEZA",
+    "BONJOUR ! JE VOUDRAIS CONNAÎTRE LE PRIX DE LA PIÈCE",
+    "BUONGIORNO! VORREI SAPERE IL PREZZO DELL’OPERA",
+    "HELLO! I’D LIKE TO KNOW THE PRICE OF THE PIECE"
+  ],
+  "olá! gostaria de saber o preço da peça": [
+    "¡hola! me gustaría saber el precio de la pieza",
+    "bonjour ! je voudrais connaître le prix de la pièce",
+    "buongiorno! vorrei sapere il prezzo dell’opera",
+    "hello! i’d like to know the price of the piece"
+  ],
+  "CONSULTAR PREÇO PELO WHATSAPP": [
+    "CONSULTAR PRECIO POR WHATSAPP",
+    "DEMANDER LE PRIX PAR WHATSAPP",
+    "CHIEDI IL PREZZO SU WHATSAPP",
+    "ASK FOR THE PRICE ON WHATSAPP"
+  ],
+  "consultar preço pelo whatsapp": [
+    "consultar precio por whatsapp",
+    "demander le prix par whatsapp",
+    "chiedi il prezzo su whatsapp",
+    "ask for the price on whatsapp"
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

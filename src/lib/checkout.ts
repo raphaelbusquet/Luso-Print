@@ -62,7 +62,7 @@ async function call<T>(body: Record<string, unknown>): Promise<T> {
 
 // Só o necessário vai para o servidor (ele recalcula o preço).
 const toLines = (items: CartItem[]) => items.map(i => ({
-  productId: i.productId, name: i.name, price: i.price, qty: i.qty, note: i.note,
+  productId: i.productId, name: i.name, price: i.regularPrice ?? i.price, qty: i.qty, note: i.note,
   size: i.size, mono: i.mono, letraColorName: i.letraColorName, nomeColorName: i.nomeColorName,
   previewUrl: i.previewUrl, img: i.img,
 }))
