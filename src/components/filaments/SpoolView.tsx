@@ -95,7 +95,7 @@ export function SpoolView({ spool, colors, onChange, onLabel, onClose }: {
       {!finished && <>
         <div style={fieldLabel}>Vou usar (gramas)</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {[25, 50, 100, 250, 500, 750].map(v => <button key={v} onClick={() => setGrams(String(v))} style={chip(g === v)}>{v} g</button>)}
+          {[25, 50, 100, 250, 500, 750, 1000].map(v => <button key={v} onClick={() => setGrams(String(v))} style={chip(g === v)}>{v === 1000 ? '1 kg' : `${v} g`}</button>)}
         </div>
         <input style={{ ...textInput, marginTop: 10, fontSize: 22, textAlign: 'center' }} value={grams} inputMode="numeric" placeholder="0 g"
           onChange={e => setGrams(e.target.value.replace(/\D/g, '').slice(0, 5))} aria-label="Gramas a usar" />

@@ -28,6 +28,7 @@ import { MaterialsProvider } from './context/MaterialsContext'
 import { AdminPage } from './pages/AdminPage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { OrderPage } from './pages/OrderPage'
+import { useAuthReturn } from './lib/authReturn'
 
 function HomePage() {
   const [authOpen, setAuthOpen] = useState(false)
@@ -64,6 +65,7 @@ const FilamentsPage = lazy(() => import('./pages/FilamentsPage').then(m => ({ de
 
 function AppInner() {
   const { pathname } = useLocation()
+  useAuthReturn()
   return (
     <>
     <ScrollToTop />

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { rememberAuthReturn } from '../lib/authReturn'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 import { MfaGate } from '../components/admin/MfaGate'
 import { loadAll, kg, isLight, spoolSwatch, type Spool, type ColorDef } from '../components/filaments/api'
@@ -61,7 +62,7 @@ export function FilamentsPage() {
           </p>
           {user
             ? <button onClick={() => supabase.auth.signOut().then(() => location.reload())} style={bigButton(false)}>Sair e entrar com outra conta</button>
-            : <button onClick={() => supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/filamentos` } })} style={bigButton(true)}>Entrar com Google</button>}
+            : <button onClick={() => { rememberAuthReturn(location.pathname); supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}${location.pathname}` } }) }} style={bigButton(true)}>Entrar com Google</button>}
         </div>
       </div>
     )
