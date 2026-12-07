@@ -23,7 +23,7 @@ function useHomeScreenApp() {
       document.head.appendChild(el); added.push(el)
     }
     add('link', { rel: 'manifest', href: '/filamentos.webmanifest' })
-    add('link', { rel: 'apple-touch-icon', href: '/assets/brand/filamentos-180.png' })
+    add('link', { rel: 'apple-touch-icon', href: '/assets/brand/filamentos-app-180.png' })
     add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' })
     add('meta', { name: 'mobile-web-app-capable', content: 'yes' })
     add('meta', { name: 'apple-mobile-web-app-title', content: 'Filamentos' })
