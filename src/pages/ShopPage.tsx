@@ -1,8 +1,9 @@
 import { translate as t } from '../i18n/translate'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import { UNIVERSOS } from '../data'
-import { ALL_SHOP_PRODUCTS, VISUAL_COLORS } from '../data/shop'
+import { VISUAL_COLORS } from '../data/shop'
+import { useShopProducts } from '../lib/liveProducts'
 import { CatalogFavoriteButton } from '../components/ui/CatalogFavoriteButton'
 import { useCart } from '../context/CartContext'
 import { Announce } from '../components/layout/Announce'
@@ -93,6 +94,7 @@ const TAG_LABELS: Record<string, string> = {
 }
 
 export function ShopPage() {
+  const ALL_SHOP_PRODUCTS = useShopProducts()
   const { universoId } = useParams<{ universoId?: string }>()
   const [searchParams] = useSearchParams()
   const { count: cartCount } = useCart()
@@ -109,13 +111,14 @@ export function ShopPage() {
   const [selColors, setSelColors] = useState<string[]>([])
   const [selTag, setSelTag] = useState<string>(searchParams.get('tag') ?? '')
 
+  // ?produto=… abre o produto uma vez (produtos novos do admin só chegam depois de o banco responder).
+  const openedFromUrl = useRef(false)
   useEffect(() => {
     const produtoId = searchParams.get('produto')
-    if (produtoId) {
-      const found = ALL_SHOP_PRODUCTS.find(p => p.id === produtoId)
-      if (found) setSelectedProduct(found)
-    }
-  }, [])
+    if (!produtoId || openedFromUrl.current) return
+    const found = ALL_SHOP_PRODUCTS.find(p => p.id === produtoId)
+    if (found) { openedFromUrl.current = true; setSelectedProduct(found) }
+  }, [ALL_SHOP_PRODUCTS])
 
   const toggleU = (id: string) =>
     setSelUniversos(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id])

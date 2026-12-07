@@ -20,7 +20,16 @@ export type SiteProduct = {
   category: string
   weightG: number
   baseId?: string
+  // Só produtos com cartão na loja: o admin pode mudar descrição e fotos (e o preço, se editPrice).
+  universoId?: string
+  description?: string
+  images?: string[]
+  tag?: string
+  editPrice?: boolean
 }
+
+// Preço com regras próprias no código (variantes/tamanhos): no admin só se mudam descrição e fotos.
+const PRICE_IN_CODE = new Set(['familia-funko'])
 
 const CATEGORY: Record<string, string> = {
   bebes: 'Bebés & Crianças', cozinha: 'Cozinha', mamaes: 'Família', deco: 'Decoração', sala: 'Sala',
@@ -38,7 +47,12 @@ export function siteProducts(): SiteProduct[] {
   // Loja (tem prioridade sobre a lista antiga da página inicial)
   for (const p of ALL_SHOP_PRODUCTS) {
     if (p.quoteOnly || p.comingSoon || p.universoId === 'natal') continue // Natal: ids reais do cesto mais abaixo
-    add({ id: p.id, name: p.name, price: p.price, img: p.img, category: CATEGORY[p.universoId] ?? p.universoId, weightG: weightFor(p.id, WEIGHT_BY_UNIVERSO_G[p.universoId] ?? DEFAULT_WEIGHT_G) })
+    add({
+      id: p.id, name: p.name, price: p.price, img: p.img, category: CATEGORY[p.universoId] ?? p.universoId,
+      weightG: weightFor(p.id, WEIGHT_BY_UNIVERSO_G[p.universoId] ?? DEFAULT_WEIGHT_G),
+      universoId: p.universoId, description: p.description, images: [...new Set(p.imgs ?? [p.img])], tag: p.tag,
+      editPrice: !p.priceFrom && !PRICE_IN_CODE.has(p.id),
+    })
   }
   // Funko: um preço por número de pessoas
   const funko = ALL_SHOP_PRODUCTS.find(p => p.id === 'familia-funko')
@@ -54,17 +68,22 @@ export function siteProducts(): SiteProduct[] {
   for (const s of BUSINESS_SOLUTIONS) {
     if (!(BEAUTY_CART_IDS as readonly string[]).includes(s.id) || !('price' in s) || typeof s.price !== 'number') continue
     const price = 'promotionalPrice' in s && typeof s.promotionalPrice === 'number' ? s.promotionalPrice : s.price
-    add({ id: s.id, name: s.title, price, img: s.image, category: 'Beauty & Formação', weightG: weightFor(s.id, DEFAULT_WEIGHT_G) })
+    const img = s.image
+    add({
+      id: s.id, name: s.title, price, img, category: 'Beauty & Formação', weightG: weightFor(s.id, DEFAULT_WEIGHT_G),
+      // 'beauty' não é secção da loja: só marca que tem página própria (descrição e fotos editáveis no admin).
+      universoId: 'beauty', description: s.description, images: 'images' in s && s.images ? [...s.images] : [img], editPrice: true,
+    })
   }
   for (const [kit, sizes] of Object.entries(NAIL_KIT_PRICES) as [NailKitId, Partial<Record<NailKitSize, number | null>>][]) {
     for (const [size, price] of Object.entries(sizes)) {
       if (typeof price !== 'number') continue
       const id = nailKitProductId(kit, Number(size) as NailKitSize)
-      add({ id, name: `Kit Nail Instrutor — ${NAIL_KIT_NAMES[kit]} ${size} cm`, price, img: NAIL_KIT_IMG, category: 'Beauty & Formação', weightG: weightFor(id, 600) })
+      add({ id, name: `Kit Nail Instrutor — ${NAIL_KIT_NAMES[kit]} ${size} cm`, price, img: NAIL_KIT_IMG, category: 'Beauty & Formação', weightG: weightFor(id, 600), editPrice: true })
     }
   }
-  add({ id: NAIL_KIT_EXTRA_BIT_ID, name: 'Kit Nail — broca extra', price: NAIL_KIT_EXTRA_BIT_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_EXTRA_BIT_ID, 20) })
-  add({ id: NAIL_KIT_PERSONALIZATION_ID, name: 'Kit Nail — personalização (nome ou logótipo)', price: NAIL_KIT_PERSONALIZATION_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_PERSONALIZATION_ID, 1) })
+  add({ id: NAIL_KIT_EXTRA_BIT_ID, name: 'Kit Nail — broca extra', price: NAIL_KIT_EXTRA_BIT_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_EXTRA_BIT_ID, 20), editPrice: true })
+  add({ id: NAIL_KIT_PERSONALIZATION_ID, name: 'Kit Nail — personalização (nome ou logótipo)', price: NAIL_KIT_PERSONALIZATION_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_PERSONALIZATION_ID, 1), editPrice: true })
   for (const product of BUSINESS_SOLUTIONS.filter(product => isKeychainPackProduct(product.id))) {
     for (const pack of KEYCHAIN_PACKS) {
       for (const withNfc of [false, true]) {

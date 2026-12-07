@@ -30,6 +30,9 @@ const COUPON_PCT = 0.1
 // Pré-visualizações de letreiros só da pasta pública do próprio Supabase.
 const PREVIEW_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/generated-images/`
 const isOwnPreview = (u: unknown): u is string => typeof u === 'string' && u.startsWith(PREVIEW_PREFIX) && !u.includes('..')
+// Fotos de produtos enviadas no admin (aba Produtos).
+const PRODUCT_IMG_PREFIX = `${SUPABASE_URL}/storage/v1/object/public/product-images/`
+const isProductPhoto = (u: unknown): u is string => typeof u === 'string' && u.startsWith(PRODUCT_IMG_PREFIX) && !u.includes('..')
 
 type Method = 'stripe' | 'mbway' | 'transfer'
 const availableMethods = (): Method[] => [
@@ -73,33 +76,53 @@ async function syncProducts(db: SupabaseClient, catalog: Catalog | null, force =
   const { data: state } = await db.from('products_sync').select('catalog_generated_at').maybeSingle()
   if (!force && state?.catalog_generated_at === catalog.generatedAt) { syncedGeneratedAt = catalog.generatedAt; return { synced: false, reason: 'em dia' } }
   const now = new Date().toISOString()
-  const rows = catalog.products.map(p => ({ ...p, active: true, synced_at: now }))
+  const rows = catalog.products.map(p => ({ ...p, source: 'site', active: true, synced_at: now }))
   const { error } = await db.from('products').upsert(rows, { onConflict: 'id' })
   if (error) { console.error('sync produtos', error); return { synced: false, reason: error.message } }
   const ids = rows.map(r => r.id)
-  await db.from('products').update({ active: false, synced_at: now }).not('id', 'in', `(${ids.map(i => `"${i}"`).join(',')})`).eq('active', true)
+  await db.from('products').update({ active: false, synced_at: now }).not('id', 'in', `(${ids.map(i => `"${i}"`).join(',')})`).eq('active', true).eq('source', 'site')
   await db.from('products_sync').upsert({ id: true, catalog_generated_at: catalog.generatedAt, synced_at: now })
   syncedGeneratedAt = catalog.generatedAt
-  weightCache = { at: 0, data: {} }
+  overrideCache = { at: 0, data: { prices: {}, weights: {} } }
   return { synced: true, count: rows.length }
 }
 
-let weightCache: { at: number; data: Record<string, number> } = { at: 0, data: {} }
-async function weightOverrides(db: SupabaseClient): Promise<Record<string, number>> {
-  if (weightCache.at && Date.now() - weightCache.at < 5 * 60_000) return weightCache.data
-  const { data, error } = await db.from('products').select('id,weight_override_g').not('weight_override_g', 'is', null)
-  if (error) { console.error('pesos', error); return weightCache.data }
-  weightCache = { at: Date.now(), data: Object.fromEntries((data ?? []).map(r => [r.id, Number(r.weight_override_g)])) }
-  return weightCache.data
+// Correções do admin por cima do catálogo publicado: pesos, preços dos produtos do site e
+// produtos novos criados no admin (source = 'admin', só existem no banco).
+type Overrides = { prices: Record<string, number>; weights: Record<string, number> }
+let overrideCache: { at: number; data: Overrides } = { at: 0, data: { prices: {}, weights: {} } }
+async function productOverrides(db: SupabaseClient): Promise<Overrides> {
+  if (overrideCache.at && Date.now() - overrideCache.at < 60_000) return overrideCache.data
+  const { data, error } = await db.from('products')
+    .select('id,source,active,price,price_override,edit_price,weight_g,weight_override_g')
+    .or('weight_override_g.not.is.null,price_override.not.is.null,source.eq.admin')
+  if (error) { console.error('correções de produtos', error); return overrideCache.data }
+  const out: Overrides = { prices: {}, weights: {} }
+  for (const r of data ?? []) {
+    if (r.source === 'admin') {
+      if (!r.active) continue // escondido no admin: deixa de ter preço conferido
+      out.prices[r.id] = Number(r.price)
+      out.weights[r.id] = Number(r.weight_override_g ?? r.weight_g)
+      continue
+    }
+    if (r.weight_override_g != null) out.weights[r.id] = Number(r.weight_override_g)
+    if (r.edit_price && r.price_override != null) out.prices[r.id] = Number(r.price_override)
+  }
+  overrideCache = { at: Date.now(), data: out }
+  return out
 }
 
-// Catálogo do site com os pesos corrigidos no admin por cima.
+// Catálogo do site com as correções do admin por cima.
 async function catalogWithWeights(db: SupabaseClient): Promise<Catalog | null> {
   const catalog = await getCatalog()
   if (!catalog) return null
   await syncProducts(db, catalog)
-  const overrides = await weightOverrides(db)
-  return Object.keys(overrides).length ? { ...catalog, weights: { ...(catalog.weights ?? {}), ...overrides } } : catalog
+  const o = await productOverrides(db)
+  return {
+    ...catalog,
+    prices: { ...catalog.prices, ...o.prices },
+    weights: { ...(catalog.weights ?? {}), ...o.weights },
+  }
 }
 
 /* ── Tabela de portes (shipping_* no banco) ────────────────────────────── */
@@ -247,6 +270,7 @@ function publicSummary(o: OrderRow) {
 function photoUrl(i: { img?: string; previewUrl?: string }): string | undefined {
   if (isOwnPreview(i.previewUrl)) return i.previewUrl
   if (typeof i.img === 'string' && /^\/assets\/[\w./-]+$/.test(i.img)) return `${SITE_URL}${encodeURI(i.img)}`
+  if (isProductPhoto(i.img)) return i.img
   return undefined
 }
 

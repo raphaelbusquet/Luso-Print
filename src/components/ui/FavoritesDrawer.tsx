@@ -1,9 +1,10 @@
+import { useShopProducts } from '../../lib/liveProducts'
 import { translate as t } from '../../i18n/translate'
 import { useEffect, useState } from 'react'
 import { useFavorites } from '../../context/FavoritesContext'
-import { ALL_SHOP_PRODUCTS } from '../../data/shop'
 import { BusinessProductModal } from './BusinessProductModal'
 import { BUSINESS_SOLUTIONS } from '../../data/empresas'
+import { useBusinessSolutions, useNailKitPrices } from '../../lib/liveBeauty'
 import { formatPrice } from '../../lib/formatPrice'
 import { ProductModal } from './ProductModal'
 import type { ShopProduct } from '../../data/shop'
@@ -26,20 +27,23 @@ export function FavoritesDrawer({ open, onClose }: Props) {
   const [removed, setRemoved] = useState<string | null>(null)
   const [selectedProduct, setSelectedProduct] = useState<ShopProduct | null>(null)
 
+  const shopProducts = useShopProducts()
+  const businessSolutions = useBusinessSolutions()
+  const nailKit = useNailKitPrices()
   const [selectedSolution, setSelectedSolution] = useState<(typeof BUSINESS_SOLUTIONS)[number] | null>(null)
   const items = [
-    ...ALL_SHOP_PRODUCTS.filter(product => favIds.includes(product.id)).map(product => ({
+    ...shopProducts.filter(product => favIds.includes(product.id)).map(product => ({
       id: product.id,
       name: product.name,
       img: product.img,
       price: product.quoteOnly ? 'Sob consulta' : product.comingSoon ? 'Em breve' : `€${product.price}`,
       openDetails: () => setSelectedProduct(product),
     })),
-    ...BUSINESS_SOLUTIONS.filter(solution => favIds.includes(solution.id)).map(solution => ({
+    ...businessSolutions.filter(solution => favIds.includes(solution.id)).map(solution => ({
       id: solution.id,
       name: solution.title,
       img: solution.image,
-      price: solution.id === 'kit-nail-instrutor' ? `${t('Desde')} ${formatPrice(59)}`
+      price: solution.id === 'kit-nail-instrutor' ? `${t('Desde')} ${formatPrice(nailKit.from)}`
         : solution.price === undefined ? 'Sob consulta' : formatPrice(solution.promotionalPrice ?? solution.price),
       openDetails: () => setSelectedSolution(solution),
     })),

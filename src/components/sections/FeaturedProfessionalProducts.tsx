@@ -1,6 +1,7 @@
 import { formatPrice } from '../../lib/formatPrice'
 import { useState } from 'react'
 import { BUSINESS_SOLUTIONS } from '../../data/empresas'
+import { useBusinessSolutions, useNailKitPrices } from '../../lib/liveBeauty'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import { BusinessProductModal } from '../ui/BusinessProductModal'
 
@@ -10,10 +11,13 @@ type Solution = (typeof BUSINESS_SOLUTIONS)[number]
 export function FeaturedProfessionalProducts() {
   const [selected, setSelected] = useState<Solution | null>(null)
   const mobile = useIsMobile()
-  const products = FEATURED_IDS.map(id => BUSINESS_SOLUTIONS.find(item => item.id === id)!).filter(Boolean)
+  const live = useBusinessSolutions()
+  const nailKit = useNailKitPrices()
+  const products = FEATURED_IDS.map(id => live.find(item => item.id === id)!).filter(Boolean)
 
   const priceLabel = (product: Solution) => {
-    const regular = 'price' in product && typeof product.price === 'number' ? product.price : 59
+    const sale = 'promotionalPrice' in product && typeof product.promotionalPrice === 'number' ? product.promotionalPrice : null
+    const regular = sale ?? ('price' in product && typeof product.price === 'number' ? product.price : nailKit.from)
     const amount = formatPrice(regular)
     return product.id === 'kit-nail-instrutor' ? `Desde ${amount}` : amount
   }
@@ -66,7 +70,7 @@ export function FeaturedProfessionalProducts() {
           })}
         </div>
       </div>
-      {selected && <BusinessProductModal key={selected.id} solution={selected} onClose={() => setSelected(null)} />}
+      {selected && <BusinessProductModal key={selected.id} solution={live.find(x => x.id === selected.id) ?? selected} onClose={() => setSelected(null)} />}
     </section>
   )
 }

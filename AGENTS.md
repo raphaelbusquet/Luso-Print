@@ -74,6 +74,19 @@ Sempre nesta ordem:
   O `/catalog.json` leva preços, pesos e a lista; a função `checkout` copia-a para a tabela `products`
   a cada publicação (ou "Atualizar do site" na aba Produtos). Peso padrão em `src/data/weights.ts`;
   o peso corrigido no admin (`products.weight_override_g`) tem prioridade nos portes.
+- Aba Produtos do admin (migration `20261207100000_products_editable.sql`):
+  - **Editar** um produto da loja grava por cima do código `price_override`, `description_override` e
+    `images_override` (fotos no bucket público `product-images`). A loja (`src/lib/liveProducts.ts`,
+    `useShopProducts()`) aplica-as ao abrir e o checkout confere o preço por elas. O código continua a ser a base:
+    mudar o preço em `shop.ts` não aparece no site enquanto houver `price_override` (o ↺ no admin volta ao do site).
+  - Beauty & Formação (`/beauty`, `src/lib/liveBeauty.ts`): os 4 produtos com preço fixo têm preço, descrição e fotos
+    editáveis (`universo_id = 'beauty'`, que NÃO é secção da loja); Kit Nail por kit/tamanho, broca extra e
+    personalização só o preço (a página do Kit Nail lê-os por `useNailKitPrices()`).
+  - Produtos com preço por opções/tamanhos (`priceFrom`, Funko) e variantes (Natal, letreiros) só têm
+    descrição/fotos ou peso editáveis; o preço deles muda-se no código.
+  - **+ Novo produto** cria uma linha `source = 'admin'` (só no banco) numa secção (`universo_id`). Aparece primeiro
+    nessa secção da loja, sem opções de cor. "Visível na loja" desligado tira-a do site e do checkout.
+  - Um gatilho impede o admin de mudar nome/preço/fotos do código de um produto do site (só os campos *_override).
 - Textos novos do checkout usam `t()`; faltam traduções em `src/i18n/messages.json`.
 
 ## Newsletter
@@ -85,9 +98,15 @@ Sempre nesta ordem:
 
 ## Materiais e cores
 
-- A lista de materiais e cores do admin vem das tabelas `materials` e `colors` (botões "+ Novo material" / "+ Nova cor").
-- Os produtos continuam a dizer em `src/data/shop.ts` (`colorOptions`) que cores/materiais oferecem: para um produto
-  oferecer uma cor ou material novo, acrescentar lá o nome exatamente como foi criado no admin.
+- Desde 07/12 as cores são as reais das bobinas (ex.: `jade white`, nome em minúsculas, `hex` pode ter várias
+  cores separadas por vírgula). Entram sozinhas quando a app Filamentos regista ou muda a cor de uma bobina
+  (gatilho `filament_spools_ensure_color`); "+ Nova cor" no admin cria uma cor num material sem bobina.
+  Migration `20261207180000_cores_reais.sql` apagou as 12 cores genéricas e os pares antigos.
+- Aba Materiais: uma linha por material, só com as cores que existem nele (`material_colors`).
+- Cada produto escolhe as cores no admin (Produtos → Editar → Cores): `products.color_options`
+  (`[{ color, materials }]`, a primeira vem selecionada). Sem escolha (null), a loja usa `colorOptions` de
+  `src/data/shop.ts` (lista antiga com cores genéricas, a substituir produto a produto).
+- O peso com caixa também se muda no Editar (o mesmo `weight_override_g` da lista).
 
 ## Acesso ao admin (código de 6 dígitos)
 
@@ -95,3 +114,17 @@ Sempre nesta ordem:
 - O banco só deixa ver/alterar dados de admin com o código verificado (`is_admin()` exige `aal2`).
 - Perdeu o telemóvel: apagar o fator da pessoa e ela ativa de novo na próxima entrada:
   `delete from auth.mfa_factors where user_id = (select id from auth.users where email = '<email>');`
+
+## Filamentos (app no iPhone)
+
+- `lusoprint.com/filamentos` (`src/pages/FilamentsPage.tsx`, `src/components/filaments/`), só para admins (com o código de 6 dígitos).
+  No iPhone: Safari → Partilhar → Adicionar ao ecrã principal (manifesto `public/filamentos.webmanifest`).
+- Banco: `filament_spools` (uma linha por bobina, código `F0001`… na etiqueta QR), `filament_movements` (histórico),
+  `filament_settings.min_available_g` (mínimo para contar como em stock, 100 g), vista `filament_stock`, fotos no bucket
+  `filament-photos`. Operações só pelas funções `filament_receive` (chegada de N bobinas) e `filament_move`
+  (usar gramas / corrigir / acabou). Migration `20261207120000_filaments.sql`.
+- Um gatilho atualiza `material_colors.available` de cada material × cor que tenha bobinas registadas
+  (total restante ≥ mínimo). Pares sem bobinas continuam manuais na aba Materiais. Quando um par volta a ficar
+  disponível, o webhook `swift-action` (notify-stock) avisa quem pediu aviso de stock.
+- O QR leva `https://www.lusoprint.com/filamentos/F0001`: a câmara do iPhone também abre a bobina direto.
+- `vercel.json` permite a câmara só no próprio site (`camera=(self)`).

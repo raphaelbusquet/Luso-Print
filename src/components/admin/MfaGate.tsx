@@ -84,7 +84,7 @@ export function MfaGate({ email, children }: { email?: string; children: ReactNo
 
   if (step === 'ok') return <>{children}</>
 
-  const signOut = async () => { await supabase.auth.signOut(); window.location.href = '/' }
+  const signOut = async () => { await supabase.auth.signOut({ scope: 'local' }); window.location.href = '/' }
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--linen)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>

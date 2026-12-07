@@ -3,9 +3,17 @@ import { translate as t } from '../../i18n/translate'
 import { NAIL_BITS } from '../../data/nail-bits'
 import { useState } from 'react'
 import {
-  NAIL_KIT_SIZES, NAIL_KIT_PRICES, NAIL_KIT_EXTRA_BIT_PRICE, NAIL_KIT_PERSONALIZATION_PRICE,
-  nailKitProductId, NAIL_KIT_EXTRA_BIT_ID, NAIL_KIT_PERSONALIZATION_ID,
+  NAIL_KIT_SIZES, nailKitProductId, NAIL_KIT_EXTRA_BIT_ID, NAIL_KIT_PERSONALIZATION_ID,
+  NAIL_KIT_EXTRA_BIT_PRICE, NAIL_KIT_PERSONALIZATION_PRICE,
 } from '../../data/nail-kit'
+import { useNailKitPrices } from '../../lib/liveBeauty'
+
+// Os textos dizem €7 / €10 (e "7 €" nas traduções); se o preço mudou no admin, troca pelo atual.
+const withPrice = (text: string, base: number, now: number) => {
+  if (now === base) return text
+  const n = Number.isInteger(now) ? String(now) : now.toFixed(2).replace('.', ',')
+  return text.replace(new RegExp(`€\\s?${base}(?![\\d,.])|(?<![\\d,.])${base}\\s?€`, 'g'), m => (m.startsWith('€') ? `€${n}` : `${n} €`))
+}
 import { useCart } from '../../context/CartContext'
 import { BuyActions } from './BuyActions'
 
@@ -47,9 +55,11 @@ export function NailKitOptions({ kit, onKitChange, onDone }: { kit: NailKitVersi
   const includedCount = kit === 'master' ? 5 : kit === 'pro' ? 4 : 2
   const included = selectedBits.slice(0, includedCount)
   const selectedKit = KITS.find(option => option.id === kit)!
-  const price = size === 20 ? NAIL_KIT_PRICES[kit][20] : NAIL_KIT_PRICES.master[size]
-  const extraCost = extrasCount * NAIL_KIT_EXTRA_BIT_PRICE
-  const personalizationCost = personalization === 'none' ? 0 : NAIL_KIT_PERSONALIZATION_PRICE
+  // Preços com as alterações da aba Produtos do admin (o 15 cm é sempre o preço do Master).
+  const prices = useNailKitPrices()
+  const price = size === 20 ? prices.kit(kit, 20) : prices.kit('master', size)
+  const extraCost = extrasCount * prices.extraBit
+  const personalizationCost = personalization === 'none' ? 0 : prices.personalization
   const kitsTotal = (price ?? 0) * quantity
   const total = kitsTotal + quantity * (extraCost + personalizationCost)
   const money = (value: number) => `€${value.toFixed(2).replace('.', ',')}`
@@ -59,7 +69,7 @@ export function NailKitOptions({ kit, onKitChange, onDone }: { kit: NailKitVersi
   const extraNames = extrasCount > 0 ? `${extrasCount} × ${extraModels.trim()}` : ''
   const personalisationLabel = personalization === 'none'
     ? t('Sem personalização')
-    : `${t('Nome ou logótipo (+€10)')}${customName.trim() ? ` — ${customName.trim()}` : ''}`
+    : `${withPrice(t('Nome ou logótipo (+€10)'), NAIL_KIT_PERSONALIZATION_PRICE, prices.personalization)}${customName.trim() ? ` — ${customName.trim()}` : ''}`
   const message = `${t('Olá! Gostaria de encomendar')} ${quantity} × Kit Nail Instrutor — ${t(selectedKit.name)}, ${size} cm.\n${quantity > 1 ? `${t('1.ª unidade')}: ${money(price ?? 0)} · ${t('2.ª unidade')}: ${money(price ?? 0)}.\n` : ''}${t('Cor da unha:')} ${t(nailColor)}.\n${t('Cor das brocas:')} ${t(bitColor)}.\n${t('Brocas incluídas:')} ${includedNames}.\n${t('Extras:')} ${extraNames || t('Nenhum')} (${money(extraCost)} ${t('por kit')}).\n${t('Personalização:')} ${personalisationLabel}.\n${t('Total:')} ${money(total)}.`
   // Cesto: o kit, as brocas extra e a personalização vão como linhas separadas (cada uma com preço conferido no servidor).
   const addToCart = () => {
@@ -67,10 +77,10 @@ export function NailKitOptions({ kit, onKitChange, onDone }: { kit: NailKitVersi
     const details = `${size} cm · Unha: ${nailColor} · Brocas (${bitColor}): ${NAIL_BITS.filter(bit => included.includes(bit.id)).map(bit => bit.name).join(', ')}`
     addItem({ name: `Kit Nail Instrutor — ${selectedKit.name}`, price, productId: nailKitProductId(kit, size), img: '/assets/empresas/IMG_3584-kit-nail-fundo-infinito.png', note: details }, quantity)
     if (extrasCount > 0) {
-      addItem({ name: 'Kit Nail — broca extra', price: NAIL_KIT_EXTRA_BIT_PRICE, productId: NAIL_KIT_EXTRA_BIT_ID, note: `Modelos: ${extraModels.trim()}` }, extrasCount * quantity)
+      addItem({ name: 'Kit Nail — broca extra', price: prices.extraBit, productId: NAIL_KIT_EXTRA_BIT_ID, note: `Modelos: ${extraModels.trim()}` }, extrasCount * quantity)
     }
     if (personalization === 'custom') {
-      addItem({ name: 'Kit Nail — personalização (nome ou logótipo)', price: NAIL_KIT_PERSONALIZATION_PRICE, productId: NAIL_KIT_PERSONALIZATION_ID, note: customName.trim() ? `Personalização: ${customName.trim()}` : 'Logótipo: enviar por e-mail ou WhatsApp depois da encomenda' }, quantity)
+      addItem({ name: 'Kit Nail — personalização (nome ou logótipo)', price: prices.personalization, productId: NAIL_KIT_PERSONALIZATION_ID, note: customName.trim() ? `Personalização: ${customName.trim()}` : 'Logótipo: enviar por e-mail ou WhatsApp depois da encomenda' }, quantity)
     }
   }
 
@@ -144,7 +154,7 @@ export function NailKitOptions({ kit, onKitChange, onDone }: { kit: NailKitVersi
         </div>
       </fieldset>
       <fieldset style={{ border: '1px solid var(--rule)', padding: 16, margin: '24px 0', borderRadius: 6 }}>
-        <legend style={{ fontSize: 14 }}>{t("Brocas extras · €7 por unidade")}</legend>
+        <legend style={{ fontSize: 14 }}>{withPrice(t("Brocas extras · €7 por unidade"), NAIL_KIT_EXTRA_BIT_PRICE, prices.extraBit)}</legend>
         <label style={{ display: 'block', fontSize: 13 }}>
           {t('Escreva os modelos de brocas extras')}
           <input
@@ -170,11 +180,11 @@ export function NailKitOptions({ kit, onKitChange, onDone }: { kit: NailKitVersi
         <legend style={{ fontSize: 14 }}>{t("Personalizar o kit")}</legend>
         {t(([['none', 'Sem personalização'], ['custom', 'Nome ou logótipo (+€10)']] as const).map(([value, label]) => (
           <label key={value} style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '12px 0', fontSize: 13 }}>
-            <input type="radio" name="nail-personalization" checked={personalization === value} onChange={() => setPersonalization(value)} style={{ accentColor: 'var(--terracotta)' }} />{t(label)}
+            <input type="radio" name="nail-personalization" checked={personalization === value} onChange={() => setPersonalization(value)} style={{ accentColor: 'var(--terracotta)' }} />{withPrice(t(label), NAIL_KIT_PERSONALIZATION_PRICE, prices.personalization)}
           </label>
         )))}
         {t(personalization === 'custom' && <label style={{ display: 'block', fontSize: 13 }}>{t("Personalização desejada (opcional)")}<input value={customName} maxLength={60} onChange={e => setCustomName(e.target.value)} placeholder={t("Indique o nome ou escreva que pretende o logótipo")} style={{ display: 'block', width: '100%', padding: 10, marginTop: 8, boxSizing: 'border-box', fontFamily: 'inherit', border: '1px solid var(--rule)', borderRadius: 4 }} /></label>)}
-        {t(personalization === 'custom' && <p style={{ fontSize: 12, color: 'var(--ink-soft)' }}>{t("Se for o logótipo, envie-nos a imagem por e-mail ou WhatsApp depois da encomenda. O acréscimo é de €10 por kit.")}</p>)}
+        {t(personalization === 'custom' && <p style={{ fontSize: 12, color: 'var(--ink-soft)' }}>{withPrice(t("Se for o logótipo, envie-nos a imagem por e-mail ou WhatsApp depois da encomenda. O acréscimo é de €10 por kit."), NAIL_KIT_PERSONALIZATION_PRICE, prices.personalization)}</p>)}
       </fieldset>
       <div aria-live="polite" style={{ background: 'var(--linen)', padding: 16, borderRadius: 6, marginBottom: 20, lineHeight: 1.8, fontSize: 14 }}>
         <strong>{t(selectedKit.name)}{t(" · ")}{t(size)}{t(" cm")}</strong>

@@ -7,7 +7,10 @@ import {
   blackFridayKnownIds, blackFridayPercentToPay,
 } from '../src/lib/blackFriday'
 
-export type CatalogProduct = { id: string; name: string; price: number; img: string | null; category: string; weight_g: number }
+export type CatalogProduct = {
+  id: string; name: string; price: number; img: string | null; category: string; weight_g: number
+  universo_id: string | null; description: string | null; images: string[]; tag: string | null; edit_price: boolean
+}
 
 export type Catalog = {
   generatedAt: string
@@ -36,6 +39,10 @@ export function buildCatalog(): Catalog {
     prices,
     weights,
     promo: { ...BLACK_FRIDAY_WINDOW, defaultPct: DEFAULT_PERCENTAGE_TO_PAY, pct },
-    products: list.map(p => ({ id: p.id, name: p.name, price: p.price, img: p.img ?? null, category: p.category, weight_g: p.weightG })),
+    products: list.map(p => ({
+      id: p.id, name: p.name, price: p.price, img: p.img ?? null, category: p.category, weight_g: p.weightG,
+      universo_id: p.universoId ?? null, description: p.description ?? null, images: p.images ?? (p.img ? [p.img] : []),
+      tag: p.tag ?? null, edit_price: !!p.editPrice,
+    })),
   }
 }

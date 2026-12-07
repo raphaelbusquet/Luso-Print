@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Modal, Field, inputStyle, primaryButton, ghostButton } from './ui'
+import { Modal, Field, inputStyle, selectStyle, primaryButton, ghostButton } from './ui'
+import { ColorPicker, type ColorChoice } from '../filaments/ColorPicker'
 
 export function AddMaterialModal({ onClose, onAdd }: { onClose: () => void; onAdd: (name: string) => Promise<string | null> }) {
   const [name, setName] = useState('')
@@ -24,7 +25,7 @@ export function AddMaterialModal({ onClose, onAdd }: { onClose: () => void; onAd
         />
       </Field>
       <p style={{ fontSize: 11, color: 'var(--ink-mute)', lineHeight: 1.6, margin: '12px 0 0' }}>
-        Entra como nova linha da tabela, com todas as cores em stock. Ajuste depois o que não tiver.
+        Entra como nova linha, ainda sem cores: as cores aparecem quando registar as bobinas na app Filamentos (ou em + Nova cor).
       </p>
       <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end', marginTop: 22 }}>
         <button onClick={onClose} style={ghostButton}>Cancelar</button>
@@ -36,52 +37,44 @@ export function AddMaterialModal({ onClose, onAdd }: { onClose: () => void; onAd
   )
 }
 
-export function AddColorModal({ onClose, onAdd }: { onClose: () => void; onAdd: (name: string, hex: string) => Promise<string | null> }) {
-  const [name, setName] = useState('')
-  const [hex, setHex] = useState('#C9826E')
+// Cor de um material sem passar pela app Filamentos (as bobinas registadas na app criam a cor sozinhas).
+export function AddColorModal({ materials, onClose, onAdd }: {
+  materials: string[]; onClose: () => void
+  onAdd: (name: string, hex: string, material: string) => Promise<string | null>
+}) {
+  const [material, setMaterial] = useState(materials[0] ?? '')
+  const [color, setColor] = useState<ColorChoice>({ hex: null, label: '' })
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
-  const validHex = /^#[0-9a-f]{6}$/i.test(hex)
+  const ready = !!material && !!color.hex && !!color.label.trim()
 
   const save = async () => {
+    if (!ready) return
     setSaving(true)
-    const err = await onAdd(name, hex)
+    const err = await onAdd(color.label, color.hex!.join(','), material)
     setSaving(false)
     if (err) setError(err)
     else onClose()
   }
 
   return (
-    <Modal title="Nova cor" onClose={onClose} width={440}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 12, alignItems: 'end' }}>
-        <Field label="Nome" error={error}>
-          <input
-            style={inputStyle} value={name} autoFocus maxLength={30} placeholder="Ex.: dourado"
-            onChange={e => { setName(e.target.value); setError('') }}
-            onKeyDown={e => { if (e.key === 'Enter') save() }}
-          />
-        </Field>
-        <Field label="Cor">
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <input
-              type="color" value={validHex ? hex : '#000000'} onChange={e => setHex(e.target.value.toUpperCase())}
-              aria-label="Escolher cor"
-              style={{ width: 44, height: 40, padding: 2, border: '1px solid var(--rule)', borderRadius: 4, background: 'var(--paper)', cursor: 'pointer' }}
-            />
-            <input
-              style={{ ...inputStyle, width: 96, fontFamily: 'monospace' }} value={hex} maxLength={7}
-              onChange={e => setHex(e.target.value.startsWith('#') ? e.target.value : `#${e.target.value}`)}
-              aria-label="Código da cor"
-            />
-          </div>
-        </Field>
+    <Modal title="Nova cor" onClose={onClose} width={520}>
+      <Field label="Material">
+        <select style={selectStyle} value={material} onChange={e => { setMaterial(e.target.value); setColor({ hex: null, label: '' }) }}>
+          {materials.map(m => <option key={m} value={m}>{m}</option>)}
+        </select>
+      </Field>
+      <div style={{ marginTop: 14 }}>
+        <ColorPicker key={material} material={material} value={color} onChange={c => { setColor(c); setError('') }} />
       </div>
+      {error && <div role="alert" style={{ fontSize: 12, color: 'var(--terracotta)', marginTop: 12 }}>{error}</div>}
       <p style={{ fontSize: 11, color: 'var(--ink-mute)', lineHeight: 1.6, margin: '12px 0 0' }}>
-        Entra como nova coluna da tabela, em stock em todos os materiais. Ajuste depois o que não tiver.
+        Entra em stock neste material. As bobinas registadas na app Filamentos já criam a cor sozinhas; use isto só para
+        uma cor que não vai seguir em gramas.
       </p>
       <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end', marginTop: 22 }}>
         <button onClick={onClose} style={ghostButton}>Cancelar</button>
-        <button onClick={save} disabled={saving || !name.trim() || !validHex} style={primaryButton(!saving && !!name.trim() && validHex)}>
+        <button onClick={save} disabled={saving || !ready} style={primaryButton(!saving && ready)}>
           {saving ? 'A guardar…' : 'Adicionar'}
         </button>
       </div>

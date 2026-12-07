@@ -4,13 +4,14 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCheckoutConfig } from '../../lib/checkout'
 import { useCart } from '../../context/CartContext'
-import { ALL_SHOP_PRODUCTS } from '../../data/shop'
+import { useShopProducts } from '../../lib/liveProducts'
 import { ProductModal } from './ProductModal'
 import type { ShopProduct } from '../../data/shop'
 
 type Props = { open: boolean; onClose: () => void }
 
 export function CartDrawer({ open, onClose }: Props) {
+  const ALL_SHOP_PRODUCTS = useShopProducts()
   const { items, removeItem, updateQty, clearCart, total, couponCode, discount, finalTotal, applyCoupon, removeCoupon, markCouponUsed } = useCart()
   const [couponInput, setCouponInput] = useState('')
   const [couponState, setCouponState] = useState<'idle' | 'loading' | 'valid' | 'invalid' | 'used' | 'error'>('idle')

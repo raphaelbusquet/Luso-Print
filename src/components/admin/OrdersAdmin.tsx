@@ -136,8 +136,15 @@ export function AddOrderModal({
   // Sugestões: tabela products do banco (inclui Natal, Funko…); enquanto carrega, a lista do código.
   const [catalog, setCatalog] = useState<CatalogEntry[]>(CODE_CATALOG)
   useEffect(() => {
-    supabase.from('products').select('id,name,price,img').eq('active', true).neq('category', 'Destaques (antigos)').order('category').order('name')
-      .then(({ data }) => { if (data?.length) setCatalog(data.map(p => ({ productId: p.id, name: p.name, price: Number(p.price), img: p.img ?? undefined }))) })
+    // Preço e foto com as alterações da aba Produtos por cima.
+    supabase.from('products').select('id,name,price,img,edit_price,price_override,images_override').eq('active', true).neq('category', 'Destaques (antigos)').order('category').order('name')
+      .then(({ data }) => {
+        if (data?.length) setCatalog(data.map(p => ({
+          productId: p.id, name: p.name,
+          price: Number(p.edit_price && p.price_override != null ? p.price_override : p.price),
+          img: p.images_override?.[0] ?? p.img ?? undefined,
+        })))
+      })
   }, [])
 
   useEffect(() => {
