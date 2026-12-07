@@ -1,7 +1,7 @@
+import { useShopProducts } from '../../lib/liveProducts'
 import { translate as t } from '../../i18n/translate'
 import { useEffect, useState } from 'react'
 import { useFavorites } from '../../context/FavoritesContext'
-import { ALL_SHOP_PRODUCTS } from '../../data/shop'
 import { ProductModal } from './ProductModal'
 import type { ShopProduct } from '../../data/shop'
 
@@ -23,6 +23,7 @@ export function FavoritesDrawer({ open, onClose }: Props) {
   const [removed, setRemoved] = useState<string | null>(null)
   const [selectedProduct, setSelectedProduct] = useState<ShopProduct | null>(null)
 
+  const ALL_SHOP_PRODUCTS = useShopProducts()
   const items = ALL_SHOP_PRODUCTS.filter(p => favIds.includes(p.id))
 
   useEffect(() => {

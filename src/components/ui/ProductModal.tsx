@@ -227,7 +227,7 @@ export function ProductModal({ product: p, onClose }: Props) {
   )
 
   const isBubble = p.id === 'bebes-bubble-layers'
-  const regularUnitPrice = isBubble && bubbleStyle === 'themed' ? 45 : p.price
+  const regularUnitPrice = isBubble && bubbleStyle === 'themed' ? p.price + 15 : p.price
   const unitPrice = regularUnitPrice
   const fav = isFav(p.id)
   const inCart = items.some(i => i.productId === p.id)

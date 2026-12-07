@@ -74,6 +74,16 @@ Sempre nesta ordem:
   O `/catalog.json` leva preços, pesos e a lista; a função `checkout` copia-a para a tabela `products`
   a cada publicação (ou "Atualizar do site" na aba Produtos). Peso padrão em `src/data/weights.ts`;
   o peso corrigido no admin (`products.weight_override_g`) tem prioridade nos portes.
+- Aba Produtos do admin (migration `20261207100000_products_editable.sql`):
+  - **Editar** um produto da loja grava por cima do código `price_override`, `description_override` e
+    `images_override` (fotos no bucket público `product-images`). A loja (`src/lib/liveProducts.ts`,
+    `useShopProducts()`) aplica-as ao abrir e o checkout confere o preço por elas. O código continua a ser a base:
+    mudar o preço em `shop.ts` não aparece no site enquanto houver `price_override` (o ↺ no admin volta ao do site).
+  - Produtos com preço por opções/tamanhos (`priceFrom`, Funko) e variantes (Kit Nail, Natal, letreiros) só têm
+    descrição/fotos ou peso editáveis; o preço deles muda-se no código.
+  - **+ Novo produto** cria uma linha `source = 'admin'` (só no banco) numa secção (`universo_id`). Aparece primeiro
+    nessa secção da loja, sem opções de cor. "Visível na loja" desligado tira-a do site e do checkout.
+  - Um gatilho impede o admin de mudar nome/preço/fotos do código de um produto do site (só os campos *_override).
 - Textos novos do checkout usam `t()`; faltam traduções em `src/i18n/messages.json`.
 
 ## Newsletter

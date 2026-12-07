@@ -1,8 +1,6 @@
 import { translate as t } from '../i18n/translate'
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
-import { ALL_SHOP_PRODUCTS } from '../data/shop'
-
-const VALID_IDS = new Set(ALL_SHOP_PRODUCTS.map(p => p.id))
+import { useShopProducts } from '../lib/liveProducts'
 
 type FavCtx = {
   isFav: (id: string) => boolean
@@ -16,10 +14,13 @@ const FavoritesContext = createContext<FavCtx>(null!)
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [ids, setIds] = useState<string[]>(() => {
     try {
-      const stored: string[] = JSON.parse(localStorage.getItem('lp-favs') ?? '[]')
-      return stored.filter(id => VALID_IDS.has(id))
+      return JSON.parse(localStorage.getItem('lp-favs') ?? '[]') as string[]
     } catch { return [] }
   })
+
+  // Só contam favoritos que ainda existem (inclui produtos novos criados no admin).
+  const products = useShopProducts()
+  const valid = ids.filter(id => products.some(p => p.id === id))
 
   useEffect(() => {
     localStorage.setItem('lp-favs', JSON.stringify(ids))
@@ -29,7 +30,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     setIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id])
 
   return (
-    <FavoritesContext.Provider value={{ isFav: id => ids.includes(id), toggle, favIds: ids, count: ids.length }}>
+    <FavoritesContext.Provider value={{ isFav: id => valid.includes(id), toggle, favIds: valid, count: valid.length }}>
       {t(children)}
     </FavoritesContext.Provider>
   )

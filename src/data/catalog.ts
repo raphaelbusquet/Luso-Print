@@ -20,7 +20,16 @@ export type SiteProduct = {
   category: string
   weightG: number
   baseId?: string
+  // Só produtos com cartão na loja: o admin pode mudar descrição e fotos (e o preço, se editPrice).
+  universoId?: string
+  description?: string
+  images?: string[]
+  tag?: string
+  editPrice?: boolean
 }
+
+// Preço com regras próprias no código (variantes/tamanhos): no admin só se mudam descrição e fotos.
+const PRICE_IN_CODE = new Set(['familia-funko'])
 
 const CATEGORY: Record<string, string> = {
   bebes: 'Bebés & Crianças', cozinha: 'Cozinha', mamaes: 'Família', deco: 'Decoração', sala: 'Sala',
@@ -38,7 +47,12 @@ export function siteProducts(): SiteProduct[] {
   // Loja (tem prioridade sobre a lista antiga da página inicial)
   for (const p of ALL_SHOP_PRODUCTS) {
     if (p.quoteOnly || p.comingSoon || p.universoId === 'natal') continue // Natal: ids reais do cesto mais abaixo
-    add({ id: p.id, name: p.name, price: p.price, img: p.img, category: CATEGORY[p.universoId] ?? p.universoId, weightG: weightFor(p.id, WEIGHT_BY_UNIVERSO_G[p.universoId] ?? DEFAULT_WEIGHT_G) })
+    add({
+      id: p.id, name: p.name, price: p.price, img: p.img, category: CATEGORY[p.universoId] ?? p.universoId,
+      weightG: weightFor(p.id, WEIGHT_BY_UNIVERSO_G[p.universoId] ?? DEFAULT_WEIGHT_G),
+      universoId: p.universoId, description: p.description, images: [...new Set(p.imgs ?? [p.img])], tag: p.tag,
+      editPrice: !p.priceFrom && !PRICE_IN_CODE.has(p.id),
+    })
   }
   // Funko: um preço por número de pessoas
   const funko = ALL_SHOP_PRODUCTS.find(p => p.id === 'familia-funko')

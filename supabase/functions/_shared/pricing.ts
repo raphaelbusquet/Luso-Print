@@ -20,7 +20,7 @@ export type Catalog = {
   prices: Record<string, number>
   promo: { from: string; to: string; defaultPct: number; pct: Record<string, number> }
   weights?: Record<string, number> // gramas por produto, já com embalagem
-  products?: Array<{ id: string; name: string; price: number; img: string | null; category: string; weight_g: number }>
+  products?: Array<{ id: string; name: string; price: number; img: string | null; category: string; weight_g: number; [k: string]: unknown }>
 }
 
 export type PricedLine = CartLine & { unitPrice: number; lineTotal: number; verified: boolean }

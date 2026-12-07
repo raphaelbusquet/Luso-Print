@@ -1,16 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useIsMobile } from '../../hooks/useIsMobile'
-import { cardStyle, inputStyle, labelStyle, ghostButton } from './ui'
+import { cardStyle, inputStyle, labelStyle, ghostButton, primaryButton, Badge } from './ui'
 import { money } from './types'
+import { ProductEditor, type ProductRow } from './ProductEditor'
+import { refreshShopProducts } from '../../lib/liveProducts'
 
-// Produtos do site (espelho da tabela `products`). Nome, preço e foto vêm do site;
-// o peso pode ser corrigido aqui e o checkout passa a usá-lo nos portes.
+// Produtos (tabela `products`): os do site são copiados do código a cada publicação; aqui pode mudar-se
+// preço, descrição e fotos por cima (Editar), o peso (portes) e criar produtos novos numa secção da loja.
 
-type Product = {
-  id: string; name: string; price: number; img: string | null; category: string
-  weight_g: number; weight_override_g: number | null; active: boolean; synced_at: string
-}
+type Product = ProductRow
+
+const effectivePrice = (p: Product) => (p.edit_price && p.price_override != null ? Number(p.price_override) : p.price)
+const coverOf = (p: Product) => p.images_override?.[0] ?? p.img
+const isEdited = (p: Product) => p.source === 'site' && (p.price_override != null || p.description_override != null || p.images_override != null)
+const canOpen = (p: Product) => p.source === 'admin' || !!p.universo_id
 
 export function ProductsAdmin() {
   const mobile = useIsMobile()
@@ -21,12 +25,13 @@ export function ProductsAdmin() {
   const [category, setCategory] = useState('all')
   const [syncing, setSyncing] = useState(false)
   const [syncMsg, setSyncMsg] = useState('')
+  const [editing, setEditing] = useState<Product | 'new' | null>(null)
 
   const load = useCallback(async () => {
     setLoading(true)
     const { data, error: err } = await supabase.from('products').select('*').order('category').order('name')
     if (err) setError(err.message)
-    setProducts((data ?? []).map(p => ({ ...p, price: Number(p.price) })) as Product[])
+    setProducts((data ?? []).map(p => ({ ...p, price: Number(p.price), price_override: p.price_override == null ? null : Number(p.price_override) })) as Product[])
     setLoading(false)
   }, [])
   useEffect(() => { load() }, [load])
@@ -66,13 +71,15 @@ export function ProductsAdmin() {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap', marginBottom: 16 }}>
         <p style={{ fontSize: 12, color: 'var(--ink-mute)', lineHeight: 1.6, margin: 0, maxWidth: 640 }}>
-          Lista dos produtos que se compram no site, copiada automaticamente a cada publicação. Nome, preço e foto mudam-se no site.
-          Aqui pode corrigir o <strong>peso com caixa</strong>: o checkout usa-o para calcular os portes CTT.
+          Lista dos produtos que se compram no site, copiada automaticamente a cada publicação.
+          Em <strong>Editar</strong> muda preço, descrição e fotos (aparece logo na loja); em <strong>+ Novo produto</strong> cria um produto numa secção da loja.
+          O <strong>peso com caixa</strong> é usado nos portes CTT.
           {lastSync && <> Última atualização: {new Date(lastSync).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' })}.</>}
         </p>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           {syncMsg && <span style={{ fontSize: 11, color: 'var(--ink-mute)' }}>{syncMsg}</span>}
           <button onClick={sync} disabled={syncing} style={{ ...ghostButton, opacity: syncing ? 0.6 : 1 }}>{syncing ? 'A atualizar…' : 'Atualizar do site'}</button>
+          <button onClick={() => setEditing('new')} style={primaryButton()}>+ Novo produto</button>
         </div>
       </div>
 
@@ -99,25 +106,41 @@ export function ProductsAdmin() {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {shown.map(p => (
-          <div key={p.id} style={{ ...cardStyle, padding: mobile ? 10 : '10px 16px', display: 'grid', gridTemplateColumns: mobile ? '48px 1fr' : '56px minmax(0,1fr) 90px 170px', gap: mobile ? 10 : 16, alignItems: 'center' }}>
-            {p.img
-              ? <img src={p.img} alt="" loading="lazy" style={{ width: mobile ? 48 : 56, height: mobile ? 48 : 56, objectFit: 'cover', borderRadius: 6, background: 'var(--linen)' }} />
+          <div key={p.id} style={{ ...cardStyle, padding: mobile ? 10 : '10px 16px', display: 'grid', gridTemplateColumns: mobile ? '48px 1fr' : '56px minmax(0,1fr) 90px 170px 74px', gap: mobile ? 10 : 16, alignItems: 'center' }}>
+            {coverOf(p)
+              ? <img src={coverOf(p)!} alt="" loading="lazy" style={{ width: mobile ? 48 : 56, height: mobile ? 48 : 56, objectFit: 'cover', borderRadius: 6, background: 'var(--linen)' }} />
               : <div aria-hidden style={{ width: mobile ? 48 : 56, height: mobile ? 48 : 56, borderRadius: 6, background: 'var(--linen)' }} />}
             <div style={{ minWidth: 0 }}>
               <div style={{ fontSize: 14, color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: mobile ? 'normal' : 'nowrap' }}>{p.name}</div>
-              <div style={{ fontSize: 11, color: 'var(--ink-mute)', marginTop: 2 }}>{p.category} · {p.id}</div>
+              <div style={{ fontSize: 11, color: 'var(--ink-mute)', marginTop: 2, display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                <span>{p.category} · {p.id}</span>
+                {p.source === 'admin' && <Badge tone="neutral">Criado no admin</Badge>}
+                {isEdited(p) && <Badge tone="warn">Alterado no admin</Badge>}
+              </div>
               {mobile && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
-                  <span className="serif" style={{ fontSize: 16 }}>{money(p.price)}</span>
+                  <span className="serif" style={{ fontSize: 16 }}>{money(effectivePrice(p))}</span>
                   <WeightInput product={p} onSave={v => saveWeight(p, v)} />
+                  {canOpen(p) && <button onClick={() => setEditing(p)} style={{ ...ghostButton, padding: '6px 12px', fontSize: 10 }}>Editar</button>}
                 </div>
               )}
             </div>
-            {!mobile && <span className="serif" style={{ fontSize: 16, textAlign: 'right' }}>{money(p.price)}</span>}
+            {!mobile && <span className="serif" style={{ fontSize: 16, textAlign: 'right' }}>{money(effectivePrice(p))}</span>}
             {!mobile && <WeightInput product={p} onSave={v => saveWeight(p, v)} />}
+            {!mobile && (canOpen(p)
+              ? <button onClick={() => setEditing(p)} style={{ ...ghostButton, padding: '6px 12px', fontSize: 10 }}>Editar</button>
+              : <span title="Variante com preço definido no código" style={{ fontSize: 10, color: 'var(--ink-mute)', textAlign: 'center' }}>—</span>)}
           </div>
         ))}
       </div>
+
+      {editing && (
+        <ProductEditor
+          product={editing === 'new' ? null : editing}
+          onClose={() => setEditing(null)}
+          onSaved={() => { setEditing(null); load(); refreshShopProducts() }}
+        />
+      )}
     </div>
   )
 }
