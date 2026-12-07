@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
-import { spoolUrl, kg, type Spool, type ColorDef } from './api'
+import { spoolUrl, spoolSwatch, kg, type Spool, type ColorDef } from './api'
 
 // Etiquetas para colar nas bobinas: QR (link da bobina) + código + material/cor.
 // "Imprimir" usa o AirPrint do iPhone (ou "Guardar em PDF" na partilha). Cada etiqueta tem 6 × 3,5 cm.
@@ -36,7 +36,7 @@ export function Labels({ spools, colors, onClose }: { spools: Spool[]; colors: C
       </div>
       <div className="filament-labels-print" style={{ padding: 18, display: 'flex', flexWrap: 'wrap', gap: '4mm' }}>
         {spools.map(s => {
-          const hex = colors.find(c => c.name === s.color)?.hex ?? '#ccc'
+          const hex = spoolSwatch(s, colors)
           return (
             <div key={s.id} style={{ width: '60mm', height: '35mm', boxSizing: 'border-box', border: '0.3mm dashed #999', borderRadius: '2mm', padding: '2.5mm', display: 'flex', gap: '2.5mm', alignItems: 'center', background: '#fff', color: '#111', breakInside: 'avoid', fontFamily: 'Helvetica, Arial, sans-serif' }}>
               {qrs[s.code] ? <img src={qrs[s.code]} alt={`QR ${s.code}`} style={{ width: '28mm', height: '28mm', flexShrink: 0 }} /> : <div style={{ width: '28mm', height: '28mm' }} />}
@@ -44,7 +44,7 @@ export function Labels({ spools, colors, onClose }: { spools: Spool[]; colors: C
                 <div style={{ fontSize: '5.2mm', fontWeight: 600, letterSpacing: '0.04em' }}>{s.code}</div>
                 <div style={{ fontSize: '3mm', marginTop: '1mm' }}>{s.material}</div>
                 <div style={{ fontSize: '3mm', display: 'flex', alignItems: 'center', gap: '1mm', marginTop: '0.6mm' }}>
-                  <span style={{ width: '2.6mm', height: '2.6mm', borderRadius: '50%', background: hex, border: '0.2mm solid #888', flexShrink: 0 }} />
+                  <span style={{ width: '2.6mm', height: '2.6mm', borderRadius: '50%', background: hex, border: '0.2mm solid #888', flexShrink: 0, WebkitPrintColorAdjust: 'exact', printColorAdjust: 'exact' }} />
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.color_label || s.color}</span>
                 </div>
                 <div style={{ fontSize: '2.6mm', color: '#555', marginTop: '0.6mm' }}>{s.brand} · {kg(s.initial_g)}</div>

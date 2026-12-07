@@ -8,6 +8,7 @@ export type Spool = {
   material: string
   color: string
   color_label: string | null
+  color_hex: string | null // cor exata (vírgulas se for multicor)
   brand: string
   initial_g: number
   remaining_g: number
@@ -70,23 +71,37 @@ export async function uploadPhoto(file: File): Promise<string> {
 }
 
 export async function receive(input: {
-  material: string; color: string; grams: number; count: number
+  material: string; color: string; colorHex: string | null; grams: number; count: number
   brand: string; colorLabel: string; photoUrl: string | null; notes: string
 }): Promise<Spool[]> {
   const { data, error } = await supabase.rpc('filament_receive', {
-    p_material: input.material, p_color: input.color, p_grams: input.grams, p_count: input.count,
+    p_material: input.material, p_color: input.color, p_color_hex: input.colorHex, p_grams: input.grams, p_count: input.count,
     p_brand: input.brand, p_color_label: input.colorLabel, p_photo_url: input.photoUrl, p_notes: input.notes,
   })
   if (error) throw error
   return (data ?? []) as Spool[]
 }
 
-export async function move(spoolId: string, op: { use?: number; set?: number; finish?: boolean; note?: string }): Promise<Spool> {
+export async function move(spoolId: string, op: { use?: number; set?: number; add?: number; finish?: boolean; note?: string }): Promise<Spool> {
   const { data, error } = await supabase.rpc('filament_move', {
-    p_spool: spoolId, p_grams: op.use ?? null, p_set_remaining: op.set ?? null, p_finish: !!op.finish, p_note: op.note ?? null,
+    p_spool: spoolId, p_grams: op.use ?? null, p_set_remaining: op.set ?? null, p_finish: !!op.finish, p_note: op.note ?? null, p_add: op.add ?? null,
   })
   if (error) throw error
   return data as Spool
+}
+
+export async function updateColor(spoolId: string, c: { family: string; label: string; hex: string[] | null }): Promise<Spool> {
+  const { data, error } = await supabase.from('filament_spools')
+    .update({ color: c.family, color_label: c.label.trim() || null, color_hex: c.hex?.join(',') ?? null, updated_at: new Date().toISOString() })
+    .eq('id', spoolId).select('*').single()
+  if (error) throw error
+  return data as Spool
+}
+
+/** Fundo CSS da cor de uma bobina: a exata se houver, senão a da família. */
+export const spoolSwatch = (s: Pick<Spool, 'color' | 'color_hex'>, families: ColorDef[]) => {
+  const hex = s.color_hex?.split(',') ?? [families.find(c => c.name === s.color)?.hex ?? '#cccccc']
+  return hex.length > 1 ? `linear-gradient(135deg, ${hex.join(', ')})` : hex[0]
 }
 
 export const kg = (g: number) => (g >= 1000 ? `${(g / 1000).toFixed(g % 1000 === 0 ? 0 : 2).replace('.', ',')} kg` : `${g} g`)

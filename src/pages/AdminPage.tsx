@@ -8,6 +8,7 @@ import { CustomersAdmin } from '../components/admin/CustomersAdmin'
 import { NewsletterAdmin } from '../components/admin/NewsletterAdmin'
 import { AnalyticsAdmin } from '../components/admin/AnalyticsAdmin'
 import { ProductsAdmin } from '../components/admin/ProductsAdmin'
+import { FilamentPairModal } from '../components/admin/FilamentPairModal'
 import { useIsAdmin } from '../hooks/useIsAdmin'
 import { MfaGate } from '../components/admin/MfaGate'
 
@@ -37,12 +38,13 @@ export function AdminPage() {
   const [saving, setSaving] = useState(false)
   // Gramas por material × cor vindos da app Filamentos (/filamentos); esses pares atualizam o stock sozinhos.
   const [filamentStock, setFilamentStock] = useState<Record<string, number>>({})
-  useEffect(() => {
-    if (tab !== 'materials') return
+  const [filamentPair, setFilamentPair] = useState<{ material: string; color: string } | null>(null)
+  const loadFilamentStock = () => {
     supabase.from('filament_stock').select('material,color,remaining_g').then(({ data }) => {
       setFilamentStock(Object.fromEntries((data ?? []).map(r => [`${r.material}:${r.color}`, Number(r.remaining_g ?? 0)])))
     })
-  }, [tab])
+  }
+  useEffect(() => { if (tab === 'materials') loadFilamentStock() }, [tab])
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
@@ -281,6 +283,7 @@ export function AdminPage() {
         </div>
         {showAddMaterial && <AddMaterialModal onClose={() => setShowAddMaterial(false)} onAdd={addMaterial} />}
         {showAddColor && <AddColorModal onClose={() => setShowAddColor(false)} onAdd={addColor} />}
+        {filamentPair && <FilamentPairModal {...filamentPair} onClose={() => setFilamentPair(null)} onChanged={loadFilamentStock} />}
 
         {loading ? (
           <div style={{ color: 'var(--ink-mute)', fontSize: 13, padding: '40px 0' }}>A carregar…</div>
@@ -358,13 +361,15 @@ export function AdminPage() {
                           </button>
                           {`${mat}:${c.name}` in filamentStock && (
                             // Selo por cima da borda de baixo do quadrado: não muda a altura da linha nem desloca o botão.
-                            <div title="Restante nas bobinas registadas na app Filamentos" style={{
-                              position: 'absolute', left: '50%', bottom: 1, transform: 'translateX(-50%)', pointerEvents: 'none',
+                            // Clicar abre as bobinas desse material × cor para corrigir os gramas.
+                            <button type="button" onClick={() => setFilamentPair({ material: mat, color: c.name })}
+                              title="Ver e corrigir as bobinas (app Filamentos)" aria-label={`Bobinas de ${mat} ${c.name}`} style={{
+                              position: 'absolute', left: '50%', bottom: 1, transform: 'translateX(-50%)', cursor: 'pointer', fontFamily: 'inherit',
                               fontSize: 8.5, lineHeight: '12px', padding: '0 4px', borderRadius: 6, whiteSpace: 'nowrap',
                               color: 'var(--ink-soft)', background: 'var(--paper)', border: '1px solid var(--rule)',
                             }}>
                               {(() => { const g = filamentStock[`${mat}:${c.name}`]; return g >= 1000 ? `${(g / 1000).toFixed(1).replace(/\.0$/, '').replace('.', ',')} kg` : `${g} g` })()}
-                            </div>
+                            </button>
                           )}
                         </td>
                       )
