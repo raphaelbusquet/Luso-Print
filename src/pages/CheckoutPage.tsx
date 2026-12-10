@@ -6,6 +6,7 @@ import { Announce } from '../components/layout/Announce'
 import { Nav } from '../components/layout/Nav'
 import { Footer } from '../components/layout/Footer'
 import { AuthModal } from '../components/ui/AuthModal'
+import { CouponInput } from '../components/ui/CouponInput'
 import { CartDrawer } from '../components/ui/CartDrawer'
 import { FavoritesDrawer } from '../components/ui/FavoritesDrawer'
 import { useCart } from '../context/CartContext'
@@ -239,6 +240,9 @@ export function CheckoutPage() {
           <span style={{ color: 'var(--ink-soft)', flexShrink: 0 }}>{euro(l.lineTotal)}</span>
         </div>
       ))}
+      <div style={{ marginTop: 16 }}>
+        <CouponInput />
+      </div>
       {quote && (
         <div style={{ fontSize: 13, marginTop: 12 }}>
           {quote.promoSavings > 0 && <Row k={t('Promoção')} v={`−${euro(quote.promoSavings)}`} color="var(--terracotta)" />}

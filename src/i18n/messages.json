@@ -4823,6 +4823,18 @@
     "Chiedi il prezzo su WhatsApp",
     "Ask for the price on WhatsApp"
   ],
+  "Código do cupão": [
+    "Código del cupón",
+    "Code promo",
+    "Codice sconto",
+    "Discount code"
+  ],
+  "de desconto": [
+    "de descuento",
+    "de réduction",
+    "di sconto",
+    "off"
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -13966,6 +13978,24 @@
     "demander le prix par whatsapp",
     "chiedi il prezzo su whatsapp",
     "ask for the price on whatsapp"
+  ],
+  "CÓDIGO DO CUPÃO": [
+    "CÓDIGO DEL CUPÓN",
+    "CODE PROMO",
+    "CODICE SCONTO",
+    "DISCOUNT CODE"
+  ],
+  "código do cupão": [
+    "código del cupón",
+    "code promo",
+    "codice sconto",
+    "discount code"
+  ],
+  "DE DESCONTO": [
+    "DE DESCUENTO",
+    "DE RÉDUCTION",
+    "DI SCONTO",
+    "OFF"
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

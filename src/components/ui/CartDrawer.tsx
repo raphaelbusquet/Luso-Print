@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import { useCheckoutConfig } from '../../lib/checkout'
 import { useCart } from '../../context/CartContext'
 import { useShopProducts } from '../../lib/liveProducts'
+import { CouponInput } from './CouponInput'
 import { ProductModal } from './ProductModal'
 import type { ShopProduct } from '../../data/shop'
 
@@ -12,37 +13,17 @@ type Props = { open: boolean; onClose: () => void }
 
 export function CartDrawer({ open, onClose }: Props) {
   const ALL_SHOP_PRODUCTS = useShopProducts()
-  const { items, removeItem, updateQty, clearCart, total, couponCode, discount, finalTotal, applyCoupon, removeCoupon, markCouponUsed } = useCart()
-  const [couponInput, setCouponInput] = useState('')
-  const [couponState, setCouponState] = useState<'idle' | 'loading' | 'valid' | 'invalid' | 'used' | 'error'>('idle')
+  const { items, removeItem, updateQty, clearCart, total, couponCode, discount, finalTotal, markCouponUsed } = useCart()
   const [selectedProduct, setSelectedProduct] = useState<ShopProduct | null>(null)
   const checkout = useCheckoutConfig()
   const requiresOnlineCheckout = items.some(item => isKeychainPackVariant(item.productId))
   const navigate = useNavigate()
 
   useEffect(() => {
-    if (couponCode) setCouponState('valid')
-  }, [couponCode])
-
-  useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !selectedProduct) onClose() }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose, selectedProduct])
-
-  const handleApplyCoupon = async () => {
-    if (!couponInput.trim()) return
-    setCouponState('loading')
-    const result = await applyCoupon(couponInput)
-    setCouponState(result)
-    if (result === 'valid') setCouponInput('')
-  }
-
-  const handleRemoveCoupon = () => {
-    removeCoupon()
-    setCouponState('idle')
-    setCouponInput('')
-  }
 
   const handleOrder = async () => {
     const totalSavings = Math.max(0, total - finalTotal)
@@ -70,12 +51,6 @@ export function CartDrawer({ open, onClose }: Props) {
     if (!productId) return
     const p = ALL_SHOP_PRODUCTS.find(x => x.id === productId)
     if (p) setSelectedProduct(p)
-  }
-
-  const couponMsg: Record<string, string> = {
-    invalid: 'Cupão inválido.',
-    used: 'Este cupão já foi utilizado.',
-    error: 'Erro ao verificar. Tente novamente.',
   }
 
   return (
@@ -269,62 +244,7 @@ export function CartDrawer({ open, onClose }: Props) {
         {t(items.length > 0 && (
           <div style={{ padding: '20px 28px 28px', borderTop: '1px solid var(--rule)', flexShrink: 0 }}>
 
-            {/* Coupon */}
-            <div style={{ marginBottom: 20 }}>
-              <div style={{ fontSize: 10, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--ink-mute)', marginBottom: 10 }}>{t("Cupão")}</div>
-              {t(couponCode ? (
-                <div style={{
-                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                  background: 'rgba(107,128,90,0.1)', border: '1px solid var(--sage)',
-                  borderRadius: 4, padding: '10px 14px',
-                }}>
-                  <div>
-                    <span style={{ fontSize: 12, letterSpacing: '0.1em', fontFamily: 'monospace', color: 'var(--ink)', fontWeight: 600 }}>
-                      {t(couponCode)}
-                    </span>
-                    <span style={{ marginLeft: 10, fontSize: 11, color: 'var(--olive)' }}>{t("10% OFF aplicado")}</span>
-                  </div>
-                  <button
-                    onClick={handleRemoveCoupon}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, color: 'var(--ink-mute)', fontFamily: 'inherit' }}
-                  >{t("Remover")}</button>
-                </div>
-              ) : (
-                <div style={{ display: 'flex', gap: 8 }}>
-                  <input
-                    value={couponInput}
-                    onChange={e => { setCouponInput(e.target.value.toUpperCase()); setCouponState('idle') }}
-                    onKeyDown={e => { if (e.key === 'Enter') handleApplyCoupon() }}
-                    placeholder={t("LUSO-XXXXXX")}
-                    style={{
-                      flex: 1, padding: '10px 12px',
-                      border: `1px solid ${couponState === 'invalid' || couponState === 'used' ? 'var(--terracotta)' : 'var(--rule)'}`,
-                      borderRadius: 4, background: 'transparent',
-                      fontFamily: 'monospace', fontSize: 13, letterSpacing: '0.06em',
-                      color: 'var(--ink)', outline: 'none',
-                    }}
-                  />
-                  <button
-                    onClick={handleApplyCoupon}
-                    disabled={couponState === 'loading' || !couponInput.trim()}
-                    style={{
-                      padding: '10px 16px', background: 'var(--ink)', color: '#fff',
-                      border: 'none', borderRadius: 4, cursor: 'pointer',
-                      fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase',
-                      fontFamily: 'inherit', opacity: !couponInput.trim() ? 0.4 : 1,
-                      transition: 'opacity 150ms',
-                    }}
-                  >
-                    {t(couponState === 'loading' ? '…' : 'Aplicar')}
-                  </button>
-                </div>
-              ))}
-              {t(couponMsg[couponState] && (
-                <div style={{ marginTop: 6, fontSize: 12, color: 'var(--terracotta)' }}>
-                  {t(couponMsg[couponState])}
-                </div>
-              ))}
-            </div>
+            <CouponInput />
 
             {/* Totals */}
             {t(discount > 0 && (
@@ -334,7 +254,7 @@ export function CartDrawer({ open, onClose }: Props) {
             ))}
             {t(discount > 0 && (
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, color: 'var(--olive)', fontSize: 13 }}>
-                <span>{t("Cupão (10%)")}</span><span>{t("−€")}{t(Math.max(0, total - finalTotal).toFixed(2))}</span>
+                <span>{t("Cupão")} ({Math.round(discount * 100)}%)</span><span>{t("−€")}{t(Math.max(0, total - finalTotal).toFixed(2))}</span>
               </div>
             ))}
             <div style={{
