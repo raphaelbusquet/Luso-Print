@@ -3,6 +3,7 @@
 //   POST { action: 'check',  code } → { status: 'valid' | 'invalid' | 'used', discount? }
 //   POST { action: 'redeem', code } → { status: 'redeemed' | 'invalid' | 'used' }
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { BIRTHDAY_COUPON_CODE, birthdayCouponDiscount } from '../_shared/birthday-coupon.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SUPABASE_SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -32,6 +33,12 @@ Deno.serve(async (req) => {
   }
   const code = rawCode.trim().toUpperCase()
   if (!/^[A-Z0-9-]{4,20}$/.test(code)) return json({ status: 'invalid' })
+
+  if (code === BIRTHDAY_COUPON_CODE) {
+    const discount = birthdayCouponDiscount()
+    if (!discount) return json({ status: 'invalid' })
+    return action === 'check' ? json({ status: 'valid', discount }) : json({ status: 'redeemed' })
+  }
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_KEY)
 

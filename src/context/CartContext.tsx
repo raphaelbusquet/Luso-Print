@@ -1,3 +1,4 @@
+import { BIRTHDAY_COUPON_CODE, birthdayCouponDiscount } from '../../supabase/functions/_shared/birthday-coupon.ts'
 import { RETIRED_NATAL_PRODUCT_IDS } from '../data/natal'
 import { KEYCHAIN_PACKS, KEYCHAIN_PACK_PRODUCT_IDS, keychainPackVariant } from '../data/empresas'
 import { F1_PRODUCT_ID, f1Quantity, f1UnitPrice } from '../../supabase/functions/_shared/f1-pricing.ts'
@@ -64,9 +65,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [couponCode, setCouponCode] = useState<string | null>(() =>
     localStorage.getItem('lp_coupon')
   )
-  const [discount, setDiscount] = useState<number>(() =>
-    localStorage.getItem('lp_coupon') ? 0.1 : 0
-  )
+  const [discount, setDiscount] = useState<number>(() => {
+    const savedCode = localStorage.getItem('lp_coupon')
+    if (savedCode === BIRTHDAY_COUPON_CODE) return birthdayCouponDiscount()
+    return savedCode ? 0.1 : 0
+  })
 
   useEffect(() => {
     localStorage.setItem('lp_cart', JSON.stringify(storedItems))

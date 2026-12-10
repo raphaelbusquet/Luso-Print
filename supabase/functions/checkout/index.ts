@@ -6,6 +6,7 @@
 //   pay    → nova sessão Stripe para uma encomenda por pagar (por token)
 //   claim  → cliente diz que já pagou por MB WAY/transferência (avisa a loja; o admin confirma)
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { BIRTHDAY_COUPON_CODE, birthdayCouponDiscount } from '../_shared/birthday-coupon.ts'
 import {
   checkLines, quoteOrder, isPortugal,
   type CartLine, type Catalog, type Quote, type ShippingTable, type ShippingZone, type Destination,
@@ -175,6 +176,7 @@ const normCoupon = (c: unknown) => (typeof c === 'string' ? c.trim().toUpperCase
 
 async function couponPct(db: SupabaseClient, code: string): Promise<number> {
   if (!code || !/^[A-Z0-9-]{4,20}$/.test(code)) return 0
+  if (code === BIRTHDAY_COUPON_CODE) return birthdayCouponDiscount()
   const { data } = await db.from('coupons').select('used').eq('code', code).maybeSingle()
   return data && !data.used ? COUPON_PCT : 0
 }
@@ -450,8 +452,9 @@ Deno.serve(async (req) => {
         userId = data.user?.id ?? null
       }
 
-      // Resgata o cupão primeiro (atómico); devolve-o se algo falhar a seguir.
-      if (code) {
+      // Resgata os cupões de uso único de forma atómica; o cupão de aniversário pode ser partilhado.
+      const singleUseCoupon = code && code !== BIRTHDAY_COUPON_CODE
+      if (singleUseCoupon) {
         const { data: redeemed } = await db.from('coupons')
           .update({ used: true, used_at: new Date().toISOString() })
           .eq('code', code).eq('used', false).select('code')
@@ -507,7 +510,7 @@ Deno.serve(async (req) => {
           }, { onConflict: 'email' })
         }
       } catch (e) {
-        if (code) await db.from('coupons').update({ used: false, used_at: null }).eq('code', code)
+        if (singleUseCoupon) await db.from('coupons').update({ used: false, used_at: null }).eq('code', code)
         throw e
       }
 
