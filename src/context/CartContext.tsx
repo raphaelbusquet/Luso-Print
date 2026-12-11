@@ -1,4 +1,4 @@
-import { BIRTHDAY_COUPON_CODE, birthdayCouponDiscount } from '../../supabase/functions/_shared/birthday-coupon.ts'
+import { BIRTHDAY_COUPON_CODE, BIRTHDAY_EXPIRES_AT, birthdayCouponDiscount } from '../../supabase/functions/_shared/birthday-coupon.ts'
 import { RETIRED_NATAL_PRODUCT_IDS } from '../data/natal'
 import { KEYCHAIN_PACKS, KEYCHAIN_PACK_PRODUCT_IDS, keychainPackVariant } from '../data/empresas'
 import { F1_PRODUCT_ID, f1Quantity, f1UnitPrice } from '../../supabase/functions/_shared/f1-pricing.ts'
@@ -31,6 +31,7 @@ type CartCtx = {
   count: number
   total: number
   couponCode: string | null
+  automaticCoupon: boolean
   discount: number
   finalTotal: number
   applyCoupon: (code: string) => Promise<CouponStatus>
@@ -62,23 +63,30 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
     catch { return [] }
   })
-  const [couponCode, setCouponCode] = useState<string | null>(() =>
-    localStorage.getItem('lp_coupon')
-  )
-  const [discount, setDiscount] = useState<number>(() => {
+  const [manualCoupon, setCouponCode] = useState<string | null>(() => {
     const savedCode = localStorage.getItem('lp_coupon')
-    if (savedCode === BIRTHDAY_COUPON_CODE) return birthdayCouponDiscount()
-    return savedCode ? 0.1 : 0
+    return savedCode === BIRTHDAY_COUPON_CODE ? null : savedCode
   })
+  const [manualDiscount, setDiscount] = useState(() => manualCoupon ? 0.1 : 0)
+  const [automaticDiscount, setAutomaticDiscount] = useState(() => birthdayCouponDiscount())
+  const automaticCoupon = automaticDiscount > 0
+  const couponCode = automaticCoupon ? BIRTHDAY_COUPON_CODE : manualCoupon
+  const discount = automaticCoupon ? automaticDiscount : manualDiscount
+
+  useEffect(() => {
+    if (!automaticCoupon) return
+    const timer = window.setTimeout(() => setAutomaticDiscount(0), Math.max(0, BIRTHDAY_EXPIRES_AT - Date.now()))
+    return () => window.clearTimeout(timer)
+  }, [automaticCoupon])
 
   useEffect(() => {
     localStorage.setItem('lp_cart', JSON.stringify(storedItems))
   }, [storedItems])
 
   useEffect(() => {
-    if (couponCode) localStorage.setItem('lp_coupon', couponCode)
+    if (manualCoupon) localStorage.setItem('lp_coupon', manualCoupon)
     else localStorage.removeItem('lp_coupon')
-  }, [couponCode])
+  }, [manualCoupon])
 
   const addItem = (item: Omit<CartItem, 'id' | 'qty'>, qty = 1) =>
     setItems(prev => {
@@ -119,7 +127,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const removeCoupon = () => { setCouponCode(null); setDiscount(0) }
 
   const markCouponUsed = async () => {
-    if (!couponCode) return
+    if (!couponCode || automaticCoupon) return
     await supabase.functions.invoke('coupon', { body: { action: 'redeem', code: couponCode } })
     removeCoupon()
   }
@@ -135,7 +143,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   return (
     <CartContext.Provider value={{
       items, addItem, removeItem, updateQty, clearCart,
-      count, total, couponCode, discount, finalTotal,
+      count, total, couponCode, automaticCoupon, discount, finalTotal,
       applyCoupon, removeCoupon, markCouponUsed,
     }}>
       {t(children)}

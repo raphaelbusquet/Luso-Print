@@ -81,7 +81,7 @@ function Field({ id, title, error, children, span = false }: { id: string; title
 export function CheckoutPage() {
   const mobile = useIsMobile()
   const navigate = useNavigate()
-  const { items, count, couponCode, removeCoupon, clearCart } = useCart()
+  const { items, count, couponCode, automaticCoupon, removeCoupon, clearCart } = useCart()
   const config = useCheckoutConfig()
   const [authOpen, setAuthOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
@@ -171,7 +171,7 @@ export function CheckoutPage() {
         notes, marketing_opt_in: optIn, accept_terms: terms,
       })
       clearCart()
-      removeCoupon()
+      if (!automaticCoupon) removeCoupon()
       if (r.redirect) window.location.href = r.redirect
       else navigate(`/encomenda/${r.token}`)
     } catch (e) {

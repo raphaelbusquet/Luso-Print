@@ -9,7 +9,7 @@ import { translate as t } from '../../i18n/translate'
   }
 
 export function CouponInput() {
-  const { couponCode, discount, applyCoupon, removeCoupon } = useCart()
+  const { couponCode, automaticCoupon, discount, applyCoupon, removeCoupon } = useCart()
   const [couponInput, setCouponInput] = useState('')
   const [couponState, setCouponState] = useState<'idle' | 'loading' | 'valid' | 'invalid' | 'used' | 'error'>('idle')
 
@@ -42,10 +42,14 @@ export function CouponInput() {
             </span>
             <span style={{ marginLeft: 10, fontSize: 11, color: 'var(--olive)' }}>{Math.round(discount * 100)}% {t("de desconto")}</span>
           </div>
-          <button
-            type="button" onClick={handleRemoveCoupon}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, color: 'var(--ink-mute)', fontFamily: 'inherit' }}
-          >{t("Remover")}</button>
+          {automaticCoupon ? (
+            <small style={{ color: 'var(--olive)', textAlign: 'right' }}>{t('Aplicado automaticamente')}</small>
+          ) : (
+            <button
+              type="button" onClick={handleRemoveCoupon}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, color: 'var(--ink-mute)', fontFamily: 'inherit' }}
+            >{t("Remover")}</button>
+          )}
         </div>
       ) : (
         <div style={{ display: 'flex', gap: 8 }}>

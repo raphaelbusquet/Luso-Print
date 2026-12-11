@@ -4835,6 +4835,12 @@
     "di sconto",
     "off"
   ],
+  "Aplicado automaticamente": [
+    "Aplicado automáticamente",
+    "Appliqué automatiquement",
+    "Applicato automaticamente",
+    "Applied automatically"
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -13996,6 +14002,18 @@
     "DE RÉDUCTION",
     "DI SCONTO",
     "OFF"
+  ],
+  "APLICADO AUTOMATICAMENTE": [
+    "APLICADO AUTOMÁTICAMENTE",
+    "APPLIQUÉ AUTOMATIQUEMENT",
+    "APPLICATO AUTOMATICAMENTE",
+    "APPLIED AUTOMATICALLY"
+  ],
+  "aplicado automaticamente": [
+    "aplicado automáticamente",
+    "appliqué automatiquement",
+    "applicato automaticamente",
+    "applied automatically"
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

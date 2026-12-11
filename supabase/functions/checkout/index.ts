@@ -421,8 +421,9 @@ Deno.serve(async (req) => {
       const customer = body.customer as CustomerInput | undefined
       const destination = destinationOf(customer)
       const country = destination.country
-      const code = normCoupon(body.coupon)
-      const pct = await couponPct(db, code)
+      const automaticDiscount = birthdayCouponDiscount()
+      const code = automaticDiscount ? BIRTHDAY_COUPON_CODE : normCoupon(body.coupon)
+      const pct = automaticDiscount || await couponPct(db, code)
       const quote: Quote = quoteOrder({ lines, catalog: await catalogWithWeights(db), now: new Date(), couponPct: pct, destination, shipping })
 
       if (action === 'quote') {
