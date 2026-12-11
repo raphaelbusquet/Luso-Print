@@ -5,7 +5,7 @@ import { useLiveRows, type LiveRow } from './liveProducts'
 import { BUSINESS_SOLUTIONS } from '../data/empresas'
 import {
   NAIL_KIT_PRICES, NAIL_KIT_EXTRA_BIT_PRICE, NAIL_KIT_PERSONALIZATION_PRICE,
-  NAIL_KIT_EXTRA_BIT_ID, NAIL_KIT_PERSONALIZATION_ID, nailKitProductId,
+  NAIL_KIT_EXTRA_BIT_ID, nailKitProductId,
   type NailKitId, type NailKitSize,
 } from '../data/nail-kit'
 
@@ -50,7 +50,7 @@ export function useNailKitPrices() {
     return {
       kit,
       extraBit: priceOf(rows.get(NAIL_KIT_EXTRA_BIT_ID)) ?? NAIL_KIT_EXTRA_BIT_PRICE,
-      personalization: priceOf(rows.get(NAIL_KIT_PERSONALIZATION_ID)) ?? NAIL_KIT_PERSONALIZATION_PRICE,
+      personalization: NAIL_KIT_PERSONALIZATION_PRICE,
       from: Math.min(...all),
     }
   }, [rows])

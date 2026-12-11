@@ -83,7 +83,7 @@ export function siteProducts(): SiteProduct[] {
     }
   }
   add({ id: NAIL_KIT_EXTRA_BIT_ID, name: 'Kit Nail — broca extra', price: NAIL_KIT_EXTRA_BIT_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_EXTRA_BIT_ID, 20), editPrice: true })
-  add({ id: NAIL_KIT_PERSONALIZATION_ID, name: 'Kit Nail — personalização (nome ou logótipo)', price: NAIL_KIT_PERSONALIZATION_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_PERSONALIZATION_ID, 1), editPrice: true })
+  add({ id: NAIL_KIT_PERSONALIZATION_ID, name: 'Kit Nail — personalização (nome ou logótipo)', price: NAIL_KIT_PERSONALIZATION_PRICE, category: 'Beauty & Formação', weightG: weightFor(NAIL_KIT_PERSONALIZATION_ID, 1), editPrice: false })
   for (const product of BUSINESS_SOLUTIONS.filter(product => isKeychainPackProduct(product.id))) {
     for (const pack of KEYCHAIN_PACKS) {
       for (const withNfc of [false, true]) {

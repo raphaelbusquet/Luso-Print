@@ -1,3 +1,4 @@
+import { isNailKitAddon, NAIL_KIT_PERSONALIZATION_ID, NAIL_KIT_PERSONALIZATION_PRICE } from './nail-kit-addons.ts'
 import { F1_PRODUCT_ID, f1Quantity, f1UnitPrice } from './f1-pricing.ts'
 
 // Cálculo do total da encomenda. Usado pela edge function `checkout` (fonte da verdade)
@@ -149,12 +150,13 @@ export function quoteOrder(opts: {
   const organizerQuantity = f1Quantity(lines)
   let review = !catalog
   const priced: PricedLine[] = lines.map(l => {
-    const known = l.productId && catalog ? catalog.prices[l.productId] : undefined
+    const personalization = l.productId === NAIL_KIT_PERSONALIZATION_ID
+    const known = personalization ? NAIL_KIT_PERSONALIZATION_PRICE : l.productId && catalog ? catalog.prices[l.productId] : undefined
     // Nunca abaixo do preço de catálogo; variantes (tamanhos, temas) podem custar mais.
-    const regular = known !== undefined ? Math.max(l.price, known) : l.price
+    const regular = personalization ? NAIL_KIT_PERSONALIZATION_PRICE : known !== undefined ? Math.max(l.price, known) : l.price
     const verified = known !== undefined && Math.abs(known - l.price) < 0.005
     if (!verified) review = true
-    const pct = promoActive ? (catalog!.promo.pct[l.productId ?? ''] ?? catalog!.promo.defaultPct) : 100
+    const pct = promoActive && !isNailKitAddon(l.productId) ? (catalog!.promo.pct[l.productId ?? ''] ?? catalog!.promo.defaultPct) : 100
     const volumePrice = l.productId === F1_PRODUCT_ID ? f1UnitPrice(regular, organizerQuantity) : regular
     const unitPrice = promoActive ? Math.round(volumePrice * pct) / 100 : volumePrice
     return { ...l, price: regular, unitPrice, lineTotal: round2(unitPrice * l.qty), verified }
@@ -162,7 +164,8 @@ export function quoteOrder(opts: {
 
   const subtotal = round2(priced.reduce((s, l) => s + l.price * l.qty, 0))
   const discounted = priced.reduce((s, l) => s + l.unitPrice * l.qty, 0)
-  const itemsTotal = couponPct > 0 ? Math.round(discounted * (1 - couponPct) * 100) / 100 : round2(discounted)
+  const eligible = priced.reduce((s, l) => s + (isNailKitAddon(l.productId) ? 0 : l.unitPrice * l.qty), 0)
+  const itemsTotal = round2(discounted - eligible * couponPct)
   const promoSavings = round2(subtotal - discounted)
   const couponDiscount = round2(discounted - itemsTotal)
 
