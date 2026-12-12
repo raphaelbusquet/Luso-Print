@@ -153,8 +153,10 @@ export function quoteOrder(opts: {
     const personalization = l.productId === NAIL_KIT_PERSONALIZATION_ID
     const known = personalization ? NAIL_KIT_PERSONALIZATION_PRICE : l.productId && catalog ? catalog.prices[l.productId] : undefined
     // Nunca abaixo do preço de catálogo; variantes (tamanhos, temas) podem custar mais.
-    const regular = personalization ? NAIL_KIT_PERSONALIZATION_PRICE : known !== undefined ? Math.max(l.price, known) : l.price
-    const verified = known !== undefined && Math.abs(known - l.price) < 0.005
+    // Os lotes NFC de Esmalte têm preço fixo no catálogo, mesmo em cestos guardados antes da promoção.
+    const fixedNfcPack = /^chaveiros-lote-(50|100)-nfc(-embalado)?$/.test(l.productId ?? '')
+    const regular = known === undefined ? l.price : personalization || fixedNfcPack ? known : Math.max(l.price, known)
+    const verified = known !== undefined && (fixedNfcPack || Math.abs(known - l.price) < 0.005)
     if (!verified) review = true
     const pct = promoActive && !isNailKitAddon(l.productId) ? (catalog!.promo.pct[l.productId ?? ''] ?? catalog!.promo.defaultPct) : 100
     const volumePrice = l.productId === F1_PRODUCT_ID ? f1UnitPrice(regular, organizerQuantity) : regular
