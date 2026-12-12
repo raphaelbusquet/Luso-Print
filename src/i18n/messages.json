@@ -4841,6 +4841,18 @@
     "Applicato automaticamente",
     "Applied automatically"
   ],
+  "sem tag NFC e sem embalagem": [
+    "sin etiqueta NFC y sin embalaje",
+    "sans tag NFC et sans emballage",
+    "senza tag NFC e senza confezione",
+    "without NFC tag or packaging"
+  ],
+  "com tag NFC e sem embalagem": [
+    "con etiqueta NFC y sin embalaje",
+    "avec tag NFC et sans emballage",
+    "con tag NFC e senza confezione",
+    "with NFC tag and without packaging"
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -14014,6 +14026,30 @@
     "appliqué automatiquement",
     "applicato automaticamente",
     "applied automatically"
+  ],
+  "SEM TAG NFC E SEM EMBALAGEM": [
+    "SIN ETIQUETA NFC Y SIN EMBALAJE",
+    "SANS TAG NFC ET SANS EMBALLAGE",
+    "SENZA TAG NFC E SENZA CONFEZIONE",
+    "WITHOUT NFC TAG OR PACKAGING"
+  ],
+  "sem tag nfc e sem embalagem": [
+    "sin etiqueta nfc y sin embalaje",
+    "sans tag nfc et sans emballage",
+    "senza tag nfc e senza confezione",
+    "without nfc tag or packaging"
+  ],
+  "COM TAG NFC E SEM EMBALAGEM": [
+    "CON ETIQUETA NFC Y SIN EMBALAJE",
+    "AVEC TAG NFC ET SANS EMBALLAGE",
+    "CON TAG NFC E SENZA CONFEZIONE",
+    "WITH NFC TAG AND WITHOUT PACKAGING"
+  ],
+  "com tag nfc e sem embalagem": [
+    "con etiqueta nfc y sin embalaje",
+    "avec tag nfc et sans emballage",
+    "con tag nfc e senza confezione",
+    "with nfc tag and without packaging"
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

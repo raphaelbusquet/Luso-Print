@@ -40,11 +40,13 @@ type CartCtx = {
   markCouponUsed: () => Promise<void>
 }
 
-const KEYCHAIN_STANDARD_VARIANT_PRICES = new Map(
-  KEYCHAIN_PACK_PRODUCT_IDS.flatMap(productId => KEYCHAIN_PACKS.flatMap(pack => [false, true].map(withPackaging => {
-    const { id, price } = keychainPackVariant(productId, pack, false, withPackaging)
-    return [id, price] as const
-  }))),
+const KEYCHAIN_VARIANT_PRICES = new Map(
+  KEYCHAIN_PACK_PRODUCT_IDS.flatMap(productId => KEYCHAIN_PACKS.flatMap(pack => [
+    keychainPackVariant(productId, pack, false, false),
+    keychainPackVariant(productId, pack, false, true),
+    keychainPackVariant(productId, pack, true, false),
+    keychainPackVariant(productId, pack, true, true),
+  ])).map(({ id, price }) => [id, price]),
 )
 
 const CartContext = createContext<CartCtx | null>(null)
@@ -56,7 +58,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return stored
         .filter(item => !item.img?.startsWith('/assets/products/mundial/') && !RETIRED_NATAL_PRODUCT_IDS.has(item.productId ?? ''))
         .map(item => {
-          const price = item.productId ? KEYCHAIN_STANDARD_VARIANT_PRICES.get(item.productId) : undefined
+          const price = item.productId ? KEYCHAIN_VARIANT_PRICES.get(item.productId) : undefined
           return price === undefined ? item : { ...item, price }
         })
         .map(item => item.productId === NAIL_KIT_PERSONALIZATION_ID ? { ...item, price: NAIL_KIT_PERSONALIZATION_PRICE } : item)

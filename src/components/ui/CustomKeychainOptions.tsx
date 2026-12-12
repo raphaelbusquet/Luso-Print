@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { businessContact, BUTTERFLY_KEYCHAIN_PRICES, EXCLUSIVE_KEYCHAIN_PRICES } from '../../data/empresas'
+import { businessContact, BUTTERFLY_KEYCHAIN_PRICES, CUSTOM_KEYCHAIN_MINIMUM_QUANTITY, EXCLUSIVE_KEYCHAIN_PRICES } from '../../data/empresas'
 import { translate as t } from '../../i18n/translate'
 import { formatPrice } from '../../lib/formatPrice'
 
@@ -19,12 +19,11 @@ const EXCLUSIVE_OPTIONS = [
 export function CustomKeychainOptions({ title, exclusive = false }: { title: string; exclusive?: boolean }) {
   const group = useId()
   const options = exclusive ? EXCLUSIVE_OPTIONS : BUTTERFLY_OPTIONS
-  const minimumQuantity = exclusive ? 50 : 30
   const [selected, setSelected] = useState(options[0])
   const [withNameTags, setWithNameTags] = useState(false)
-  const [quantityInput, setQuantityInput] = useState(String(minimumQuantity))
+  const [quantityInput, setQuantityInput] = useState(String(CUSTOM_KEYCHAIN_MINIMUM_QUANTITY))
   const quantity = Number(quantityInput)
-  const validQuantity = Number.isSafeInteger(quantity) && quantity >= minimumQuantity
+  const validQuantity = Number.isSafeInteger(quantity) && quantity >= CUSTOM_KEYCHAIN_MINIMUM_QUANTITY
   const priceFor = (option: (typeof options)[number]) => quantity >= VOLUME_MINIMUM ? option.volumePrice : option.price
   const unitPrice = priceFor(selected)
   const nameTagsCents = withNameTags ? NAME_TAG_UNIT_CENTS : 0
@@ -52,13 +51,13 @@ export function CustomKeychainOptions({ title, exclusive = false }: { title: str
       </fieldset>
       <label style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         {t('Quantidade')}
-        <input type="number" min={minimumQuantity} step={1} value={quantityInput}
+        <input type="number" min={CUSTOM_KEYCHAIN_MINIMUM_QUANTITY} step={1} value={quantityInput}
           onChange={event => setQuantityInput(event.target.value)} aria-invalid={!validQuantity}
           aria-describedby={`${group}-minimum`}
           style={{ width: 84, padding: 7, border: '1px solid var(--rule)', borderRadius: 4, font: 'inherit' }} />
       </label>
       <small id={`${group}-minimum`} style={{ color: validQuantity ? 'var(--ink-soft)' : 'var(--terracotta)' }}>
-        {t('Encomenda mínima de')} {minimumQuantity} {t('unidades')}.
+        {t('Encomenda mínima de')} {CUSTOM_KEYCHAIN_MINIMUM_QUANTITY} {t('unidades')}.
       </small>
       {!exclusive && (
         <>

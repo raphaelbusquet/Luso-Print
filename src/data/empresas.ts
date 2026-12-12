@@ -17,13 +17,20 @@ export function isKeychainPackVariant(id?: string) {
   return !!id && isKeychainPackProduct(id.split('-lote-')[0])
 }
 
+export function keychainNfcDiscountPercent(productId: string) {
+  return productId === 'chaveiros' ? 15 : 0
+}
+
 export function keychainPackVariant(productId: string, pack: KeychainPack, withNfc: boolean, withPackaging: boolean) {
   const standardPrice = pack.quantity * KEYCHAIN_STANDARD_UNIT_CENTS / 100
+  const nfcPrice = Math.round(pack.nfcPrice * (100 - keychainNfcDiscountPercent(productId))) / 100
   return {
     id: `${productId}-lote-${pack.quantity}-${withNfc ? 'nfc' : 'sem-nfc'}${withPackaging ? '-embalado' : ''}`,
-    price: (withNfc ? pack.nfcPrice : standardPrice) + (withPackaging ? pack.packagingPrice : 0),
+    price: (withNfc ? nfcPrice : standardPrice) + (withPackaging ? pack.packagingPrice : 0),
   }
 }
+
+export const CUSTOM_KEYCHAIN_MINIMUM_QUANTITY = 50
 
 export const EXCLUSIVE_KEYCHAIN_PRICES = { standard: 1.49, nfc: 1.69 } as const
 
@@ -36,7 +43,7 @@ export const BUSINESS_SOLUTIONS = [
     tag: 'LANÇAMENTO' as const,
     title: 'Kit 3D Padrão Standard — Côncavo e Convexo',
     price: 84,
-    promotionalPrice: 68,
+    promotionalPrice: undefined,
     image: '/assets/empresas/kit-3d-standard/conjunto.webp',
     images: ['conjunto', 'frente', 'perfil', 'perspetiva'].map(photo => `/assets/empresas/kit-3d-standard/${photo}.webp`),
     description: 'Kit didático com três modelos de unha em 3D: standard, côncavo e convexo. As peças ampliadas ajudam a comparar os perfis durante demonstrações e formações.',
