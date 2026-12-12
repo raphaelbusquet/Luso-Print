@@ -454,7 +454,7 @@ Deno.serve(async (req) => {
       }
 
       // Resgata os cupões de uso único de forma atómica; o cupão de aniversário pode ser partilhado.
-      const singleUseCoupon = code && code !== BIRTHDAY_COUPON_CODE
+      const singleUseCoupon = quote.couponDiscount > 0 && code && code !== BIRTHDAY_COUPON_CODE
       if (singleUseCoupon) {
         const { data: redeemed } = await db.from('coupons')
           .update({ used: true, used_at: new Date().toISOString() })
@@ -492,7 +492,7 @@ Deno.serve(async (req) => {
           subtotal: quote.subtotal,
           discount: Math.round((quote.promoSavings + quote.couponDiscount) * 100) / 100,
           shipping: quote.shipping,
-          coupon_code: code || null,
+          coupon_code: quote.couponDiscount > 0 ? code || null : null,
           total: quote.total,
           notes,
           status: 'received',

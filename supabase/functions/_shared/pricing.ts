@@ -1,4 +1,5 @@
-import { isNailKitAddon, NAIL_KIT_PERSONALIZATION_ID, NAIL_KIT_PERSONALIZATION_PRICE } from './nail-kit-addons.ts'
+import { acceptsAdditionalDiscount, isDiscountedNfcPack } from './discount-eligibility.ts'
+import { NAIL_KIT_PERSONALIZATION_ID, NAIL_KIT_PERSONALIZATION_PRICE } from './nail-kit-addons.ts'
 import { F1_PRODUCT_ID, f1Quantity, f1UnitPrice } from './f1-pricing.ts'
 
 // Cálculo do total da encomenda. Usado pela edge function `checkout` (fonte da verdade)
@@ -154,11 +155,11 @@ export function quoteOrder(opts: {
     const known = personalization ? NAIL_KIT_PERSONALIZATION_PRICE : l.productId && catalog ? catalog.prices[l.productId] : undefined
     // Nunca abaixo do preço de catálogo; variantes (tamanhos, temas) podem custar mais.
     // Os lotes NFC de Esmalte têm preço fixo no catálogo, mesmo em cestos guardados antes da promoção.
-    const fixedNfcPack = /^chaveiros-lote-(50|100)-nfc(-embalado)?$/.test(l.productId ?? '')
+    const fixedNfcPack = isDiscountedNfcPack(l.productId)
     const regular = known === undefined ? l.price : personalization || fixedNfcPack ? known : Math.max(l.price, known)
     const verified = known !== undefined && (fixedNfcPack || Math.abs(known - l.price) < 0.005)
     if (!verified) review = true
-    const pct = promoActive && !isNailKitAddon(l.productId) ? (catalog!.promo.pct[l.productId ?? ''] ?? catalog!.promo.defaultPct) : 100
+    const pct = promoActive && acceptsAdditionalDiscount(l.productId) ? (catalog!.promo.pct[l.productId ?? ''] ?? catalog!.promo.defaultPct) : 100
     const volumePrice = l.productId === F1_PRODUCT_ID ? f1UnitPrice(regular, organizerQuantity) : regular
     const unitPrice = promoActive ? Math.round(volumePrice * pct) / 100 : volumePrice
     return { ...l, price: regular, unitPrice, lineTotal: round2(unitPrice * l.qty), verified }
@@ -166,7 +167,7 @@ export function quoteOrder(opts: {
 
   const subtotal = round2(priced.reduce((s, l) => s + l.price * l.qty, 0))
   const discounted = priced.reduce((s, l) => s + l.unitPrice * l.qty, 0)
-  const eligible = priced.reduce((s, l) => s + (isNailKitAddon(l.productId) ? 0 : l.unitPrice * l.qty), 0)
+  const eligible = priced.reduce((s, l) => s + (acceptsAdditionalDiscount(l.productId) ? l.unitPrice * l.qty : 0), 0)
   const itemsTotal = round2(discounted - eligible * couponPct)
   const promoSavings = round2(subtotal - discounted)
   const couponDiscount = round2(discounted - itemsTotal)

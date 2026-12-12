@@ -1,4 +1,5 @@
-import { isNailKitAddon, NAIL_KIT_PERSONALIZATION_ID, NAIL_KIT_PERSONALIZATION_PRICE } from '../../supabase/functions/_shared/nail-kit-addons.ts'
+import { acceptsAdditionalDiscount } from '../../supabase/functions/_shared/discount-eligibility.ts'
+import { NAIL_KIT_PERSONALIZATION_ID, NAIL_KIT_PERSONALIZATION_PRICE } from '../../supabase/functions/_shared/nail-kit-addons.ts'
 import { BIRTHDAY_COUPON_CODE, BIRTHDAY_EXPIRES_AT, birthdayCouponDiscount } from '../../supabase/functions/_shared/birthday-coupon.ts'
 import { RETIRED_NATAL_PRODUCT_IDS } from '../data/natal'
 import { KEYCHAIN_PACKS, KEYCHAIN_PACK_PRODUCT_IDS, keychainPackVariant } from '../data/empresas'
@@ -75,7 +76,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [automaticDiscount, setAutomaticDiscount] = useState(() => birthdayCouponDiscount())
   const automaticCoupon = automaticDiscount > 0
   const couponCode = automaticCoupon ? BIRTHDAY_COUPON_CODE : manualCoupon
-  const discount = automaticCoupon ? automaticDiscount : manualDiscount
 
   useEffect(() => {
     if (!automaticCoupon) return
@@ -141,7 +141,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     ? { ...item, regularPrice: item.price, price: f1UnitPrice(item.price, organizerQuantity) }
     : item)
   const total = items.reduce((s, i) => s + i.price * i.qty, 0)
-  const eligibleTotal = items.reduce((s, i) => s + (isNailKitAddon(i.productId) ? 0 : i.price * i.qty), 0)
+  const eligibleTotal = items.reduce((s, i) => s + (acceptsAdditionalDiscount(i.productId) ? i.price * i.qty : 0), 0)
+  const discount = eligibleTotal > 0 ? (automaticCoupon ? automaticDiscount : manualDiscount) : 0
   const finalTotal = discount > 0 ? Math.round((total - eligibleTotal * discount) * 100) / 100 : total
   const count = items.reduce((s, i) => s + i.qty, 0)
 

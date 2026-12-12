@@ -39,7 +39,7 @@ export function CartDrawer({ open, onClose }: Props) {
     const petReminder = items.some(item => item.productId?.startsWith('pets-quadro-busto-'))
       ? t('\n\nPersonalização dos quadros Pets: vou enviar nesta conversa uma fotografia nítida e o nome de cada pet.')
       : ''
-    const couponLine = couponCode ? `\n${t("Cupão")}: ${couponCode}` : ''
+    const couponLine = couponCode && totalSavings > 0 ? `\n${t("Cupão")}: ${couponCode}` : ''
     const text = encodeURIComponent(
       `${t("Olá! Gostaria de encomendar:")}\n\n${lines.join('\n')}${savings}${couponLine}\n\n${t("Total:")} €${finalTotal}${petReminder}`
     )

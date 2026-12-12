@@ -27,6 +27,8 @@ export function CouponInput() {
     setCouponInput('')
   }
 
+  if (discount === 0 && automaticCoupon) return null
+
   return (
     <div style={{ marginBottom: 20 }}>
       <div style={{ fontSize: 10, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--ink-mute)', marginBottom: 10 }}>{t("Cupão")}</div>
