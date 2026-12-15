@@ -4,6 +4,7 @@
 // Página nova pública? Acrescentar aqui. Títulos até ~60 caracteres, descrições até ~155, em pt-PT.
 import { DIARIO, UNIVERSOS } from '../data'
 import { ALL_SHOP_PRODUCTS, type ShopProduct } from '../data/shop'
+import { LANDINGS, type Landing } from '../data/landings'
 
 export const SITE_URL = 'https://www.lusoprint.com'
 export const SITE_NAME = 'Lusoprint'
@@ -33,6 +34,21 @@ const HOME: PageMeta = {
 
 export function productPath(id: string): string {
   return `/loja/produto/${encodeURIComponent(id)}`
+}
+
+function landingMeta(l: Landing): PageMeta {
+  return {
+    path: l.path,
+    title: l.seoTitle,
+    description: l.seoDescription,
+    image: l.heroImg,
+    priority: 0.8,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: l.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  }
 }
 
 function priceLabel(p: ShopProduct): string {
@@ -80,13 +96,16 @@ function productJsonLd(p: ShopProduct, description: string) {
       availability: p.comingSoon ? 'https://schema.org/PreOrder' : 'https://schema.org/MadeToOrder',
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@id': `${SITE_URL}/#loja` },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'PT',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 14,
-        returnMethod: 'https://schema.org/ReturnByMail',
-      },
+      // Termos: 14 dias para devolver, exceto produtos personalizados.
+      hasMerchantReturnPolicy: p.tag === 'PERSONALIZÁVEL'
+        ? { '@type': 'MerchantReturnPolicy', applicableCountry: 'PT', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' }
+        : {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'PT',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: 14,
+            returnMethod: 'https://schema.org/ReturnByMail',
+          },
     }
   }
   return product
@@ -99,8 +118,8 @@ const UNIVERSO_META: Record<string, { title: string; description: string }> = {
     description: 'Bolas de Natal, presépio, miniárvore e placa Feliz Natal impressos em 3D em Lisboa. Decoração de Natal personalizada com envio para todo o país.',
   },
   mamaes: {
-    title: 'Bonecos personalizados da família em 3D | Lusoprint',
-    description: 'A sua família em boneco estilo Funko e estátuas de família impressas em 3D, personalizadas a partir das suas fotos. Uma prenda única, feita em Lisboa.',
+    title: 'Presentes para a família impressos em 3D | Lusoprint',
+    description: 'Estátuas de família e a sua família em estilo Funko, impressas em 3D e personalizadas. Uma prenda única para mães, pais e avós, feita em Lisboa.',
   },
   pets: {
     title: 'Quadros personalizados de pets em 3D | Lusoprint',
@@ -187,6 +206,7 @@ export function staticPages(): PageMeta[] {
       description: 'Histórias por trás das peças, ideias de decoração e o dia a dia do ateliê de impressão 3D Lusoprint, em Lisboa.',
       priority: 0.6,
     },
+    ...LANDINGS.map(landingMeta),
     ...posts,
     ...ALL_SHOP_PRODUCTS.map(productMeta),
     {

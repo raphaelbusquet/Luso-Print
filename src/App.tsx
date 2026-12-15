@@ -32,6 +32,8 @@ import { OrderPage } from './pages/OrderPage'
 import { useAuthReturn } from './lib/authReturn'
 import { RouteSeo } from './seo/RouteSeo'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { LandingPage } from './pages/LandingPage'
+import { LANDINGS } from './data/landings'
 
 function HomePage() {
   const [authOpen, setAuthOpen] = useState(false)
@@ -90,6 +92,7 @@ function AppInner() {
       <Route path="/admin" element={<AdminPage />} />
       <Route path="/filamentos" element={<Suspense fallback={null}><FilamentsPage /></Suspense>} />
       <Route path="/filamentos/:code" element={<Suspense fallback={null}><FilamentsPage /></Suspense>} />
+      {LANDINGS.map(l => <Route key={l.path} path={l.path} element={<LandingPage landing={l} />} />)}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
     {!pathname.startsWith('/filamentos') && <CookieBanner />}

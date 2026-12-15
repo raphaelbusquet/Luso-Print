@@ -24,6 +24,9 @@ function useHomeScreenApp() {
       Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v))
       document.head.appendChild(el); added.push(el)
     }
+    // O ícone e a cor do site (index.html) saem enquanto a app está aberta, para o iPhone usar os da app.
+    const siteTags = [...document.head.querySelectorAll('link[rel="apple-touch-icon"], meta[name="theme-color"]')]
+    siteTags.forEach(el => el.remove())
     add('link', { rel: 'manifest', href: '/filamentos.webmanifest' })
     add('link', { rel: 'apple-touch-icon', href: '/assets/brand/filamentos-app-180.png' })
     add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' })
@@ -36,7 +39,7 @@ function useHomeScreenApp() {
     const viewport = document.querySelector('meta[name=viewport]')
     const prevViewport = viewport?.getAttribute('content') ?? ''
     viewport?.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover')
-    return () => { added.forEach(el => el.remove()); document.title = prevTitle; viewport?.setAttribute('content', prevViewport) }
+    return () => { added.forEach(el => el.remove()); siteTags.forEach(el => document.head.appendChild(el)); document.title = prevTitle; viewport?.setAttribute('content', prevViewport) }
   }, [])
 }
 
