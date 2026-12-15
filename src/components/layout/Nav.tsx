@@ -84,7 +84,7 @@ export function Nav({ onOpenAuth, onOpenCart, onOpenFavorites, cartCount = 0 }: 
       }}>
         <Link to="/" style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
           <img
-            src="/assets/brand/lusoprint-thin.png"
+            src="/assets/brand/lusoprint-thin.webp"
             alt={t("Lusoprint")}
             style={{ height: isMobile ? 60 : 90, width: 'auto', maxWidth: 'none', flexShrink: 0, display: 'block', filter: 'invert(1) opacity(0.75)' }}
           />

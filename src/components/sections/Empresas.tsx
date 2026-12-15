@@ -8,7 +8,7 @@ export function Empresas() {
     <section id="empresas" style={{ background: 'var(--linen)', padding: mobile ? '64px 0' : '100px 0' }}>
       <div className="shell" style={{ display: 'grid', gridTemplateColumns: mobile ? '1fr' : '1fr 1fr', gap: mobile ? 32 : 72, alignItems: 'center' }}>
         <Link to="/empresas" aria-label={t("Explorar soluções para empresas")}>
-          <img src="/assets/empresas/placa-luso-nfc-atual-1.png" alt={t("Placa personalizada Luso Print com ligações digitais NFC")} style={{ width: '100%', display: 'block', borderRadius: 4 }} />
+          <img src="/assets/empresas/placa-luso-nfc-atual-1.webp" alt={t("Placa personalizada Luso Print com ligações digitais NFC")} style={{ width: '100%', display: 'block', borderRadius: 4 }} />
         </Link>
         <div>
           <span className="kicker">{t("02 — PARA EMPRESAS")}</span>

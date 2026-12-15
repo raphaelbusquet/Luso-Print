@@ -122,7 +122,11 @@ Se nenhuma aplica, omitir o campo `tag`.
 ## Imagens
 
 ### Localização
-`public/assets/products/{pasta-do-universo}/{slug-do-produto}-{n}.png`
+`public/assets/products/{pasta-do-universo}/{slug-do-produto}-{n}.png` (foto original)
+
+**O site usa a versão `.webp`** (cerca de 20× mais leve, conta para o Google e para a velocidade):
+depois de copiar fotos novas, correr `npm run images` — cria `{slug}-{n}.webp` ao lado de cada original.
+No código, apontar sempre para o `.webp`. O original fica no repositório (encomendas antigas apontam para ele).
 
 Exemplos:
 - `public/assets/products/sala/vaso-onda-1.png`
@@ -135,17 +139,17 @@ Exemplos:
 
 ### Helper `i4`
 ```ts
-// i4(base, n) — gera array de n imagens com extensão .png
+// i4(base, n) — gera array de n imagens com extensão .webp
 imgs: i4('sala/vaso-onda', 4)
-// → ['.../sala/vaso-onda-1.png', '...2.png', '...3.png', '...4.png']
+// → ['.../sala/vaso-onda-1.webp', '...2.webp', '...3.webp', '...4.webp']
 
-// Para jpg (exceção):
-imgs: fill4([`${ap}/pasta/produto-1.jpg`, `${ap}/pasta/produto-2.png`, ...])
+// Fotos com números fora de ordem:
+imgs: fill4([`${ap}/pasta/produto-1.webp`, `${ap}/pasta/produto-3.webp`, ...])
 ```
 
 O campo `img` (imagem principal) usa sempre a primeira foto:
 ```ts
-img: `${ap}/sala/vaso-onda-1.png`
+img: `${ap}/sala/vaso-onda-1.webp`
 ```
 
 ---
@@ -175,7 +179,7 @@ Produtos do tipo letreiro gerado por IA existem como imagens guardadas no perfil
 
 ## Checklist — Adicionar novo produto
 
-1. **Imagens**: colocar em `public/assets/products/{pasta}/` com nomes `{slug}-1.png`, `{slug}-2.png`, etc.
+1. **Imagens**: colocar em `public/assets/products/{pasta}/` com nomes `{slug}-1.png`, `{slug}-2.png`, etc., e correr `npm run images` (cria os `.webp`).
 
 2. **Entrada em `shop.ts`**: adicionar ao array correto (`COZINHA_PRODUCTS`, `SALA_PRODUCTS`, etc.)
    ```ts
@@ -184,7 +188,7 @@ Produtos do tipo letreiro gerado por IA existem como imagens guardadas no perfil
      name: 'Nome Comercial',
      universoId: 'universo',
      price: 00,
-     img: `${ap}/pasta/nome-produto-1.png`,
+     img: `${ap}/pasta/nome-produto-1.webp`,
      imgs: i4('pasta/nome-produto', N),
      tag: 'NOVO',                 // opcional
      color: 'Natural',            // chip do card
@@ -213,7 +217,7 @@ Produtos do tipo letreiro gerado por IA existem como imagens guardadas no perfil
   name: 'Porta-Livros Lua',
   universoId: 'quarto',
   price: 28,
-  img: `${ap}/quarto/porta-livros-lua-1.png`,
+  img: `${ap}/quarto/porta-livros-lua-1.webp`,
   imgs: i4('quarto/porta-livros-lua', 3),
   tag: 'NOVO',
   color: 'Creme',

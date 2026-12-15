@@ -126,7 +126,7 @@ export function AuthModal({ onClose }: Props) {
         {t(view !== 'verify' && <>
 
         {/* Logo */}
-        <img src="/assets/brand/lusoprint-header.png" alt={t("Lusoprint")} style={{ height: 36, marginBottom: 20, mixBlendMode: 'multiply' }} />
+        <img src="/assets/brand/lusoprint-header.webp" alt={t("Lusoprint")} style={{ height: 36, marginBottom: 20, mixBlendMode: 'multiply' }} />
 
         {/* Heading */}
         <h2 className="serif" style={{ margin: '0 0 8px', fontSize: 32, fontWeight: 400, lineHeight: 1.1, letterSpacing: '-0.01em' }}>

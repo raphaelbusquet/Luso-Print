@@ -58,6 +58,8 @@ Perguntar ao utilizador qual ficheiro corresponde a qual foto (1ª, 2ª, 3ª…)
 
 Usar `cp` (não `mv`) para preservar o original caso o utilizador queira reverter.
 
+Depois de copiar, correr `npm run images`: cria a versão `.webp` de cada foto (é essa que o site usa).
+
 Confirmar após cópia: "X imagens copiadas para `public/assets/products/{pasta}/`."
 
 O número de imagens copiadas é o valor de **N** usado no helper `i4`.
@@ -77,7 +79,7 @@ Com base nas respostas:
   - azul/cinza → `'Azul-cinza'`
   - rosa/lilás → `'Creme'` ou `'Sage'`
 - **`imgs`**: usar `i4('pasta/slug', N)` onde N = número de imagens copiadas
-- **`img`**: `${ap}/pasta/slug-1.png`
+- **`img`**: `${ap}/pasta/slug-1.webp`
 
 ---
 
@@ -90,7 +92,7 @@ Mostrar ao utilizador o objeto TypeScript completo que vai ser inserido:
   name: 'Porta-Livros Lua',
   universoId: 'quarto',
   price: 28,
-  img: `${ap}/quarto/porta-livros-lua-1.png`,
+  img: `${ap}/quarto/porta-livros-lua-1.webp`,
   imgs: i4('quarto/porta-livros-lua', 3),
   tag: 'NOVO',
   color: 'Creme',

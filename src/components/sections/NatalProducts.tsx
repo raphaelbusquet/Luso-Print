@@ -11,7 +11,7 @@ const COLORS = [
   { name: 'Verde', hex: '#44634B' },
   { name: 'Prateado', hex: '#BCC0C4' },
 ]
-const PHOTOS = [1, 2, 3].map(i => `/assets/products/natal/bola-natal-vazada-${i}.png`)
+const PHOTOS = [1, 2, 3].map(i => `/assets/products/natal/bola-natal-vazada-${i}.webp`)
 
 export function NatalProducts() {
   const mobile = useIsMobile()

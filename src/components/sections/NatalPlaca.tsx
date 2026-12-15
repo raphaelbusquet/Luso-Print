@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
 import { useIsMobile } from '../../hooks/useIsMobile'
 
-const PHOTOS = [2, 1].map(i => `/assets/products/natal/placa-feliz-natal-${i}.png`)
+const PHOTOS = [2, 1].map(i => `/assets/products/natal/placa-feliz-natal-${i}.webp`)
 
 
 export function NatalPlaca() {

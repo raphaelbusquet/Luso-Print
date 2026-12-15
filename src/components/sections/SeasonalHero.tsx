@@ -18,7 +18,7 @@ export function SeasonalHero() {
         </div>
       </section>
       <section className="shell home-nail-feature">
-        <img src="/assets/empresas/IMG_3584-kit-nail-fundo-infinito.png" alt={t('Kit Nail Instrutor')} />
+        <img src="/assets/empresas/IMG_3584-kit-nail-fundo-infinito.webp" alt={t('Kit Nail Instrutor')} />
         <div>
           <h2 className="serif">{t('Produtos para nail designers')}</h2>
           <p>{t('Peças didáticas e acessórios para formação, demonstrações e atendimento.')}</p>

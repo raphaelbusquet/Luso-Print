@@ -58,7 +58,7 @@ export function Footer() {
         }}>
           <div style={isMobile ? { gridColumn: 'span 2' } : {}}>
             <img
-              src="/assets/brand/lusoprint-light.png"
+              src="/assets/brand/lusoprint-light.webp"
               alt={t("Lusoprint")}
               style={{ height: 110, width: 'auto' }}
             />

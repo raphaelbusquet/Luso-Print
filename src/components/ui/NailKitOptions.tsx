@@ -75,7 +75,7 @@ export function NailKitOptions({ kit, onKitChange, onDone }: { kit: NailKitVersi
   const addToCart = () => {
     if (price == null) return
     const details = `${size} cm · Unha: ${nailColor} · Brocas (${bitColor}): ${NAIL_BITS.filter(bit => included.includes(bit.id)).map(bit => bit.name).join(', ')}`
-    addItem({ name: `Kit Nail Instrutor — ${selectedKit.name}`, price, productId: nailKitProductId(kit, size), img: '/assets/empresas/IMG_3584-kit-nail-fundo-infinito.png', note: details }, quantity)
+    addItem({ name: `Kit Nail Instrutor — ${selectedKit.name}`, price, productId: nailKitProductId(kit, size), img: '/assets/empresas/IMG_3584-kit-nail-fundo-infinito.webp', note: details }, quantity)
     if (extrasCount > 0) {
       addItem({ name: 'Kit Nail — broca extra', price: prices.extraBit, productId: NAIL_KIT_EXTRA_BIT_ID, note: `Modelos: ${extraModels.trim()}` }, extrasCount * quantity)
     }

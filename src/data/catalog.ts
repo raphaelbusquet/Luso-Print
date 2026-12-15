@@ -36,7 +36,7 @@ const CATEGORY: Record<string, string> = {
   escrit: 'Escritório', organiz: 'Organização', quarto: 'Quarto', pets: 'Pets',
 }
 const NAIL_KIT_NAMES: Record<NailKitId, string> = { master: 'Kit Master', pro: 'Kit Pro', basic: 'Kit Basic' }
-const NAIL_KIT_IMG = '/assets/empresas/IMG_3584-kit-nail-fundo-infinito.png'
+const NAIL_KIT_IMG = '/assets/empresas/IMG_3584-kit-nail-fundo-infinito.webp'
 
 const weightFor = (id: string, fallback: number) => WEIGHT_BY_PRODUCT_G[id] ?? fallback
 

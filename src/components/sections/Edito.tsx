@@ -1,10 +1,10 @@
 import { translate as t } from '../../i18n/translate'
 
 const atelierPhotos = [
-  { src: '/assets/products/deco/candeeiro-fluxo-1.png', alt: 'Candeeiro Fluxo' },
-  { src: '/assets/products/familia/estatua-fams2-1.png', alt: 'Estátua de família' },
-  { src: '/assets/products/sala/conjunto-arco-1.png', alt: 'Conjunto Arco' },
-  { src: '/assets/products/quarto/bandeja-porta-joias-folha-1.png', alt: 'Bandeja porta-joias Folha' },
+  { src: '/assets/products/deco/candeeiro-fluxo-1.webp', alt: 'Candeeiro Fluxo' },
+  { src: '/assets/products/familia/estatua-fams2-1.webp', alt: 'Estátua de família' },
+  { src: '/assets/products/sala/conjunto-arco-1.webp', alt: 'Conjunto Arco' },
+  { src: '/assets/products/quarto/bandeja-porta-joias-folha-1.webp', alt: 'Bandeja porta-joias Folha' },
 ]
 
 export function Edito() {

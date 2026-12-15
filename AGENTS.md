@@ -24,6 +24,11 @@ Sempre nesta ordem:
 
 ## Regras
 
+- Fotos novas em `public/assets/`: correr `npm run images` (precisa de `brew install webp`) e usar no código o
+  caminho `.webp` que ele cria ao lado do original. PNG direto no site pesa 2 MB por foto e deixa a loja lenta.
+- SEO: título e descrição de cada página pública estão em `src/seo/meta.ts`; página pública nova entra lá
+  (o build gera o sitemap a partir dessa lista).
+
 - Nunca commitar o `.env` (já está no `.gitignore`). Ele precisa existir na pasta para o site rodar localmente.
 - Nunca usar `git push --force` nem reescrever histórico.
 - Não mexer em `supabase/` (funções e banco) sem pedido explícito.

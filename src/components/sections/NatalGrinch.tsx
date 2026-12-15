@@ -17,7 +17,7 @@ export function NatalGrinch() {
 
   return (
     <article style={{ display: 'grid', gridTemplateColumns: mobile ? '1fr' : '1fr 1fr', gap: mobile ? 28 : 56, alignItems: 'center', marginTop: 64, paddingTop: 64, borderTop: '1px solid var(--rule)' }}>
-      <img src="/assets/products/natal/suporte-parede-grinch.png" alt={t("Suporte de parede com a mão verde do Grinch a segurar uma bola de Natal")} style={{ width: '100%', aspectRatio: '1/1', objectFit: 'contain', display: 'block', borderRadius: 4 }} />
+      <img src="/assets/products/natal/suporte-parede-grinch.webp" alt={t("Suporte de parede com a mão verde do Grinch a segurar uma bola de Natal")} style={{ width: '100%', aspectRatio: '1/1', objectFit: 'contain', display: 'block', borderRadius: 4 }} />
       <div>
         <span className="kicker">{t("NATAL · UM TOQUE DE DIVERSÃO")}</span>
         <h3 className="serif" style={{ fontSize: mobile ? 38 : 48, lineHeight: 1.1, fontWeight: 400, margin: '18px 0' }}>{t("Suporte de Parede Grinch")}</h3>

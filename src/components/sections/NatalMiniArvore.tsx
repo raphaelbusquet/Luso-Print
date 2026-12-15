@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
 import { useIsMobile } from '../../hooks/useIsMobile'
 
-const PHOTOS = [1, 2].map(i => `/assets/products/natal/mini-arvore-atual-${i}.png`)
+const PHOTOS = [1, 2].map(i => `/assets/products/natal/mini-arvore-atual-${i}.webp`)
 const SIZES = NATAL_MINI_ARVORE_SIZES
 
 export function NatalMiniArvore() {

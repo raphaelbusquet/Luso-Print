@@ -53,7 +53,7 @@ export function applyLiveRows(base: ShopProduct[], rows: LiveRow[]): ShopProduct
       price: Number(r.price),
       universoId: r.universo_id!,
       description: r.description ?? undefined,
-      img: r.images?.[0] ?? '/assets/brand/lusoprint-logo.png',
+      img: r.images?.[0] ?? '/assets/brand/lusoprint-logo.webp',
       imgs: r.images?.length ? r.images : undefined,
       tag: r.tag ?? undefined,
       color: 'Natural',
