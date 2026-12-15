@@ -30,6 +30,8 @@ import { AdminPage } from './pages/AdminPage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { OrderPage } from './pages/OrderPage'
 import { useAuthReturn } from './lib/authReturn'
+import { RouteSeo } from './seo/RouteSeo'
+import { NotFoundPage } from './pages/NotFoundPage'
 
 function HomePage() {
   const [authOpen, setAuthOpen] = useState(false)
@@ -70,6 +72,7 @@ function AppInner() {
   return (
     <>
     <ScrollToTop />
+    <RouteSeo />
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/loja" element={<ShopPage />} />
@@ -88,6 +91,7 @@ function AppInner() {
       <Route path="/admin" element={<AdminPage />} />
       <Route path="/filamentos" element={<Suspense fallback={null}><FilamentsPage /></Suspense>} />
       <Route path="/filamentos/:code" element={<Suspense fallback={null}><FilamentsPage /></Suspense>} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
     {!pathname.startsWith('/filamentos') && <CookieBanner />}
 </>

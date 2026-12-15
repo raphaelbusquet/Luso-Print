@@ -4853,6 +4853,30 @@
     "con tag NFC e senza confezione",
     "with NFC tag and without packaging"
   ],
+  "Página não encontrada": [
+    "Página no encontrada",
+    "Page introuvable",
+    "Pagina non trovata",
+    "Page not found"
+  ],
+  "O endereço que procura não existe ou mudou de lugar.": [
+    "La dirección que busca no existe o ha cambiado de lugar.",
+    "L'adresse que vous cherchez n'existe pas ou a changé.",
+    "L'indirizzo che cerca non esiste o è stato spostato.",
+    "The address you are looking for does not exist or has moved."
+  ],
+  "Página inicial": [
+    "Página de inicio",
+    "Accueil",
+    "Pagina iniziale",
+    "Home page"
+  ],
+  "Ver a loja": [
+    "Ver la tienda",
+    "Voir la boutique",
+    "Vedi il negozio",
+    "Visit the shop"
+  ],
   "A boleira que transforma um simples bolo numa cerimónia.": [
     "El soporte para tartas que convierte un simple pastel en una ceremonia.",
     "Le présentoir qui transforme un simple gâteau en cérémonie.",
@@ -14050,6 +14074,54 @@
     "avec tag nfc et sans emballage",
     "con tag nfc e senza confezione",
     "with nfc tag and without packaging"
+  ],
+  "PÁGINA NÃO ENCONTRADA": [
+    "PÁGINA NO ENCONTRADA",
+    "PAGE INTROUVABLE",
+    "PAGINA NON TROVATA",
+    "PAGE NOT FOUND"
+  ],
+  "página não encontrada": [
+    "página no encontrada",
+    "page introuvable",
+    "pagina non trovata",
+    "page not found"
+  ],
+  "O ENDEREÇO QUE PROCURA NÃO EXISTE OU MUDOU DE LUGAR.": [
+    "LA DIRECCIÓN QUE BUSCA NO EXISTE O HA CAMBIADO DE LUGAR.",
+    "L'ADRESSE QUE VOUS CHERCHEZ N'EXISTE PAS OU A CHANGÉ.",
+    "L'INDIRIZZO CHE CERCA NON ESISTE O È STATO SPOSTATO.",
+    "THE ADDRESS YOU ARE LOOKING FOR DOES NOT EXIST OR HAS MOVED."
+  ],
+  "o endereço que procura não existe ou mudou de lugar.": [
+    "la dirección que busca no existe o ha cambiado de lugar.",
+    "l'adresse que vous cherchez n'existe pas ou a changé.",
+    "l'indirizzo che cerca non esiste o è stato spostato.",
+    "the address you are looking for does not exist or has moved."
+  ],
+  "PÁGINA INICIAL": [
+    "PÁGINA DE INICIO",
+    "ACCUEIL",
+    "PAGINA INIZIALE",
+    "HOME PAGE"
+  ],
+  "página inicial": [
+    "página de inicio",
+    "accueil",
+    "pagina iniziale",
+    "home page"
+  ],
+  "VER A LOJA": [
+    "VER LA TIENDA",
+    "VOIR LA BOUTIQUE",
+    "VEDI IL NEGOZIO",
+    "VISIT THE SHOP"
+  ],
+  "ver a loja": [
+    "ver la tienda",
+    "voir la boutique",
+    "vedi il negozio",
+    "visit the shop"
   ],
   "A BOLEIRA QUE TRANSFORMA UM SIMPLES BOLO NUMA CERIMÓNIA.": [
     "EL SOPORTE PARA TARTAS QUE CONVIERTE UN SIMPLE PASTEL EN UNA CEREMONIA.",

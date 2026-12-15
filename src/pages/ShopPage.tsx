@@ -136,7 +136,7 @@ export function ShopPage() {
 
   const activeFilters = selUniversos.length + selColors.length + (selTag ? 1 : 0)
   const isChristmas = universoId === 'natal'
-  const pageTitle = 'Loja'
+  const pageTitle = UNIVERSOS.find(u => u.id === universoId)?.nome ?? 'Loja'
 
   return (
     <div>
@@ -166,7 +166,7 @@ export function ShopPage() {
 
           <div style={{ textAlign: 'center' }}>
             <div className="kicker" style={{ marginBottom: 4 }}>{t("Lusoprint")}</div>
-            <div className="serif" style={{ fontSize: 32, lineHeight: 1 }}>{t(pageTitle)}</div>
+            <h1 className="serif" style={{ fontSize: 32, lineHeight: 1, margin: 0, fontWeight: 'inherit' }}>{t(pageTitle)}</h1>
           </div>
 
           <div style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-mute)' }}>

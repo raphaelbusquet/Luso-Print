@@ -1,6 +1,16 @@
 {
+  "redirects": [
+    { "source": "/natal", "destination": "/loja/natal", "permanent": true },
+    { "source": "/loja/brinquedos", "destination": "/loja/bebes", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/loja/:path*", "destination": "/app.html" },
+    { "source": "/perfil", "destination": "/app.html" },
+    { "source": "/checkout", "destination": "/app.html" },
+    { "source": "/admin", "destination": "/app.html" },
+    { "source": "/encomenda/:path*", "destination": "/app.html" },
+    { "source": "/filamentos", "destination": "/app.html" },
+    { "source": "/filamentos/:path*", "destination": "/app.html" }
   ],
   "headers": [
     {
@@ -10,6 +20,24 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(self), microphone=(), geolocation=(), payment=(self \"https://checkout.stripe.com\")" }
+      ]
+    },
+    {
+      "source": "/(admin|checkout|perfil|encomenda|filamentos)(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)\\.(js|css)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)\\.(png|jpg|jpeg|webp|svg|gif|avif|mp4)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
       ]
     }
   ]

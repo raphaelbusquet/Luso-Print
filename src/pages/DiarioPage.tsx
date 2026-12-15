@@ -44,7 +44,7 @@ export function DiarioPage() {
           >{t("← Início")}</Link>
           <div style={{ textAlign: 'center' }}>
             <div className="kicker" style={{ marginBottom: 4 }}>{t("Lusoprint")}</div>
-            <div className="serif" style={{ fontSize: 32, lineHeight: 1 }}>{t("Diário")}</div>
+            <h1 className="serif" style={{ fontSize: 32, lineHeight: 1, margin: 0, fontWeight: 'inherit' }}>{t("Diário")}</h1>
           </div>
           <div style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-mute)' }}>
             {t(DIARIO.length)}{t(" textos")}</div>
