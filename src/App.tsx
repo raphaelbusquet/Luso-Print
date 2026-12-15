@@ -75,9 +75,8 @@ function AppInner() {
     <RouteSeo />
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/loja" element={<ShopPage />} />
       <Route path="/loja/brinquedos" element={<Navigate to="/loja/bebes" replace />} />
-      <Route path="/loja/:universoId" element={<ShopPage />} />
+      <Route path="/loja/*" element={<ShopPage />} />
       <Route path="/perfil" element={<ProfilePage />} />
       <Route path="/diario" element={<DiarioPage />} />
       <Route path="/diario/:id" element={<DiarioPostPage />} />

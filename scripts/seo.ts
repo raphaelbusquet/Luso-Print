@@ -4,7 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {
-  DEFAULT_IMAGE, SITE_NAME, SITE_URL, absoluteUrl, organizationJsonLd, staticPages, type PageMeta,
+  DEFAULT_IMAGE, SITE_NAME, SITE_URL, absoluteUrl, staticPages, type PageMeta,
 } from '../src/seo/meta'
 
 // Áreas privadas: fora do índice (o vercel.json manda também X-Robots-Tag: noindex).
@@ -30,16 +30,18 @@ function headFor(page: PageMeta): string {
     `<meta property="og:image" content="${image}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ]
-  if (page.path === '/') {
-    const json = JSON.stringify(organizationJsonLd()).replace(/</g, '\\u003c')
-    tags.push(`<script type="application/ld+json">${json}</script>`)
+  if (page.jsonLd) {
+    const json = JSON.stringify(page.jsonLd).replace(/</g, '\\u003c')
+    tags.push(`<script type="application/ld+json" id="seo-jsonld">${json}</script>`)
   }
   return tags.join('\n    ')
 }
 
 function withHead(template: string, head: string): string {
   if (!/<title>[\s\S]*?<\/title>/.test(template)) throw new Error('index.html sem <title>')
-  return template.replace(/<title>[\s\S]*?<\/title>/, head)
+  return template
+    .replace(/\n\s*<meta name="description"[^>]*>/, '') // a descrição genérica do index.html dá lugar à da página
+    .replace(/<title>[\s\S]*?<\/title>/, head)
 }
 
 function sitemap(pages: PageMeta[]): string {

@@ -1,6 +1,6 @@
 import { translate as t } from '../i18n/translate'
-import { useState, useEffect, useRef } from 'react'
-import { useParams, useSearchParams, Link } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { useParams, useSearchParams, useLocation, useNavigate, Link } from 'react-router-dom'
 import { UNIVERSOS } from '../data'
 import { VISUAL_COLORS } from '../data/shop'
 import { useShopProducts } from '../lib/liveProducts'
@@ -14,7 +14,8 @@ import { CartDrawer } from '../components/ui/CartDrawer'
 import { FavoritesDrawer } from '../components/ui/FavoritesDrawer'
 import { ProductModal } from '../components/ui/ProductModal'
 import { useIsMobile } from '../hooks/useIsMobile'
-import type { ShopProduct } from '../data/shop'
+import { ALL_SHOP_PRODUCTS as CODE_PRODUCTS, type ShopProduct } from '../data/shop'
+import { productPath } from '../seo/meta'
 
 const TAG_COLOR: Record<string, string> = {
   'NOVO':            'var(--terracotta)',
@@ -23,6 +24,12 @@ const TAG_COLOR: Record<string, string> = {
 }
 
 function ShopCard({ product: p, onOpen }: { product: ShopProduct; onOpen: () => void }) {
+  // O nome é um link real para /loja/produto/<id> (o Google segue-o); o clique abre a mesma janela de sempre.
+  const openLink = (event: React.MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
+    event.preventDefault()
+    onOpen()
+  }
   const [hover, setHover] = useState(false)
 
 
@@ -66,7 +73,7 @@ function ShopCard({ product: p, onOpen }: { product: ShopProduct; onOpen: () => 
       </div>
 
       <div className="catalog-card-info">
-        <button type="button" onClick={onOpen} className="serif" style={{ padding: 0, border: 0, background: 'transparent', color: 'inherit', textAlign: 'left', cursor: 'pointer', fontSize: 17, lineHeight: 1.2 }}>{t(p.name)}</button>
+        <Link to={productPath(p.id)} onClick={openLink} className="serif" style={{ padding: 0, border: 0, background: 'transparent', color: 'inherit', textAlign: 'left', cursor: 'pointer', fontSize: 17, lineHeight: 1.2 }}>{t(p.name)}</Link>
         <div style={{ fontFamily: 'var(--serif)', fontSize: 17, flexShrink: 0, textAlign: 'right' }}>{t(p.quoteOnly ? 'Sob consulta' : p.comingSoon ? 'Em breve' : `${p.priceFrom || ['bebes-bubble-layers', 'familia-funko'].includes(p.id) ? 'Desde ' : ''}€${Number.isInteger(p.price) ? p.price : p.price.toFixed(2).replace('.', ',')}`)}</div>
       </div>
     </div>
@@ -95,7 +102,12 @@ const TAG_LABELS: Record<string, string> = {
 
 export function ShopPage() {
   const ALL_SHOP_PRODUCTS = useShopProducts()
-  const { universoId } = useParams<{ universoId?: string }>()
+  // /loja, /loja/<universo> ou /loja/produto/<id> (a mesma página, com a janela do produto aberta).
+  const [first, second] = (useParams()['*'] ?? '').split('/')
+  const productId = first === 'produto' ? second : undefined
+  const universoId = first && first !== 'produto' ? first : undefined
+  const location = useLocation()
+  const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { count: cartCount } = useCart()
   const isMobile = useIsMobile()
@@ -103,22 +115,28 @@ export function ShopPage() {
   const [cartOpen, setCartOpen] = useState(false)
   const [favsOpen, setFavsOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [selectedProduct, setSelectedProduct] = useState<ShopProduct | null>(null)
+  const selectedProduct = productId ? ALL_SHOP_PRODUCTS.find(p => p.id === productId) ?? null : null
 
-  const [selUniversos, setSelUniversos] = useState<string[]>(
-    universoId ? [universoId] : []
-  )
+  const [selUniversos, setSelUniversos] = useState<string[]>(() => {
+    if (universoId) return [universoId]
+    const direct = productId && CODE_PRODUCTS.find(p => p.id === productId)
+    return direct ? [direct.universoId] : []
+  })
+
+  const openProduct = (p: ShopProduct) =>
+    navigate(productPath(p.id), { state: { shopFrom: location.pathname + location.search } })
+  const closeProduct = () => {
+    if ((location.state as { shopFrom?: string } | null)?.shopFrom) navigate(-1)
+    else navigate(selectedProduct ? `/loja/${selectedProduct.universoId}` : '/loja', { replace: true })
+  }
   const [selColors, setSelColors] = useState<string[]>([])
   const [selTag, setSelTag] = useState<string>(searchParams.get('tag') ?? '')
 
-  // ?produto=… abre o produto uma vez (produtos novos do admin só chegam depois de o banco responder).
-  const openedFromUrl = useRef(false)
+  // Links antigos /loja?produto=… passam para o endereço próprio do produto.
   useEffect(() => {
     const produtoId = searchParams.get('produto')
-    if (!produtoId || openedFromUrl.current) return
-    const found = ALL_SHOP_PRODUCTS.find(p => p.id === produtoId)
-    if (found) { openedFromUrl.current = true; setSelectedProduct(found) }
-  }, [ALL_SHOP_PRODUCTS])
+    if (produtoId) navigate(productPath(produtoId), { replace: true })
+  }, [searchParams, navigate])
 
   const toggleU = (id: string) =>
     setSelUniversos(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id])
@@ -166,7 +184,10 @@ export function ShopPage() {
 
           <div style={{ textAlign: 'center' }}>
             <div className="kicker" style={{ marginBottom: 4 }}>{t("Lusoprint")}</div>
-            <h1 className="serif" style={{ fontSize: 32, lineHeight: 1, margin: 0, fontWeight: 'inherit' }}>{t(pageTitle)}</h1>
+            {/* Na página de um produto o h1 é o nome do produto (na janela). */}
+            {productId
+              ? <div className="serif" style={{ fontSize: 32, lineHeight: 1 }}>{t(pageTitle)}</div>
+              : <h1 className="serif" style={{ fontSize: 32, lineHeight: 1, margin: 0, fontWeight: 'inherit' }}>{t(pageTitle)}</h1>}
           </div>
 
           <div style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--ink-mute)' }}>
@@ -414,7 +435,7 @@ export function ShopPage() {
               gridTemplateColumns: isMobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
               gap: isMobile ? '24px 14px' : '36px 24px',
             }}>
-              {t(filtered.map(p => <ShopCard key={p.id} product={p} onOpen={() => setSelectedProduct(p)} />))}
+              {t(filtered.map(p => <ShopCard key={p.id} product={p} onOpen={() => openProduct(p)} />))}
             </div>
           ))}
         </main>
@@ -424,7 +445,7 @@ export function ShopPage() {
       {t(authOpen && <AuthModal onClose={() => setAuthOpen(false)} />)}
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
       <FavoritesDrawer open={favsOpen} onClose={() => setFavsOpen(false)} />
-      <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+      <ProductModal product={selectedProduct} onClose={closeProduct} asPage />
     </div>
   )
 }

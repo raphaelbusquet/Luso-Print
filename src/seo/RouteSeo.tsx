@@ -1,7 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { useLocation } from 'react-router-dom'
 import { getLanguage, subscribeLanguage, translate } from '../i18n/translate'
-import { DEFAULT_IMAGE, SITE_NAME, absoluteUrl, metaForPath } from './meta'
+import { useShopProducts } from '../lib/liveProducts'
+import { DEFAULT_IMAGE, SITE_NAME, absoluteUrl, metaForPath, productMeta, type PageMeta } from './meta'
 
 const FALLBACK_TITLE = 'Lusoprint — Dê forma à sua imaginação'
 
@@ -26,14 +27,30 @@ function setCanonical(href: string | null) {
   el.href = href
 }
 
+function setJsonLd(data: object | undefined) {
+  let el = document.getElementById('seo-jsonld')
+  if (!data) { el?.remove(); return }
+  if (!el) {
+    el = document.createElement('script')
+    el.id = 'seo-jsonld'
+    el.setAttribute('type', 'application/ld+json')
+    document.head.appendChild(el)
+  }
+  el.textContent = JSON.stringify(data)
+}
+
 // Mantém título, descrição, canonical e Open Graph iguais aos que o build escreve no HTML de cada rota
 // (src/seo/meta.ts), também depois de navegar dentro do site ou de mudar de língua.
 export function RouteSeo() {
   const { pathname } = useLocation()
   const language = useSyncExternalStore(subscribeLanguage, getLanguage)
+  const products = useShopProducts()
 
   useEffect(() => {
-    const meta = metaForPath(pathname)
+    // Produto: usar os dados atuais (preço/fotos mudados no admin, produtos novos do admin).
+    const productId = pathname.startsWith('/loja/produto/') ? decodeURIComponent(pathname.split('/')[3] ?? '') : null
+    const live = productId ? products.find(p => p.id === productId) : undefined
+    const meta: PageMeta | null = live ? productMeta(live) : metaForPath(pathname)
     const title = translate(meta?.title ?? FALLBACK_TITLE)
     document.title = title
     setMeta('property', 'og:title', title)
@@ -46,7 +63,8 @@ export function RouteSeo() {
       setMeta('property', 'og:image', absoluteUrl(meta.image ?? DEFAULT_IMAGE))
     }
     setCanonical(meta ? absoluteUrl(meta.path) : null)
-  }, [pathname, language])
+    setJsonLd(meta?.jsonLd)
+  }, [pathname, language, products])
 
   return null
 }

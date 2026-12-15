@@ -24,6 +24,8 @@ const COLOR_HEX: Record<string, string> = Object.fromEntries(VISUAL_COLORS.map(c
 type Props = {
   product: ShopProduct | null
   onClose: () => void
+  /** Aberto em /loja/produto/<id>: o nome do produto é o h1 da página (mesmo aspeto). */
+  asPage?: boolean
 }
 
 const TAG_COLOR: Record<string, string> = {
@@ -121,7 +123,8 @@ const NATAL_DETAILS: Record<string, () => JSX.Element> = {
   [NATAL_PRESEPIO.id]: NatalPresepio,
 }
 
-export function ProductModal({ product: p, onClose }: Props) {
+export function ProductModal({ product: p, onClose, asPage = false }: Props) {
+  const Heading = asPage ? 'h1' : 'h2'
   const { isFav, toggle } = useFavorites()
   const { addItem, items } = useCart()
   const { isColorAvailable, colors } = useMaterials()
@@ -212,7 +215,7 @@ export function ProductModal({ product: p, onClose }: Props) {
           </div>
         )}
         <span className="kicker">{t(p.universoId === 'pets' ? 'PETS' : 'FAMÍLIA')}{t(" · PERSONALIZÁVEL")}</span>
-        <h2 className="serif" style={{ fontWeight: 400, fontSize: 34 }}>{t(p.name)}</h2>
+        <Heading className="serif" style={{ fontWeight: 400, fontSize: 34, margin: '0.83em 0' }}>{t(p.name)}</Heading>
         <p style={{ color: 'var(--ink-soft)', lineHeight: 1.7 }}>{t(p.description)}</p>
         {t(p.quoteOnly ? (
           <a href={`https://wa.me/351928419522?text=${encodeURIComponent(`Olá! Gostaria de saber mais sobre ${p.name}, para cão ou gato.`)}`} target="_blank" rel="noopener noreferrer" className="btn btn-solid">{t("Pedir informações →")}</a>
@@ -399,9 +402,9 @@ export function ProductModal({ product: p, onClose }: Props) {
           </div>
 
           {/* Name */}
-          <h2 className="serif" style={{ margin: '0 0 4px', fontSize: 'clamp(24px, 2.8vw, 34px)', fontWeight: 400, lineHeight: 1.05 }}>
+          <Heading className="serif" style={{ margin: '0 0 4px', fontSize: 'clamp(24px, 2.8vw, 34px)', fontWeight: 400, lineHeight: 1.05 }}>
             {t(p.name)}
-          </h2>
+          </Heading>
 
           {/* Price + tag inline */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, margin: '8px 0 20px' }}>

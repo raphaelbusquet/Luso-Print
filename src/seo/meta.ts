@@ -3,6 +3,7 @@
 // e no navegador (RouteSeo atualiza o <head> ao mudar de página).
 // Página nova pública? Acrescentar aqui. Títulos até ~60 caracteres, descrições até ~155, em pt-PT.
 import { DIARIO, UNIVERSOS } from '../data'
+import { ALL_SHOP_PRODUCTS, type ShopProduct } from '../data/shop'
 
 export const SITE_URL = 'https://www.lusoprint.com'
 export const SITE_NAME = 'Lusoprint'
@@ -15,13 +16,80 @@ export type PageMeta = {
   image?: string
   /** Prioridade no sitemap (0–1). */
   priority?: number
+  /** Dados estruturados (JSON-LD) da página. */
+  jsonLd?: object
 }
+
+// Como as pessoas escrevem a marca na pesquisa ("luso print" separado também tem de nos encontrar).
+export const BRAND_VARIANTS = ['LusoPrint', 'Luso Print', 'Lusoprint 3D']
 
 const HOME: PageMeta = {
   path: '/',
   title: 'Impressão 3D personalizada em Lisboa | Lusoprint',
   description: 'Ateliê de impressão 3D em Lisboa. Presentes personalizados, decoração, figuras da família e placas NFC, feitos por encomenda e enviados para todo o país.',
   priority: 1,
+  get jsonLd() { return organizationJsonLd() },
+}
+
+export function productPath(id: string): string {
+  return `/loja/produto/${encodeURIComponent(id)}`
+}
+
+function priceLabel(p: ShopProduct): string {
+  if (p.quoteOnly) return 'Preço sob consulta'
+  if (p.comingSoon) return 'Disponível em breve'
+  const value = Number.isInteger(p.price) ? String(p.price) : p.price.toFixed(2).replace('.', ',')
+  return `${p.priceFrom ? 'Desde ' : ''}€${value}`
+}
+
+/** SEO de um produto da loja (também os criados no admin, com os preços/fotos atuais). */
+export function productMeta(p: ShopProduct): PageMeta {
+  const universo = UNIVERSOS.find(u => u.id === p.universoId)?.nome
+  const description = p.description
+    ? clip(p.description)
+    : clip(`${p.name}${universo ? ` (${universo})` : ''} impresso em 3D por encomenda no ateliê Lusoprint, em Lisboa. ${priceLabel(p)}. Envio para todo o país.`)
+  return {
+    path: productPath(p.id),
+    title: `${p.name} — impressão 3D | Lusoprint`,
+    description,
+    image: p.img,
+    priority: 0.7,
+    jsonLd: productJsonLd(p, description),
+  }
+}
+
+function productJsonLd(p: ShopProduct, description: string) {
+  const images = [...new Set([p.img, ...(p.imgs ?? [])])].filter(Boolean).slice(0, 6).map(absoluteUrl)
+  const product: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': absoluteUrl(productPath(p.id)) + '#produto',
+    name: p.name,
+    description,
+    image: images,
+    sku: p.id,
+    brand: { '@type': 'Brand', name: SITE_NAME },
+    material: 'Impressão 3D',
+  }
+  if (!p.quoteOnly && p.price > 0) {
+    product.offers = {
+      '@type': 'Offer',
+      url: absoluteUrl(productPath(p.id)),
+      price: p.price.toFixed(2),
+      priceCurrency: 'EUR',
+      availability: p.comingSoon ? 'https://schema.org/PreOrder' : 'https://schema.org/MadeToOrder',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@id': `${SITE_URL}/#loja` },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'PT',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 14,
+        returnMethod: 'https://schema.org/ReturnByMail',
+      },
+    }
+  }
+  return product
 }
 
 // Uma descrição por universo da loja (/loja/<id>). Universo sem entrada aqui usa o texto genérico.
@@ -120,6 +188,7 @@ export function staticPages(): PageMeta[] {
       priority: 0.6,
     },
     ...posts,
+    ...ALL_SHOP_PRODUCTS.map(productMeta),
     {
       path: '/termos',
       title: 'Termos, envios e devoluções | Lusoprint',
@@ -153,6 +222,7 @@ export function organizationJsonLd() {
         '@type': 'OnlineStore',
         '@id': `${SITE_URL}/#loja`,
         name: SITE_NAME,
+        alternateName: BRAND_VARIANTS,
         url: `${SITE_URL}/`,
         logo: absoluteUrl('/assets/brand/logo-final.png'),
         image: absoluteUrl(DEFAULT_IMAGE),
@@ -168,6 +238,7 @@ export function organizationJsonLd() {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#site`,
         name: SITE_NAME,
+        alternateName: BRAND_VARIANTS,
         url: `${SITE_URL}/`,
         inLanguage: 'pt-PT',
         publisher: { '@id': `${SITE_URL}/#loja` },
