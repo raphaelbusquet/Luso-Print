@@ -51,12 +51,13 @@ export function RouteSeo() {
     const productId = pathname.startsWith('/loja/produto/') ? decodeURIComponent(pathname.split('/')[3] ?? '') : null
     const live = productId ? products.find(p => p.id === productId) : undefined
     const meta: PageMeta | null = live ? productMeta(live) : metaForPath(pathname)
-    const title = translate(meta?.title ?? FALLBACK_TITLE)
+    // Títulos e descrições de SEO ficam em português (o dicionário só traduz frases inteiras do site).
+    const title = meta?.title ?? translate(FALLBACK_TITLE)
     document.title = title
     setMeta('property', 'og:title', title)
     setMeta('property', 'og:site_name', SITE_NAME)
     if (meta) {
-      const description = translate(meta.description)
+      const description = meta.description
       setMeta('name', 'description', description)
       setMeta('property', 'og:description', description)
       setMeta('property', 'og:url', absoluteUrl(meta.path))

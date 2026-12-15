@@ -9,7 +9,9 @@ const document = { documentElement: { lang: '' } }
 const exportsObject = {}
 const code = ts.transpileModule(fs.readFileSync('src/i18n/translate.ts','utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true } }).outputText
 vm.runInNewContext(code, { exports: exportsObject, require: name => { assert.equal(name, './messages.json'); return catalog }, localStorage: storage, document, Map, Set, RegExp })
-const { translate: t, translateOrderNote, setLanguage, getLanguage, subscribeLanguage } = exportsObject
+const { translate: t, translateOrderNote, setLanguage, getLanguage, subscribeLanguage, setCatalog } = exportsObject
+// No site o dicionário é descarregado à parte (ensureTranslations); aqui entra direto.
+setCatalog(catalog)
 let updates = 0
 const unsubscribe = subscribeLanguage(() => updates++)
 for (const language of ['es','fr','it','en']) {

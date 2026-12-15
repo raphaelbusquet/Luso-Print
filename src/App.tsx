@@ -26,7 +26,6 @@ import { DiarioPostPage } from './pages/DiarioPostPage'
 import { TermosPage } from './pages/TermosPage'
 import { CookieBanner } from './components/ui/CookieBanner'
 import { MaterialsProvider } from './context/MaterialsContext'
-import { AdminPage } from './pages/AdminPage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { OrderPage } from './pages/OrderPage'
 import { useAuthReturn } from './lib/authReturn'
@@ -65,6 +64,9 @@ function HomePage() {
   )
 }
 
+// Painel de administração: só é descarregado quando alguém abre /admin (não pesa no site dos clientes).
+const AdminPage = lazy(() => import('./pages/AdminPage').then(m => ({ default: m.AdminPage })))
+
 // App de filamentos (iPhone): carregada à parte, com o leitor de QR, para não pesar no site.
 const FilamentsPage = lazy(() => import('./pages/FilamentsPage').then(m => ({ default: m.FilamentsPage })))
 
@@ -89,7 +91,7 @@ function AppInner() {
       <Route path="/colecao-biblica" element={<BiblicalCollectionPage />} />
       <Route path="/beauty" element={<BeautyPage />} />
       <Route path="/empresas" element={<EmpresasPage />} />
-      <Route path="/admin" element={<AdminPage />} />
+      <Route path="/admin" element={<Suspense fallback={null}><AdminPage /></Suspense>} />
       <Route path="/filamentos" element={<Suspense fallback={null}><FilamentsPage /></Suspense>} />
       <Route path="/filamentos/:code" element={<Suspense fallback={null}><FilamentsPage /></Suspense>} />
       {LANDINGS.map(l => <Route key={l.path} path={l.path} element={<LandingPage landing={l} />} />)}
